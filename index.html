@@ -205,7 +205,11 @@ h1{font-size:clamp(2.5rem,6.4vw,5.1rem)}
 .plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px;transition:transform .35s var(--ease),border-color .35s}
 .plan:hover{transform:translateY(-6px);border-color:var(--accent)}
 .plan.featured{border:2px solid var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface) 65%);box-shadow:0 18px 44px -18px color-mix(in srgb,var(--accent) 45%,transparent)}
-.plan .pill{position:absolute;top:18px;left:18px;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:3px 12px;font-size:.7rem;font-weight:600}
+.plan .pills{position:absolute;top:16px;left:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px}
+.plan.featured h3{margin-top:34px}
+.plan .badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:700;margin-inline-start:8px;vertical-align:middle}
+.plan .price s{color:var(--muted);font-size:1rem;margin-inline:6px;opacity:.8}
+.plan .pill{background:var(--accent);color:var(--on-accent);border-radius:99px;padding:3px 12px;font-size:.7rem;font-weight:600}
 .plan h3{font-size:1.05rem;margin-top:12px}
 .plan .price{margin:14px 0 2px;color:var(--muted);font-size:.8rem}
 .plan .price strong{font-size:2.4rem;font-weight:800;color:var(--text);margin-inline:6px;font-variant-numeric:tabular-nums}
@@ -443,10 +447,10 @@ const PROJECTS = [
   { title: "زيت جوز الهند — الحواج", title_en: "Coconut oil — El Hawag", category: "إعلانات منتجات", image: "images/coconut.jpg", thumb: "images/thumbs/coconut.webp" },
   { title: "هودي Adidas", title_en: "Adidas hoodie", category: "إعلانات منتجات", image: "images/hoodie.jpg", thumb: "images/thumbs/hoodie.webp" },
   { title: "سماعات AMD Ryzen RZ-09", title_en: "AMD Ryzen RZ-09 earbuds", category: "إعلانات منتجات", image: "images/earbuds.jpg", thumb: "images/thumbs/earbuds.webp" },
-  { title: "كريستيانو رونالدو — الهدف ١٠٠٠", category: "تصاميم رياضية", image: "images/ronaldo.jpg", thumb: "images/thumbs/ronaldo.webp" },
-  { title: "عسل نوار البرسيم — امتنان", category: "إعلانات منتجات", image: "images/honey.jpg", thumb: "images/thumbs/honey.webp" },
-  { title: "Adidas Adizero Adios Pro 3", category: "إعلانات منتجات", image: "images/adizero.jpg", thumb: "images/thumbs/adizero.webp" },
-  { title: "ديوان البن — قهوة عربي", category: "إعلانات منتجات", image: "images/diwan.jpg", thumb: "images/thumbs/diwan.webp" },
+  { title: "كريستيانو رونالدو — الهدف ١٠٠٠", title_en: "Cristiano Ronaldo — 1000 goals", category: "تصاميم رياضية", image: "images/ronaldo.jpg", thumb: "images/thumbs/ronaldo.webp" },
+  { title: "عسل نوار البرسيم — امتنان", title_en: "Clover honey — Imtinan", category: "إعلانات منتجات", image: "images/honey.jpg", thumb: "images/thumbs/honey.webp" },
+  { title: "Adidas Adizero Adios Pro 3", title_en: "Adidas Adizero Adios Pro 3", category: "إعلانات منتجات", image: "images/adizero.jpg", thumb: "images/thumbs/adizero.webp" },
+  { title: "ديوان البن — قهوة عربي", title_en: "Diwan coffee — Arabic coffee", category: "إعلانات منتجات", image: "images/diwan.jpg", thumb: "images/thumbs/diwan.webp" },
   { title: "Logitech G", title_en: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp" }
 ];
 
@@ -458,7 +462,7 @@ const INSTAGRAM_FEED = "";
 const PRICES = [
   { name: "بوست سوشيال ميديا", name_en: "Social media post", price: 250, unit: "للتصميم", unit_en: "per design", features: ["تصميم واحد", "مقاس مناسب للمنصة", "تعديلين"], features_en: ["One design", "Sized for the platform", "Two revisions"] },
   { name: "إعلان منتج احترافي", name_en: "Professional product ad", price: 400, unit: "للتصميم", unit_en: "per design", features: ["دمج المنتج في مشهد", "عرض المميزات بأيقونات", "تعديلين"], features_en: ["Product blended into a scene", "Features shown with icons", "Two revisions"] },
-  { name: "باقة ١٢ بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack", tag: "الأكثر طلباً", tag_en: "Most requested", per: "حوالي ١٠٠ جنيه للبوست", per_en: "About 100 EGP per post", features: ["١٢ بوست بستايل متناسق", "تسليم على دفعات", "توفير ١٨٠٠ ج عن الشراء المنفرد"], features_en: ["12 posts in a consistent style", "Delivery in batches", "Save 1,800 EGP vs buying separately"] },
+  { name: "باقة ١٢ بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack", tags: ["الأكثر توفيراً", "الأكثر طلباً"], tags_en: ["Best value", "Most requested"], was: 1500, badge: "خصم ٢٠٪", badge_en: "20% off", per: "حوالي ١٠٠ جنيه للبوست", per_en: "About 100 EGP per post", features: ["١٢ بوست بستايل متناسق", "تسليم على دفعات", "وفّر ٣٠٠ ج"], features_en: ["12 posts in a consistent style", "Delivery in batches", "Save 300 EGP"] },
   { name: "هوية بصرية", name_en: "Brand identity", price: 1200, unit: "للمشروع", unit_en: "per project", features: ["لوجو", "ألوان وخطوط", "دليل استخدام مختصر"], features_en: ["Logo", "Colors and type", "Short usage guide"] },
   { name: "بوستر / مطبوعات", name_en: "Poster / print", price: 350, unit: "للتصميم", unit_en: "per design", features: ["مقاس حسب الطلب", "ملف جاهز للطباعة", "تعديلين"], features_en: ["Custom size", "Print-ready file", "Two revisions"] }
 ];
@@ -703,11 +707,15 @@ if ("IntersectionObserver" in window)
 function buildPlans() {
   $("plans").textContent = "";
   PRICES.forEach(p => {
-    const tag = lang === "en" ? p.tag_en : p.tag;
+    const tags = (lang === "en" ? p.tags_en : p.tags) || [];
+    const tag = tags.length;
     const plan = el("article", { className: "plan" + (tag ? " featured" : "") });
-    if (tag) plan.append(el("span", { className: "pill", textContent: tag }));
+    if (tag) { const pills = el("div", { className: "pills" }); tags.forEach(t => pills.append(el("span", { className: "pill", textContent: t }))); plan.append(pills); }
     const price = el("p", { className: "price" });
-    price.append(T("from"), el("strong", { textContent: p.price.toLocaleString("en") }), T("egp"));
+    price.append(T("from"));
+    if (p.was) price.append(el("s", { textContent: p.was.toLocaleString("en") }));
+    price.append(el("strong", { textContent: p.price.toLocaleString("en") }), T("egp"));
+    if (p.badge) price.append(el("span", { className: "badge", textContent: lang === "en" ? p.badge_en : p.badge }));
     const list = el("ul");
     (lang === "en" ? p.features_en : p.features).forEach(f => list.append(el("li", { textContent: f })));
     const order = el("a", { className: "btn", textContent: T("order_now"), target: "_blank", rel: "noopener" });
