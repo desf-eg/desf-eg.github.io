@@ -107,7 +107,7 @@ html.loading header,html.loading main,html.loading main *{animation-play-state:p
 /* الهيدر */
 header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+header nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
 .logo{font-weight:800;font-size:1.1rem;direction:ltr;white-space:nowrap}
 .logo b{color:var(--accent)}
 .logo{display:flex;align-items:center}
@@ -348,7 +348,7 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:34px;padding:clamp(38px,6vw,64px) 0 30px;border-top:1px solid var(--line)}
 .foot-name{font-weight:800;font-size:1.15rem}
 .foot-brand p{color:var(--muted);font-size:.88rem;margin-top:10px;max-width:34ch}
-.foot-links,.foot-contact{display:flex;flex-direction:column;gap:9px;font-size:.9rem}
+.foot-links,.foot-contact{display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:.9rem}
 .foot-links h3,.foot-contact h3{font-size:.78rem;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:4px}
 .foot-links a,#footSocial a{color:var(--text);opacity:.85;transition:opacity .2s,color .2s}
 .foot-links a:hover,#footSocial a:hover{opacity:1;color:var(--accent)}
