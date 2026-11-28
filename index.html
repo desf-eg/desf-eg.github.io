@@ -195,19 +195,37 @@ h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;line-height:1.4}
 /* عني */
 .about{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
 .about p{color:var(--muted);font-weight:300;margin-top:18px;max-width:48ch}
+.sig{display:flex;align-items:center;gap:14px;margin-top:28px}
+.sig-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.15rem;flex:0 0 auto}
+.sig b{display:block;font-size:1rem;line-height:1.4}
+.sig small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px;line-height:1.5}
+.about-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
+.about-facts li{flex:1 1 120px;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.about-facts strong{display:block;font-size:1.3rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.about-facts span{display:block;color:var(--muted);font-size:.74rem;margin-top:5px;line-height:1.45}
+.about-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .services{list-style:none;border-top:1px solid var(--line)}
 .services li{display:flex;gap:20px;padding:24px 4px;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
 .services li:hover{padding-inline-start:18px}
-.services em{font-style:normal;color:var(--accent);font-size:.85rem;padding-top:3px}
+.services em{font-style:normal;color:var(--accent);font-size:.72rem;font-weight:700;padding-top:5px;min-width:26px;font-variant-numeric:tabular-nums}
 .services h3{font-size:1.1rem}
 .services div p{margin-top:4px;font-size:.9rem}
 
 /* التواصل */
-.contact{margin:120px auto 0;background:var(--accent);color:var(--on-accent);border-radius:28px;padding:clamp(48px,8vw,100px) 24px;text-align:center}
-.contact p{margin:10px 0 30px}
-.contact .actions{justify-content:center}
+.contact{margin:120px auto 0;background:var(--accent);color:var(--on-accent);border-radius:28px;padding:clamp(36px,5.5vw,68px);position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;inset-inline-end:-90px;bottom:-160px;width:340px;height:340px;border-radius:50%;border:1px solid currentColor;opacity:.16;pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4.5vw,56px);align-items:center;position:relative;z-index:1}
+.contact .eyebrow{color:currentColor;opacity:.72}
+.contact h2{font-size:clamp(1.85rem,4.1vw,2.9rem);line-height:1.15;margin-top:10px}
+.contact p{margin:14px 0 26px;max-width:36ch;font-weight:300;opacity:.88}
+.contact .actions{justify-content:flex-start;gap:12px}
 .contact .btn{border-color:currentColor}
-.contact .btn:first-child{background:var(--on-accent);border-color:var(--on-accent);color:var(--accent)}
+.contact .btn.primary-cta{background:var(--on-accent);border-color:var(--on-accent);color:var(--accent)}
+.contact-notes-wrap{background:var(--on-accent);color:var(--accent);border-radius:22px;padding:26px 26px 22px}
+.contact-notes-h{font-size:.8rem;letter-spacing:.02em;opacity:.72;margin-bottom:14px}
+.contact-notes{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:note}
+.contact-notes li{display:flex;gap:12px;align-items:flex-start;font-size:.87rem;line-height:1.6;font-weight:500;counter-increment:note}
+.contact-notes li::before{content:counter(note,decimal-leading-zero);font-size:.68rem;font-weight:700;opacity:.55;padding-top:3px;font-variant-numeric:tabular-nums}
 footer{display:block;padding:34px 0;color:var(--muted);font-size:.83rem}
 
 /* الواجهة: صور من الأعمال */
@@ -334,6 +352,10 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .card{border-radius:14px}
   .about{grid-template-columns:1fr;gap:36px}
+  .contact-grid{grid-template-columns:1fr;gap:26px}
+  .contact{padding:32px 22px;border-radius:24px}
+  .contact-notes-wrap{padding:22px 20px 18px}
+  .contact p{max-width:none}
   .hero{padding-top:104px}
   .hero .wrap{grid-template-columns:1fr;gap:34px}
   .art-stack{justify-self:center;max-width:390px}
@@ -483,6 +505,18 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
       <span class="eyebrow" data-i18n="about_eyebrow">عني</span>
       <h2 data-i18n="about_h2">أنا سيف، ببدأ من الفكرة قبل الشكل.</h2>
       <p data-i18n="about_p">مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.</p>
+      <div class="sig">
+        <span class="sig-mark" aria-hidden="true" data-i18n="sig_mark">س</span>
+        <div>
+          <b data-i18n="sig_name">سيف بدوي</b>
+          <small data-i18n="sig_role">مصمم جرافيك — إعلانات منتجات، هوية بصرية وسوشيال ميديا</small>
+        </div>
+      </div>
+      <ul class="about-facts" id="aboutFacts"></ul>
+      <div class="about-cta">
+        <a class="btn primary" href="#work" data-i18n="about_cta_work">شوف الشغل</a>
+        <a class="btn" id="aboutWa" target="_blank" rel="noopener" data-i18n="about_cta_order">اطلب تصميم على واتساب</a>
+      </div>
     </div>
     <ul class="services reveal">
       <li><em>01</em><div><h3 data-i18n="svc1_h">الهوية البصرية</h3><p data-i18n="svc1_p">لوجو وألوان وخطوط تعبّر عن البراند.</p></div></li>
@@ -518,9 +552,22 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
   </section>
 
   <section class="wrap contact reveal" id="contact">
-    <h2 data-i18n="contact_h2">عندك فكرة؟ يلا ننفذها.</h2>
-    <p data-i18n="contact_p">ابعتلي رسالة ونتكلم في التفاصيل.</p>
-    <div class="actions" id="social"></div>
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow" data-i18n="contact_eyebrow">تواصل</span>
+        <h2 data-i18n="contact_h2">عندك فكرة؟ يلا ننفذها.</h2>
+        <p data-i18n="contact_p">ابعتلي رسالة ونتكلم في التفاصيل.</p>
+        <div class="actions" id="social"></div>
+      </div>
+      <div class="contact-notes-wrap">
+        <h3 class="contact-notes-h" data-i18n="contact_notes_h">اللي محتاج تعرفه</h3>
+        <ul class="contact-notes">
+          <li data-i18n="contact_n1">الطلب بيبدأ من واتساب: ابعت الفكرة والمقاس، وأرد عليك بالتفاصيل.</li>
+          <li data-i18n="contact_n2">كل تصميم فيه تعديلين مشمولين.</li>
+          <li data-i18n="contact_n3">التسليم ملفات جاهزة للنشر أو الطباعة.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="wrap visits" id="visits" hidden>
     <div class="visits-card">
@@ -699,6 +746,15 @@ const I18N = {
   about_eyebrow: ["عني", "About"],
   about_h2: ["أنا سيف، ببدأ من الفكرة قبل الشكل.", "I'm Saif. I start from the idea before the look."],
   about_p: ["مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.", "Graphic designer. I love calm design that delivers the message clearly. Every element in a design has to have a reason."],
+  sig_mark: ["س", "S"],
+  sig_name: ["سيف بدوي", "Saif Badawi"],
+  sig_role: ["مصمم جرافيك — إعلانات منتجات، هوية بصرية وسوشيال ميديا", "Graphic designer — product ads, brand identity and social media"],
+  about_cta_work: ["شوف الشغل", "See the work"],
+  about_cta_order: ["اطلب تصميم على واتساب", "Order a design on WhatsApp"],
+  about_msg: ["عايز أطلب تصميم", "I'd like to order a design"],
+  fact_designs: ["تصميم في المعرض", "designs in the gallery"],
+  fact_plans: ["باقة وأسعار معلنة", "listed price options"],
+  fact_from: ["الأسعار تبدأ من", "Prices start from"],
   svc1_h: ["الهوية البصرية", "Brand identity"],
   svc1_p: ["لوجو وألوان وخطوط تعبّر عن البراند.", "A logo, colors and type that express the brand."],
   svc2_h: ["تصاميم السوشيال ميديا", "Social media designs"],
@@ -733,6 +789,11 @@ const I18N = {
   order_now: ["اطلب دلوقتي", "Order now"],
   order_msg: ["عايز أطلب: ", "I'd like to order: "],
   order_like: ["عايز تصميم زي: ", "I'd like a design like: "],
+  contact_eyebrow: ["تواصل", "Contact"],
+  contact_notes_h: ["اللي محتاج تعرفه", "Good to know"],
+  contact_n1: ["الطلب بيبدأ من واتساب: ابعت الفكرة والمقاس، وأرد عليك بالتفاصيل.", "Orders start on WhatsApp: send the idea and the size, and I'll come back with the details."],
+  contact_n2: ["كل تصميم فيه تعديلين مشمولين.", "Every design includes two revisions."],
+  contact_n3: ["التسليم ملفات جاهزة للنشر أو الطباعة.", "Delivered as files ready to post or print."],
   contact_h2: ["عندك فكرة؟ يلا ننفذها.", "Got an idea? Let's make it."],
   contact_p: ["ابعتلي رسالة ونتكلم في التفاصيل.", "Send me a message and we'll talk through the details."],
   c_instagram: ["إنستجرام", "Instagram"],
@@ -1108,17 +1169,39 @@ $("viewer").addEventListener("keydown", e => {
   if (e.key === "ArrowRight") show(current - 1, 1);
 });
 
+// أرقام قسم «عني» — كلها محسوبة من بيانات الموقع نفسها
+function buildAboutFacts() {
+  const box = $("aboutFacts");
+  if (!box) return;
+  box.textContent = "";
+  const min = PRICES.length ? Math.min(...PRICES.map(p => p.price)) : null;
+  const facts = [[PROJECTS.length, T("fact_designs")], [PRICES.length, T("fact_plans")]];
+  if (min) facts.push([min.toLocaleString("en") + " " + T("egp"), T("fact_from")]);
+  facts.forEach(([value, label]) => {
+    const li = el("li");
+    li.append(el("strong", { textContent: String(value) }), el("span", { textContent: label }));
+    box.append(li);
+  });
+  const wa = $("aboutWa");
+  if (wa) wa.href = CONTACT.whatsapp
+    ? CONTACT.whatsapp + "?text=" + encodeURIComponent(T("about_msg"))
+    : (CONTACT.instagram || "#contact");
+}
+buildAboutFacts();
+
 // أزرار التواصل
 function buildSocial() {
   $("social").textContent = "";
   const labels = { instagram: T("c_instagram"), whatsapp: T("c_whatsapp"), behance: "Behance", email: T("c_email") };
-  Object.entries(CONTACT).forEach(([key, value]) => {
-    if (!value) return;
-    const a = el("a", { className: "btn", textContent: labels[key] + " ↗" });
-    a.href = key === "email" ? "mailto:" + value : value;
-    if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
-    $("social").append(a);
-  });
+  Object.entries(CONTACT)
+    .filter(([, value]) => value)
+    .sort(([a], [b]) => (a === "whatsapp" ? -1 : b === "whatsapp" ? 1 : 0))
+    .forEach(([key, value]) => {
+      const a = el("a", { className: "btn" + (key === "whatsapp" ? " primary-cta" : ""), textContent: labels[key] + " ↗" });
+      a.href = key === "email" ? "mailto:" + value : value;
+      if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+      $("social").append(a);
+    });
 }
 buildSocial();
 function buildFootSocial() {
@@ -1241,6 +1324,7 @@ function applyLang(l, save) {
   buildFilters();
   updateCards();
   buildPlans();
+  buildAboutFacts();
   buildSocial();
   buildFootSocial();
   if (save) try { localStorage.setItem("lang", l); } catch {}
@@ -1250,6 +1334,7 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
 </body>
 </html>
+
 
 
 
