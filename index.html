@@ -201,8 +201,8 @@ h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;line-height:1.4}
 .sig small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px;line-height:1.5}
 .about-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
 .about-facts li{flex:1 1 120px;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.about-facts strong{display:block;font-size:1.3rem;line-height:1.25;font-variant-numeric:tabular-nums}
-.about-facts span{display:block;color:var(--muted);font-size:.74rem;margin-top:5px;line-height:1.45}
+.about-facts strong{display:block;font-size:.95rem;line-height:1.3;color:var(--accent)}
+.about-facts span{display:block;color:var(--muted);font-size:.78rem;margin-top:6px;line-height:1.5}
 .about-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .services{list-style:none;border-top:1px solid var(--line)}
 .services li{display:flex;gap:20px;padding:24px 4px;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
@@ -752,9 +752,12 @@ const I18N = {
   about_cta_work: ["شوف الشغل", "See the work"],
   about_cta_order: ["اطلب تصميم على واتساب", "Order a design on WhatsApp"],
   about_msg: ["عايز أطلب تصميم", "I'd like to order a design"],
-  fact_designs: ["تصميم في المعرض", "designs in the gallery"],
-  fact_plans: ["باقة وأسعار معلنة", "listed price options"],
-  fact_from: ["الأسعار تبدأ من", "Prices start from"],
+  fact1_h: ["التسليم", "Delivery"],
+  fact1_p: ["ملفات جاهزة للنشر أو الطباعة", "Files ready to post or print"],
+  fact2_h: ["أول تصور", "First draft"],
+  fact2_p: ["تشوفه وتقول رأيك قبل التعديلات", "You see it and give your feedback before revisions"],
+  fact3_h: ["الطلب", "Ordering"],
+  fact3_p: ["من واتساب، ونكمل التفاصيل هناك", "On WhatsApp, and we sort out the details there"],
   svc1_h: ["الهوية البصرية", "Brand identity"],
   svc1_p: ["لوجو وألوان وخطوط تعبّر عن البراند.", "A logo, colors and type that express the brand."],
   svc2_h: ["تصاميم السوشيال ميديا", "Social media designs"],
@@ -1174,12 +1177,10 @@ function buildAboutFacts() {
   const box = $("aboutFacts");
   if (!box) return;
   box.textContent = "";
-  const min = PRICES.length ? Math.min(...PRICES.map(p => p.price)) : null;
-  const facts = [[PROJECTS.length, T("fact_designs")], [PRICES.length, T("fact_plans")]];
-  if (min) facts.push([min.toLocaleString("en") + " " + T("egp"), T("fact_from")]);
-  facts.forEach(([value, label]) => {
+  const facts = [["fact1_h", "fact1_p"], ["fact2_h", "fact2_p"], ["fact3_h", "fact3_p"]];
+  facts.forEach(([h, p]) => {
     const li = el("li");
-    li.append(el("strong", { textContent: String(value) }), el("span", { textContent: label }));
+    li.append(el("strong", { textContent: T(h) }), el("span", { textContent: T(p) }));
     box.append(li);
   });
   const wa = $("aboutWa");
@@ -1334,6 +1335,7 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
 </body>
 </html>
+
 
 
 
