@@ -883,23 +883,56 @@ function renderPalette(p) {
   });
 }
 
-function show(i) {
+// التصميم الجديد بييجي من ناحية السهم اللي اتضغط عليه
+let sliding = false;
+function slideImage(img, src, dir, onSwap) {
+  if (sliding) { img.src = src; onSwap && onSwap(); return; }
+  sliding = true;
+  const OUT = 170, IN = 280;
+  img.animate([
+    { transform: "translateX(0)", opacity: 1 },
+    { transform: `translateX(${-dir * 26}%)`, opacity: 0 }
+  ], { duration: OUT, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+  setTimeout(() => {
+    img.src = src;
+    onSwap && onSwap();
+    const enter = () => {
+      const back = img.animate([
+        { transform: `translateX(${dir * 26}%)`, opacity: 0 },
+        { transform: "translateX(0)", opacity: 1 }
+      ], { duration: IN, easing: "cubic-bezier(.2,.7,.25,1)", fill: "forwards" });
+      setTimeout(() => { back.cancel(); img.getAnimations().forEach(x => x.cancel()); sliding = false; }, IN + 20);
+    };
+    if (img.complete && img.naturalWidth) enter(); else img.addEventListener("load", enter, { once: true });
+  }, OUT);
+}
+function fadeBody() {
+  const body = document.querySelector(".vw-body");
+  if (!body || calm) return;
+  body.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+}
+
+function show(i, dir = 0) {
   const list = visible();
   current = (i + list.length) % list.length;
   const card = list[current];
   const p = PROJECTS[cards.indexOf(card)];
   const title = titleOf(p);
-  $("vImg").src = card.dataset.full;
-  $("vImg").alt = title;
-  requestAnimationFrame(fitViewerWidth);
-  $("vTitle").textContent = title;
-  $("vCat").textContent = catOf(p);
-  $("vMeta").textContent = p.size ? `${p.size[0]} × ${p.size[1]} px · ${p.fmt || "JPG"}${p.kb ? " · " + p.kb + " KB" : ""}` : "";
-  $("vCount").textContent = `${current + 1} / ${list.length}`;
-  renderPalette(p);
-  $("order").href = CONTACT.whatsapp
-    ? CONTACT.whatsapp + "?text=" + encodeURIComponent(T("order_like") + title)
-    : CONTACT.instagram || "#contact";
+  const src = card.dataset.full;
+  const paint = () => {
+    $("vImg").alt = title;
+    requestAnimationFrame(fitViewerWidth);
+    $("vTitle").textContent = title;
+    $("vCat").textContent = catOf(p);
+    $("vMeta").textContent = p.size ? `${p.size[0]} × ${p.size[1]} px · ${p.fmt || "JPG"}${p.kb ? " · " + p.kb + " KB" : ""}` : "";
+    $("vCount").textContent = `${current + 1} / ${list.length}`;
+    renderPalette(p);
+    $("order").href = CONTACT.whatsapp
+      ? CONTACT.whatsapp + "?text=" + encodeURIComponent(T("order_like") + title)
+      : CONTACT.instagram || "#contact";
+  };
+  if (dir && !calm && $("viewer").open) slideImage($("vImg"), src, dir, () => { paint(); fadeBody(); });
+  else { $("vImg").src = src; paint(); }
 }
 // السحب بالصباع للتنقل بين التصاميم
 let startX = null;
@@ -909,7 +942,7 @@ $("vImg").addEventListener("pointerup", e => {
   if (startX === null) return;
   const move = e.clientX - startX;
   startX = null;
-  if (Math.abs(move) > 50) show(current + (move > 0 ? 1 : -1));
+  if (Math.abs(move) > 50) show(current + (move > 0 ? 1 : -1), move > 0 ? -1 : 1);
 });
 $("vImg").draggable = false;
 
@@ -1065,13 +1098,14 @@ $("vImg").addEventListener("load", fitViewerWidth);
 addEventListener("resize", () => { if ($("viewer").open) fitViewerWidth(); });
 function openViewer(card) { show(visible().indexOf(card)); $("viewer").showModal(); }
 $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) $("viewer").close(); });
-$("next").onclick = () => show(current + 1);
-$("prev").onclick = () => show(current - 1);
+const sideOf = el => { const r = el.getBoundingClientRect(); return (r.left + r.width / 2) > innerWidth / 2 ? 1 : -1; };
+$("next").onclick = e => show(current + 1, sideOf(e.currentTarget));
+$("prev").onclick = e => show(current - 1, sideOf(e.currentTarget));
 $("close").onclick = () => $("viewer").close();
 $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) $("viewer").close(); });
 $("viewer").addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft") show(current + 1);
-  if (e.key === "ArrowRight") show(current - 1);
+  if (e.key === "ArrowLeft") show(current + 1, -1);
+  if (e.key === "ArrowRight") show(current - 1, 1);
 });
 
 // أزرار التواصل
