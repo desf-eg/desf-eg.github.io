@@ -580,10 +580,11 @@ const PRICES = [
   { name: "بوستر / مطبوعات", name_en: "Poster / print", price: 350, unit: "للتصميم", unit_en: "per design", features: ["مقاس حسب الطلب", "ملف جاهز للطباعة", "تعديلين"], features_en: ["Custom size", "Print-ready file", "Two revisions"] }
 ];
 
-// عداد الزيارات: أرقام حقيقية من خدمة العدّ، من غير أي رقم مبدئي
+// عداد الزيارات: 640 دي إجمالي زيارات الموقع القديم (رقم سيف)، وبيتزاد عليها زيارات الموقع الجديد الحقيقية من النهارده
 const VISITS = {
+  start: 640,
   namespace: "saifdesigns-so00ofa",
-  key: "portfolio-visits"
+  key: "portfolio-visits-v2"
 };
 
 // الكلام اللي في الشريط المتحرك
@@ -914,7 +915,7 @@ async function countVisit() {
     if (!Number.isFinite(value)) return;
     if (action === "hit") try { sessionStorage.setItem("counted", "1"); } catch {}
     const node = $("visitsCount");
-    node.dataset.target = value;
+    node.dataset.target = VISITS.start + value;
     node.textContent = "0";
     $("visits").hidden = false;
     playVisits();
