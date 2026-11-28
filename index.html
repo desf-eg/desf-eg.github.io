@@ -287,6 +287,8 @@ dialog img#vImg{display:block;width:100%;height:100%;max-width:100%;max-height:1
 .vw-nav{position:absolute;inset-inline:0;top:50%;translate:0 -50%;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
 .vw-nav button{pointer-events:auto;width:40px;height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(8,8,10,.6);color:#fff;backdrop-filter:blur(6px);font-size:1rem;line-height:1;display:grid;place-items:center;padding:0;margin:0;cursor:pointer;transition:background .2s,color .2s}
 .vw-nav button:hover{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.vw-close{position:absolute;top:10px;inset-inline-start:10px;z-index:2;width:36px;height:36px;padding:0;margin:0;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(8,8,10,.62);color:#fff;backdrop-filter:blur(6px);display:grid;place-items:center;font:400 1rem/1 system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.vw-close:hover{background:var(--accent);color:var(--on-accent);border-color:transparent}
 .vw-body{flex:0 0 auto;padding:16px clamp(14px,2.6vw,22px) 18px;display:flex;flex-direction:column;gap:12px}
 .vw-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:flex-start}
 #vTitle{margin:0;font-size:clamp(1rem,2.2vw,1.22rem);font-weight:700;line-height:1.45}
@@ -301,10 +303,11 @@ dialog img#vImg{display:block;width:100%;height:100%;max-width:100%;max-height:1
 .sw.copied b{color:var(--accent)}
 .vw-foot{display:flex;flex-direction:column;align-items:stretch;gap:11px;border-top:1px solid var(--line);padding-top:13px}
 .vw-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.vw-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vw-actions{display:flex}
+.vw-actions .order{flex:1;text-align:center;white-space:nowrap}
 #vMeta{font-size:.72rem;color:var(--muted);direction:ltr}
 #vCount{font-size:.75rem;color:var(--muted);direction:ltr}
-dialog .order{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:10px 22px;font-weight:600;font-size:.85rem;text-decoration:none}
+dialog .order{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:11px 22px;font-weight:600;font-size:.86rem;text-decoration:none}
 dialog button.vbtn{color:var(--text);border:1px solid var(--line);background:transparent;border-radius:99px;padding:9px 18px;margin:0;cursor:pointer;font:inherit;font-size:.82rem}
 dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:640px){
@@ -564,6 +567,7 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
   <div class="vw">
     <div class="vw-stage">
       <img id="vImg" src="" alt="">
+      <button type="button" class="vw-close" id="close" data-i18n-aria="v_close" aria-label="إغلاق">✕</button>
       <div class="vw-nav">
         <button type="button" id="prev" data-i18n-aria="v_prev" aria-label="السابق">→</button>
         <button type="button" id="next" data-i18n-aria="v_next" aria-label="التالي">←</button>
@@ -585,7 +589,6 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
         </div>
         <div class="vw-actions">
           <a class="order" id="order" target="_blank" rel="noopener" data-i18n="v_order">عايز تصميم زي ده؟ ↗</a>
-          <button type="button" class="vbtn" id="close" data-i18n="v_close">إغلاق ✕</button>
         </div>
       </div>
     </div>
@@ -741,7 +744,7 @@ const I18N = {
   aria_viewer: ["عرض التصميم", "Design viewer"],
   v_prev: ["التصميم السابق", "Previous design"],
   v_next: ["التصميم التالي", "Next design"],
-  v_close: ["إغلاق ✕", "Close ✕"],
+  v_close: ["إغلاق", "Close"],
   v_order: ["عايز تصميم زي ده؟ ↗", "Want a design like this? ↗"],
   v_palette: ["الألوان المستخدمة", "Colors used"],
   v_copy: ["انسخ الكود", "Copy"],
