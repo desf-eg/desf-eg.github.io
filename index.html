@@ -94,6 +94,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px;ga
 .links a{color:var(--muted);transition:color .25s}
 .links a:hover{color:var(--text)}
 .theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.lang{height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:.8rem;color:var(--muted);transition:color .25s,border-color .25s,transform .4s var(--ease)}
+.lang:hover{color:var(--text);border-color:var(--text)}
 .theme:hover{transform:rotate(180deg)}
 .theme::before{content:"";width:15px;height:15px;border-radius:50%;background:linear-gradient(90deg,var(--text) 50%,transparent 50%);border:1.5px solid var(--text)}
 
@@ -126,8 +128,8 @@ h1{font-size:clamp(2.5rem,8.4vw,6.4rem);font-weight:800;line-height:1.3;max-widt
 .marquee{border-block:1px solid var(--line);overflow:hidden;direction:ltr;padding:18px 0}
 .track{display:flex;width:max-content;animation:slide 28s linear infinite}
 .group{display:flex;flex-shrink:0}
-.group span{direction:rtl;white-space:nowrap;padding-inline:28px;font-size:1.15rem;font-weight:600}
-.group span::after{content:"✦";color:var(--accent);margin-right:56px}
+.group span{white-space:nowrap;padding-inline:28px;font-size:1.15rem;font-weight:600}
+.group span::after{content:"✦";color:var(--accent);margin-inline-end:56px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* الأعمال */
@@ -140,7 +142,7 @@ h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;line-height:1.4}
 .filters button:hover{color:var(--text)}
 .filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
 .grid{columns:3;column-gap:18px}
-.card{display:block;width:100%;break-inside:avoid;margin-bottom:18px;position:relative;border-radius:18px;overflow:hidden;background:var(--surface);text-align:right;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease)}
+.card{display:block;width:100%;break-inside:avoid;margin-bottom:18px;position:relative;border-radius:18px;overflow:hidden;background:var(--surface);text-align:start;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease)}
 .card[hidden]{display:none}
 .card.pop{animation:pop .6s var(--ease) both}
 @keyframes pop{from{opacity:0;scale:.94}}
@@ -202,15 +204,16 @@ h1{font-size:clamp(2.5rem,6.4vw,5.1rem)}
 .plan{width:calc((100% - 32px)/3)}
 .plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px;transition:transform .35s var(--ease),border-color .35s}
 .plan:hover{transform:translateY(-6px);border-color:var(--accent)}
-.plan.featured{border-color:var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface) 65%)}
+.plan.featured{border:2px solid var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface) 65%);box-shadow:0 18px 44px -18px color-mix(in srgb,var(--accent) 45%,transparent)}
 .plan .pill{position:absolute;top:18px;left:18px;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:3px 12px;font-size:.7rem;font-weight:600}
 .plan h3{font-size:1.05rem;margin-top:12px}
 .plan .price{margin:14px 0 2px;color:var(--muted);font-size:.8rem}
 .plan .price strong{font-size:2.4rem;font-weight:800;color:var(--text);margin-inline:6px;font-variant-numeric:tabular-nums}
 .plan small{color:var(--muted);font-size:.75rem}
+.plan .per{color:var(--accent);font-size:.8rem;font-weight:600;margin:8px 0 0}
 .plan ul{list-style:none;margin:20px 0 26px;font-size:.88rem;font-weight:300}
 .plan li{padding:5px 0}
-.plan li::before{content:"✓";color:var(--accent);font-weight:600;margin-left:10px}
+.plan li::before{content:"✓";color:var(--accent);font-weight:600;margin-inline-end:10px}
 .plan .btn{margin-top:auto;justify-content:center;padding:11px 20px}
 .plan.featured .btn{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .note{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
@@ -237,6 +240,10 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
 .js .reveal{opacity:0;translate:0 40px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
 .js .reveal.in{opacity:1;translate:0 0}
 
+@media (min-width:861px){
+  .plan.featured{transform:scale(1.04)}
+  .plan.featured:hover{transform:scale(1.04) translateY(-6px)}
+}
 @media (max-width:860px){
   .grid{columns:2;column-gap:12px}
   .card{margin-bottom:12px;border-radius:14px}
@@ -261,11 +268,13 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
   .links{gap:11px;font-size:.76rem}
   .links a[href="#about"]{display:none}
   .logo{font-size:.95rem}
-  .logo .mark{width:28px;height:28px;margin-right:7px}
+  .logo .mark{width:28px;height:28px;margin-inline-end:7px}
   .theme{width:34px;height:34px;flex-shrink:0}
+  .lang{height:34px;padding:0 12px;font-size:.72rem;flex-shrink:0}
   footer{padding-bottom:90px}
   .block{padding-top:80px}
 }
+[dir=ltr] .progress,[dir=ltr] .bar i{transform-origin:left}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -274,7 +283,7 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
 </style>
 </head>
 <body>
-<div class="loader" id="loader" role="status" aria-label="جاري تحميل الموقع">
+<div class="loader" id="loader" role="status" data-i18n-aria="aria_loader" aria-label="جاري تحميل الموقع">
   <div class="art">
     <svg viewBox="216 193 820 820" aria-hidden="true">
       <path class="side-a" pathLength="1" d="M687.0 196.0L529.2 287.8L399.2 361.0L385.5 370.8L376.2 379.8L363.5 397.2L355.8 414.0L351.8 429.8L350.5 446.8L352.8 465.2L357.8 480.5L368.0 498.8L379.5 512.2L392.2 522.8L443.2 555.5L511.8 593.0L514.0 591.8L532.8 569.5L554.2 539.0L568.8 514.5L580.5 490.2L494.8 443.0L483.5 433.2L476.2 423.0L471.0 408.8L470.8 391.8L475.0 378.0L482.0 366.5L491.5 356.8L599.8 272.0L641.8 236.8Z"/>
@@ -288,7 +297,7 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
   <div class="name">SAIF DESIGNS</div>
   <div class="bar"><i id="barFill"></i></div>
   <output id="percent">0%</output>
-  <span class="skip">دوس في أي مكان للتخطي</span>
+  <span class="skip" data-i18n="loader_skip">دوس في أي مكان للتخطي</span>
 </div>
 <div class="progress" id="progress"></div>
 
@@ -296,11 +305,12 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
   <nav class="wrap">
     <a href="#top" class="logo"><i class="mark" aria-hidden="true"></i>Saif Designs<b>.</b></a>
     <div class="links">
-      <a href="#work">أعمالي</a>
-      <a href="#prices">الأسعار</a>
-      <a href="#about">عني</a>
-      <a href="#contact" class="hide">تواصل</a>
-      <button class="theme" id="theme" aria-label="تغيير بين الوضع الفاتح والغامق"></button>
+      <a href="#work" data-i18n="nav_work">أعمالي</a>
+      <a href="#prices" data-i18n="nav_prices">الأسعار</a>
+      <a href="#about" data-i18n="nav_about">عني</a>
+      <a href="#contact" class="hide" data-i18n="nav_contact">تواصل</a>
+      <button class="lang" id="lang" aria-label="Switch to English">EN</button>
+      <button class="theme" id="theme" data-i18n-aria="aria_theme" aria-label="تغيير بين الوضع الفاتح والغامق"></button>
     </div>
   </nav>
 </header>
@@ -310,21 +320,21 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
     <div class="glow" id="glow"></div>
     <div class="wrap">
       <div>
-      <div class="tag fade"><i></i> سيف بدوي — مصمم جرافيك</div>
+      <div class="tag fade"><i></i><span data-i18n="hero_tag">سيف بدوي — مصمم جرافيك</span></div>
       <h1>
-        <span class="word" style="--i:0"><span>تصاميم</span></span>
-        <span class="word" style="--i:1"><span>بسيطة،</span></span>
-        <span class="word hl" style="--i:2"><span>تأثيرها</span></span>
-        <span class="word hl" style="--i:3"><span>كبير.</span></span>
+        <span class="word" style="--i:0"><span data-i18n="h1_0">تصاميم</span></span>
+        <span class="word" style="--i:1"><span data-i18n="h1_1">بسيطة،</span></span>
+        <span class="word hl" style="--i:2"><span data-i18n="h1_2">تأثيرها</span></span>
+        <span class="word hl" style="--i:3"><span data-i18n="h1_3">كبير.</span></span>
       </h1>
-      <p class="lead fade" style="--d:.7s">بحوّل الأفكار لشكل بصري نضيف ومريح للعين، من غير زحمة.</p>
+      <p class="lead fade" style="--d:.7s" data-i18n="hero_lead">بحوّل الأفكار لشكل بصري نضيف ومريح للعين، من غير زحمة.</p>
       <div class="actions fade" style="--d:.9s">
-        <a href="#work" class="btn primary">شوف أعمالي ↓</a>
-        <a href="#contact" class="btn">كلّمني</a>
+        <a href="#work" class="btn primary" data-i18n="hero_cta1">شوف أعمالي ↓</a>
+        <a href="#contact" class="btn" data-i18n="hero_cta2">كلّمني</a>
       </div>
       <div class="stats fade" style="--d:1.1s">
-        <div><strong id="designCount">0</strong><span>تصميم في المعرض</span></div>
-        <div id="visitsBox" hidden><strong id="visits"></strong><span>زيارة للموقع</span></div>
+        <div><strong id="designCount">0</strong><span data-i18n="stat_designs">تصميم في المعرض</span></div>
+        <div id="visitsBox" hidden><strong id="visits"></strong><span data-i18n="stat_visits">زيارة للموقع</span></div>
       </div>
       </div>
       <div class="art-stack">
@@ -344,7 +354,7 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
 
   <section class="wrap block" id="work">
     <div class="head reveal">
-      <div><span class="eyebrow">معرض الأعمال</span><h2>تصاميمي</h2></div>
+      <div><span class="eyebrow" data-i18n="work_eyebrow">معرض الأعمال</span><h2 data-i18n="work_h2">تصاميمي</h2></div>
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -352,63 +362,63 @@ dialog button{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99p
 
   <section class="wrap block" id="insta" hidden>
     <div class="head">
-      <div><span class="eyebrow">بيتحدّث تلقائي</span><h2>جديد على إنستجرام</h2></div>
-      <a class="btn" id="igFollow" target="_blank" rel="noopener">تابعني ↗</a>
+      <div><span class="eyebrow" data-i18n="ig_eyebrow">بيتحدّث تلقائي</span><h2 data-i18n="ig_h2">جديد على إنستجرام</h2></div>
+      <a class="btn" id="igFollow" target="_blank" rel="noopener" data-i18n="ig_follow">تابعني ↗</a>
     </div>
     <div class="grid" id="igGrid"></div>
   </section>
 
   <section class="wrap block about" id="about">
     <div class="reveal">
-      <span class="eyebrow">عني</span>
-      <h2>أنا سيف، ببدأ من الفكرة قبل الشكل.</h2>
-      <p>مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.</p>
+      <span class="eyebrow" data-i18n="about_eyebrow">عني</span>
+      <h2 data-i18n="about_h2">أنا سيف، ببدأ من الفكرة قبل الشكل.</h2>
+      <p data-i18n="about_p">مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.</p>
     </div>
     <ul class="services reveal">
-      <li><em>01</em><div><h3>الهوية البصرية</h3><p>لوجو وألوان وخطوط تعبّر عن البراند.</p></div></li>
-      <li><em>02</em><div><h3>تصاميم السوشيال ميديا</h3><p>بوستات وستوريز بشكل متناسق.</p></div></li>
-      <li><em>03</em><div><h3>إعلانات المنتجات</h3><p>تصاميم تبرز المنتج ومميزاته وتلفت النظر.</p></div></li>
+      <li><em>01</em><div><h3 data-i18n="svc1_h">الهوية البصرية</h3><p data-i18n="svc1_p">لوجو وألوان وخطوط تعبّر عن البراند.</p></div></li>
+      <li><em>02</em><div><h3 data-i18n="svc2_h">تصاميم السوشيال ميديا</h3><p data-i18n="svc2_p">بوستات وستوريز بشكل متناسق.</p></div></li>
+      <li><em>03</em><div><h3 data-i18n="svc3_h">إعلانات المنتجات</h3><p data-i18n="svc3_p">تصاميم تبرز المنتج ومميزاته وتلفت النظر.</p></div></li>
     </ul>
   </section>
 
   <section class="wrap block" id="process">
-    <div class="head reveal"><div><span class="eyebrow">خطوات الشغل</span><h2>بنشتغل إزاي؟</h2></div></div>
+    <div class="head reveal"><div><span class="eyebrow" data-i18n="proc_eyebrow">خطوات الشغل</span><h2 data-i18n="proc_h2">بنشتغل إزاي؟</h2></div></div>
     <ol class="steps reveal">
-      <li><h3>الفكرة</h3><p>نتكلم عن المنتج والجمهور والهدف من التصميم.</p></li>
-      <li><h3>أول تصور</h3><p>بجهز شكل مبدئي تشوفه وتقول رأيك.</p></li>
-      <li><h3>التعديلات</h3><p>نظبط التفاصيل لحد ما نوصل للشكل المناسب.</p></li>
-      <li><h3>التسليم</h3><p>ملفات جاهزة للنشر أو الطباعة.</p></li>
+      <li><h3 data-i18n="step1_h">الفكرة</h3><p data-i18n="step1_p">نتكلم عن المنتج والجمهور والهدف من التصميم.</p></li>
+      <li><h3 data-i18n="step2_h">أول تصور</h3><p data-i18n="step2_p">بجهز شكل مبدئي تشوفه وتقول رأيك.</p></li>
+      <li><h3 data-i18n="step3_h">التعديلات</h3><p data-i18n="step3_p">نظبط التفاصيل لحد ما نوصل للشكل المناسب.</p></li>
+      <li><h3 data-i18n="step4_h">التسليم</h3><p data-i18n="step4_p">ملفات جاهزة للنشر أو الطباعة.</p></li>
     </ol>
   </section>
 
   <section class="wrap block" id="prices">
-    <div class="head reveal"><div><span class="eyebrow">الأسعار</span><h2>اختار اللي يناسبك</h2></div></div>
+    <div class="head reveal"><div><span class="eyebrow" data-i18n="prices_eyebrow">الأسعار</span><h2 data-i18n="prices_h2">اختار اللي يناسبك</h2></div></div>
     <div class="plans reveal" id="plans"></div>
-    <p class="note">الأسعار تبدأ من الأرقام دي، والسعر النهائي بيتحدد حسب تفاصيل الشغل.</p>
+    <p class="note" data-i18n="prices_note">الأسعار تبدأ من الأرقام دي، والسعر النهائي بيتحدد حسب تفاصيل الشغل.</p>
   </section>
 
   <section class="wrap contact reveal" id="contact">
-    <h2>عندك فكرة؟ يلا ننفذها.</h2>
-    <p>ابعتلي رسالة ونتكلم في التفاصيل.</p>
+    <h2 data-i18n="contact_h2">عندك فكرة؟ يلا ننفذها.</h2>
+    <p data-i18n="contact_p">ابعتلي رسالة ونتكلم في التفاصيل.</p>
     <div class="actions" id="social"></div>
   </section>
 </main>
 
 <footer class="wrap">
-  <span>© <span id="year"></span> سيف بدوي</span>
-  <a href="#top">ارجع لفوق ↑</a>
+  <span>© <span id="year"></span> <span data-i18n="footer_name">سيف بدوي</span></span>
+  <a href="#top" data-i18n="footer_top">ارجع لفوق ↑</a>
 </footer>
 
-<a class="fab" id="fab" href="#contact">تواصل معايا</a>
+<a class="fab" id="fab" href="#contact" data-i18n="fab">تواصل معايا</a>
 
-<dialog id="viewer" aria-label="عرض التصميم">
+<dialog id="viewer" data-i18n-aria="aria_viewer" aria-label="عرض التصميم">
   <img id="vImg" src="" alt="">
   <p id="vTitle"></p>
   <div id="vCount"></div>
-  <button id="prev">→ السابق</button>
-  <button id="close">إغلاق ✕</button>
-  <button id="next">التالي ←</button>
-  <div><a class="order" id="order" target="_blank" rel="noopener">عايز تصميم زي ده؟ ↗</a></div>
+  <button id="prev" data-i18n="v_prev">→ السابق</button>
+  <button id="close" data-i18n="v_close">إغلاق ✕</button>
+  <button id="next" data-i18n="v_next">التالي ←</button>
+  <div><a class="order" id="order" target="_blank" rel="noopener" data-i18n="v_order">عايز تصميم زي ده؟ ↗</a></div>
 </dialog>
 
 <script>
@@ -428,16 +438,16 @@ const CONTACT = {
 // أول ٣ تصاميم بيظهروا في واجهة الموقع
 // thumb اختيارية: نسخة صغيرة عشان الموقع يفتح أسرع (لو مش عندك امسحها)
 const PROJECTS = [
-  { title: "تجميعة MSI Gaming PC", category: "إعلانات منتجات", image: "images/msi.jpg", thumb: "images/thumbs/msi.webp" },
-  { title: "خل التفاح — M.Busto", category: "إعلانات منتجات", image: "images/vinegar.jpg", thumb: "images/thumbs/vinegar.webp" },
-  { title: "زيت جوز الهند — الحواج", category: "إعلانات منتجات", image: "images/coconut.jpg", thumb: "images/thumbs/coconut.webp" },
-  { title: "هودي Adidas", category: "إعلانات منتجات", image: "images/hoodie.jpg", thumb: "images/thumbs/hoodie.webp" },
-  { title: "سماعات AMD Ryzen RZ-09", category: "إعلانات منتجات", image: "images/earbuds.jpg", thumb: "images/thumbs/earbuds.webp" },
+  { title: "تجميعة MSI Gaming PC", title_en: "MSI Gaming PC build", category: "إعلانات منتجات", image: "images/msi.jpg", thumb: "images/thumbs/msi.webp" },
+  { title: "خل التفاح — M.Busto", title_en: "Apple cider vinegar — M.Busto", category: "إعلانات منتجات", image: "images/vinegar.jpg", thumb: "images/thumbs/vinegar.webp" },
+  { title: "زيت جوز الهند — الحواج", title_en: "Coconut oil — El Hawag", category: "إعلانات منتجات", image: "images/coconut.jpg", thumb: "images/thumbs/coconut.webp" },
+  { title: "هودي Adidas", title_en: "Adidas hoodie", category: "إعلانات منتجات", image: "images/hoodie.jpg", thumb: "images/thumbs/hoodie.webp" },
+  { title: "سماعات AMD Ryzen RZ-09", title_en: "AMD Ryzen RZ-09 earbuds", category: "إعلانات منتجات", image: "images/earbuds.jpg", thumb: "images/thumbs/earbuds.webp" },
   { title: "كريستيانو رونالدو — الهدف ١٠٠٠", category: "تصاميم رياضية", image: "images/ronaldo.jpg", thumb: "images/thumbs/ronaldo.webp" },
   { title: "عسل نوار البرسيم — امتنان", category: "إعلانات منتجات", image: "images/honey.jpg", thumb: "images/thumbs/honey.webp" },
   { title: "Adidas Adizero Adios Pro 3", category: "إعلانات منتجات", image: "images/adizero.jpg", thumb: "images/thumbs/adizero.webp" },
   { title: "ديوان البن — قهوة عربي", category: "إعلانات منتجات", image: "images/diwan.jpg", thumb: "images/thumbs/diwan.webp" },
-  { title: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp" }
+  { title: "Logitech G", title_en: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp" }
 ];
 
 // إنستجرام التلقائي: الصق هنا لينك الـ JSON Feed من behold.so
@@ -446,11 +456,11 @@ const INSTAGRAM_FEED = "";
 
 // قايمة الأسعار (بالجنيه) — عدّل براحتك، ولو عايز تخفيها خليها []
 const PRICES = [
-  { name: "بوست سوشيال ميديا", price: 250, unit: "للتصميم", features: ["تصميم واحد", "مقاس مناسب للمنصة", "تعديلين"] },
-  { name: "إعلان منتج احترافي", price: 400, unit: "للتصميم", features: ["دمج المنتج في مشهد", "عرض المميزات بأيقونات", "تعديلين"] },
-  { name: "باقة ١٢ بوست", price: 1200, unit: "للباقة", tag: "باقة موفّرة", features: ["١٢ بوست بستايل متناسق", "تسليم على دفعات", "توفير ١٨٠٠ ج عن الشراء المنفرد"] },
-  { name: "هوية بصرية", price: 1200, unit: "للمشروع", features: ["لوجو", "ألوان وخطوط", "دليل استخدام مختصر"] },
-  { name: "بوستر / مطبوعات", price: 350, unit: "للتصميم", features: ["مقاس حسب الطلب", "ملف جاهز للطباعة", "تعديلين"] }
+  { name: "بوست سوشيال ميديا", name_en: "Social media post", price: 250, unit: "للتصميم", unit_en: "per design", features: ["تصميم واحد", "مقاس مناسب للمنصة", "تعديلين"], features_en: ["One design", "Sized for the platform", "Two revisions"] },
+  { name: "إعلان منتج احترافي", name_en: "Professional product ad", price: 400, unit: "للتصميم", unit_en: "per design", features: ["دمج المنتج في مشهد", "عرض المميزات بأيقونات", "تعديلين"], features_en: ["Product blended into a scene", "Features shown with icons", "Two revisions"] },
+  { name: "باقة ١٢ بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack", tag: "الأكثر طلباً", tag_en: "Most requested", per: "حوالي ١٠٠ جنيه للبوست", per_en: "About 100 EGP per post", features: ["١٢ بوست بستايل متناسق", "تسليم على دفعات", "توفير ١٨٠٠ ج عن الشراء المنفرد"], features_en: ["12 posts in a consistent style", "Delivery in batches", "Save 1,800 EGP vs buying separately"] },
+  { name: "هوية بصرية", name_en: "Brand identity", price: 1200, unit: "للمشروع", unit_en: "per project", features: ["لوجو", "ألوان وخطوط", "دليل استخدام مختصر"], features_en: ["Logo", "Colors and type", "Short usage guide"] },
+  { name: "بوستر / مطبوعات", name_en: "Poster / print", price: 350, unit: "للتصميم", unit_en: "per design", features: ["مقاس حسب الطلب", "ملف جاهز للطباعة", "تعديلين"], features_en: ["Custom size", "Print-ready file", "Two revisions"] }
 ];
 
 // عداد الزيارات: بيبدأ من الرقم ده (زيارات موقعك القديم) وبيزيد عليه
@@ -461,13 +471,98 @@ const VISITS = {
 };
 
 // الكلام اللي في الشريط المتحرك
-const MARQUEE = ["إعلانات منتجات", "هوية بصرية", "سوشيال ميديا", "تصاميم رياضية", "بوسترات"];
+const MARQUEE = [
+  ["إعلانات منتجات", "Product ads"],
+  ["هوية بصرية", "Brand identity"],
+  ["سوشيال ميديا", "Social media"],
+  ["تصاميم رياضية", "Sports designs"],
+  ["بوسترات", "Posters"]
+];
 
 /* ============================================================ */
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// اللغة: عربي (الافتراضي) / English — الاختيار بيتحفظ في localStorage
+let lang = "ar";
+const I18N = {
+  meta_title: ["Saif Designs | سيف بدوي — مصمم جرافيك", "Saif Designs | Saif Badawi — Graphic Designer"],
+  meta_desc: ["معرض أعمال سيف بدوي، مصمم جرافيك.", "The graphic design portfolio of Saif Badawi."],
+  meta_ogdesc: ["سيف بدوي — مصمم جرافيك: إعلانات منتجات، هوية بصرية، وسوشيال ميديا. شوف الشغل واطلب تصميمك.", "Saif Badawi — graphic designer: product ads, brand identity and social media. See the work and order your design."],
+  nav_work: ["أعمالي", "Work"],
+  nav_prices: ["الأسعار", "Pricing"],
+  nav_about: ["عني", "About"],
+  nav_contact: ["تواصل", "Contact"],
+  aria_theme: ["تغيير بين الوضع الفاتح والغامق", "Toggle light and dark mode"],
+  aria_loader: ["جاري تحميل الموقع", "Loading the site"],
+  loader_skip: ["دوس في أي مكان للتخطي", "Click anywhere to skip"],
+  hero_tag: ["سيف بدوي — مصمم جرافيك", "Saif Badawi — Graphic Designer"],
+  h1_0: ["تصاميم", "Simple"],
+  h1_1: ["بسيطة،", "designs,"],
+  h1_2: ["تأثيرها", "big"],
+  h1_3: ["كبير.", "impact."],
+  hero_lead: ["بحوّل الأفكار لشكل بصري نضيف ومريح للعين، من غير زحمة.", "I turn ideas into clean, easy-on-the-eye visuals, without the clutter."],
+  hero_cta1: ["شوف أعمالي ↓", "See my work ↓"],
+  hero_cta2: ["كلّمني", "Contact me"],
+  stat_designs: ["تصميم في المعرض", "designs in the gallery"],
+  stat_visits: ["زيارة للموقع", "site visits"],
+  work_eyebrow: ["معرض الأعمال", "Portfolio"],
+  work_h2: ["تصاميمي", "My designs"],
+  all: ["الكل", "All"],
+  view_prefix: ["عرض ", "View "],
+  ig_eyebrow: ["بيتحدّث تلقائي", "Updated automatically"],
+  ig_h2: ["جديد على إنستجرام", "New on Instagram"],
+  ig_follow: ["تابعني ↗", "Follow me ↗"],
+  ig_video: ["فيديو ▶", "Video ▶"],
+  ig_post: ["إنستجرام ↗", "Instagram ↗"],
+  ig_alt: ["بوست من إنستجرام", "Instagram post"],
+  about_eyebrow: ["عني", "About"],
+  about_h2: ["أنا سيف، ببدأ من الفكرة قبل الشكل.", "I'm Saif. I start from the idea before the look."],
+  about_p: ["مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.", "Graphic designer. I love calm design that delivers the message clearly. Every element in a design has to have a reason."],
+  svc1_h: ["الهوية البصرية", "Brand identity"],
+  svc1_p: ["لوجو وألوان وخطوط تعبّر عن البراند.", "A logo, colors and type that express the brand."],
+  svc2_h: ["تصاميم السوشيال ميديا", "Social media designs"],
+  svc2_p: ["بوستات وستوريز بشكل متناسق.", "Posts and stories in a consistent style."],
+  svc3_h: ["إعلانات المنتجات", "Product ads"],
+  svc3_p: ["تصاميم تبرز المنتج ومميزاته وتلفت النظر.", "Designs that show off the product and its features and catch the eye."],
+  proc_eyebrow: ["خطوات الشغل", "The process"],
+  proc_h2: ["بنشتغل إزاي؟", "How does it work?"],
+  step1_h: ["الفكرة", "The idea"],
+  step1_p: ["نتكلم عن المنتج والجمهور والهدف من التصميم.", "We talk about the product, the audience and the goal of the design."],
+  step2_h: ["أول تصور", "First draft"],
+  step2_p: ["بجهز شكل مبدئي تشوفه وتقول رأيك.", "I prepare an initial concept for you to see and react to."],
+  step3_h: ["التعديلات", "Revisions"],
+  step3_p: ["نظبط التفاصيل لحد ما نوصل للشكل المناسب.", "We fine-tune the details until we reach the right look."],
+  step4_h: ["التسليم", "Delivery"],
+  step4_p: ["ملفات جاهزة للنشر أو الطباعة.", "Files ready to publish or print."],
+  prices_eyebrow: ["الأسعار", "Pricing"],
+  prices_h2: ["اختار اللي يناسبك", "Pick what suits you"],
+  prices_note: ["الأسعار تبدأ من الأرقام دي، والسعر النهائي بيتحدد حسب تفاصيل الشغل.", "Prices start from these numbers; the final price depends on the details of the work."],
+  from: ["يبدأ من", "From"],
+  egp: ["ج.م", "EGP"],
+  order_now: ["اطلب دلوقتي", "Order now"],
+  order_msg: ["عايز أطلب: ", "I'd like to order: "],
+  order_like: ["عايز تصميم زي: ", "I'd like a design like: "],
+  contact_h2: ["عندك فكرة؟ يلا ننفذها.", "Got an idea? Let's make it."],
+  contact_p: ["ابعتلي رسالة ونتكلم في التفاصيل.", "Send me a message and we'll talk through the details."],
+  c_instagram: ["إنستجرام", "Instagram"],
+  c_whatsapp: ["واتساب", "WhatsApp"],
+  c_email: ["إيميل", "Email"],
+  footer_name: ["سيف بدوي", "Saif Badawi"],
+  footer_top: ["ارجع لفوق ↑", "Back to top ↑"],
+  fab: ["تواصل معايا", "Contact me"],
+  aria_viewer: ["عرض التصميم", "Design viewer"],
+  v_prev: ["→ السابق", "← Prev"],
+  v_next: ["التالي ←", "Next →"],
+  v_close: ["إغلاق ✕", "Close ✕"],
+  v_order: ["عايز تصميم زي ده؟ ↗", "Want a design like this? ↗"]
+};
+const T = k => I18N[k][lang === "en" ? 1 : 0];
+const CAT_EN = { "إعلانات منتجات": "Product ads" };
+const titleOf = p => lang === "en" ? (p.title_en || p.title) : p.title;
+const catOf = p => lang === "en" ? (CAT_EN[p.category] || p.category) : p.category;
 
 // شكل مؤقت لو صورة مش موجودة
 function placeholder(i) {
@@ -488,11 +583,15 @@ function placeholder(i) {
 document.documentElement.classList.add("js");
 
 // الشريط المتحرك
-for (let g = 0; g < 2; g++) {
-  const group = el("div", { className: "group" });
-  for (let r = 0; r < 3; r++) MARQUEE.forEach(t => group.append(el("span", { textContent: t })));
-  $("track").append(group);
+function buildMarquee() {
+  $("track").textContent = "";
+  for (let g = 0; g < 2; g++) {
+    const group = el("div", { className: "group" });
+    for (let r = 0; r < 3; r++) MARQUEE.forEach(m => group.append(el("span", { textContent: m[lang === "en" ? 1 : 0] })));
+    $("track").append(group);
+  }
 }
+buildMarquee();
 
 // صورة بنسخة صغيرة، ولو مش موجودة يجرب الأصلية وبعدها شكل مؤقت
 function picture(p, i) {
@@ -533,19 +632,24 @@ const cards = PROJECTS.map((p, i) => {
 });
 
 // الفلاتر
-["الكل", ...new Set(PROJECTS.map(p => p.category))].forEach((name, i) => {
-  const b = el("button", { textContent: name, type: "button" });
-  b.setAttribute("aria-pressed", i === 0);
-  b.onclick = () => {
-    [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", x === b));
-    cards.forEach(c => {
-      c.hidden = i !== 0 && c.dataset.category !== name;
-      c.classList.remove("reveal", "in", "pop");
-      if (!c.hidden) { void c.offsetWidth; c.classList.add("pop"); }
-    });
-  };
-  $("filters").append(b);
-});
+const cats = [...new Set(PROJECTS.map(p => p.category))];
+function buildFilters() {
+  $("filters").textContent = "";
+  [T("all"), ...cats.map(c => lang === "en" ? (CAT_EN[c] || c) : c)].forEach((name, i) => {
+    const b = el("button", { textContent: name, type: "button" });
+    b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => {
+      [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      cards.forEach(c => {
+        c.hidden = i !== 0 && c.dataset.category !== cats[i - 1];
+        c.classList.remove("reveal", "in", "pop");
+        if (!c.hidden) { void c.offsetWidth; c.classList.add("pop"); }
+      });
+    };
+    $("filters").append(b);
+  });
+}
+buildFilters();
 
 // عرض الصورة بحجم كبير
 let current = 0;
@@ -560,7 +664,7 @@ function show(i) {
   $("vTitle").textContent = title;
   $("vCount").textContent = `${current + 1} / ${list.length}`;
   $("order").href = CONTACT.whatsapp
-    ? CONTACT.whatsapp + "?text=" + encodeURIComponent("عايز تصميم زي: " + title)
+    ? CONTACT.whatsapp + "?text=" + encodeURIComponent(T("order_like") + title)
     : CONTACT.instagram || "#contact";
 }
 // السحب بالصباع للتنقل بين التصاميم
@@ -578,7 +682,7 @@ $("vImg").draggable = false;
 // صور الواجهة
 PROJECTS.slice(0, 3).forEach((p, i) => {
   const b = el("button", { type: "button" });
-  b.setAttribute("aria-label", "عرض " + p.title);
+  b.setAttribute("aria-label", T("view_prefix") + titleOf(p));
   b.append(picture(p, i));
   b.onclick = () => {
     $("filters").children[0].click();
@@ -596,24 +700,32 @@ if ("IntersectionObserver" in window)
   new IntersectionObserver(([e]) => { atContact = e.isIntersecting; toggleFab(); }).observe($("contact"));
 
 // قايمة الأسعار
-PRICES.forEach(p => {
-  const plan = el("article", { className: "plan" + (p.tag ? " featured" : "") });
-  if (p.tag) plan.append(el("span", { className: "pill", textContent: p.tag }));
-  const price = el("p", { className: "price" });
-  price.append("يبدأ من", el("strong", { textContent: p.price.toLocaleString("en") }), "ج.م");
-  const list = el("ul");
-  p.features.forEach(f => list.append(el("li", { textContent: f })));
-  const order = el("a", { className: "btn", textContent: "اطلب دلوقتي", target: "_blank", rel: "noopener" });
-  order.href = CONTACT.whatsapp
-    ? CONTACT.whatsapp + "?text=" + encodeURIComponent("عايز أطلب: " + p.name)
-    : CONTACT.instagram || "#contact";
-  plan.append(el("h3", { textContent: p.name }), price, el("small", { textContent: p.unit }), list, order);
-  $("plans").append(plan);
-});
-if (!PRICES.length) {
-  $("prices").hidden = true;
-  document.querySelector('a[href="#prices"]').remove();
+function buildPlans() {
+  $("plans").textContent = "";
+  PRICES.forEach(p => {
+    const tag = lang === "en" ? p.tag_en : p.tag;
+    const plan = el("article", { className: "plan" + (tag ? " featured" : "") });
+    if (tag) plan.append(el("span", { className: "pill", textContent: tag }));
+    const price = el("p", { className: "price" });
+    price.append(T("from"), el("strong", { textContent: p.price.toLocaleString("en") }), T("egp"));
+    const list = el("ul");
+    (lang === "en" ? p.features_en : p.features).forEach(f => list.append(el("li", { textContent: f })));
+    const order = el("a", { className: "btn", textContent: T("order_now"), target: "_blank", rel: "noopener" });
+    order.href = CONTACT.whatsapp
+      ? CONTACT.whatsapp + "?text=" + encodeURIComponent(T("order_msg") + (lang === "en" ? p.name_en : p.name))
+      : CONTACT.instagram || "#contact";
+    plan.append(el("h3", { textContent: lang === "en" ? p.name_en : p.name }), price, el("small", { textContent: lang === "en" ? p.unit_en : p.unit }));
+    const per = lang === "en" ? p.per_en : p.per;
+    if (per) plan.append(el("p", { className: "per", textContent: per }));
+    plan.append(list, order);
+    $("plans").append(plan);
+  });
+  if (!PRICES.length) {
+    $("prices").hidden = true;
+    document.querySelector('a[href="#prices"]').remove();
+  }
 }
+buildPlans();
 
 // آخر بوستات إنستجرام (عن طريق behold.so)
 async function loadInstagram() {
@@ -637,13 +749,13 @@ async function loadInstagram() {
       if (!src || !post.permalink?.startsWith("https://")) return;
       const text = (post.prunedCaption || post.caption || "").trim();
       const a = el("a", { className: "card", href: post.permalink, target: "_blank", rel: "noopener" });
-      const img = el("img", { src, alt: post.altText || text.slice(0, 80) || "بوست من إنستجرام", loading: "lazy" });
+      const img = el("img", { src, alt: post.altText || text.slice(0, 80) || T("ig_alt"), loading: "lazy" });
       if (size?.width) { img.width = size.width; img.height = size.height; }
       img.onerror = () => { a.remove(); $("insta").hidden = !$("igGrid").children.length; };
       const shot = el("span", { className: "shot" });
       shot.append(img);
       const info = el("span", { className: "info" });
-      info.append(el("strong", { textContent: post.mediaType === "VIDEO" ? "فيديو ▶" : "إنستجرام ↗" }));
+      info.append(el("strong", { textContent: post.mediaType === "VIDEO" ? T("ig_video") : T("ig_post") }));
       if (text) info.append(el("small", { textContent: text }));
       a.append(shot, info);
       $("igGrid").append(a);
@@ -694,14 +806,18 @@ $("viewer").addEventListener("keydown", e => {
 });
 
 // أزرار التواصل
-const labels = { instagram: "إنستجرام", whatsapp: "واتساب", behance: "Behance", email: "إيميل" };
-Object.entries(CONTACT).forEach(([key, value]) => {
-  if (!value) return;
-  const a = el("a", { className: "btn", textContent: labels[key] + " ↗" });
-  a.href = key === "email" ? "mailto:" + value : value;
-  if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
-  $("social").append(a);
-});
+function buildSocial() {
+  $("social").textContent = "";
+  const labels = { instagram: T("c_instagram"), whatsapp: T("c_whatsapp"), behance: "Behance", email: T("c_email") };
+  Object.entries(CONTACT).forEach(([key, value]) => {
+    if (!value) return;
+    const a = el("a", { className: "btn", textContent: labels[key] + " ↗" });
+    a.href = key === "email" ? "mailto:" + value : value;
+    if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+    $("social").append(a);
+  });
+}
+buildSocial();
 
 // ظهور العناصر مع السكرول
 const items = document.querySelectorAll(".reveal");
@@ -773,6 +889,44 @@ $("theme").onclick = () => {
 })();
 
 $("year").textContent = new Date().getFullYear();
+
+// ترجمة النصوص المعروضة لما اللغة تتغير
+function updateCards() {
+  cards.forEach((c, i) => {
+    const p = PROJECTS[i];
+    c.querySelector("strong").textContent = titleOf(p);
+    c.querySelector("small").textContent = catOf(p);
+    c.querySelector("img").alt = titleOf(p);
+  });
+  [...$("stack").children].forEach((b, i) => b.setAttribute("aria-label", T("view_prefix") + titleOf(PROJECTS[i])));
+}
+
+// تطبيق اللغة على الصفحة كلها
+function applyLang(l, save) {
+  lang = l;
+  const en = l === "en";
+  document.documentElement.lang = l;
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  document.title = T("meta_title");
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.content = T("meta_desc");
+  const og = document.querySelector('meta[property="og:title"]');
+  if (og) og.content = T("meta_title");
+  const ogd = document.querySelector('meta[property="og:description"]');
+  if (ogd) ogd.content = T("meta_ogdesc");
+  document.querySelectorAll("[data-i18n]").forEach(n => { if (I18N[n.dataset.i18n]) n.textContent = T(n.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(n => { if (I18N[n.dataset.i18nAria]) n.setAttribute("aria-label", T(n.dataset.i18nAria)); });
+  $("lang").textContent = en ? "عربي" : "EN";
+  $("lang").setAttribute("aria-label", en ? "التبديل إلى العربية" : "Switch to English");
+  buildMarquee();
+  buildFilters();
+  updateCards();
+  buildPlans();
+  buildSocial();
+  if (save) try { localStorage.setItem("lang", l); } catch {}
+}
+$("lang").onclick = () => applyLang(lang === "ar" ? "en" : "ar", true);
+try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
 </body>
 </html>
