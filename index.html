@@ -792,7 +792,7 @@ const I18N = {
   contact_eyebrow: ["تواصل", "Contact"],
   contact_notes_h: ["اللي محتاج تعرفه", "Good to know"],
   contact_n1: ["الطلب بيبدأ من واتساب: ابعت الفكرة والمقاس، وأرد عليك بالتفاصيل.", "Orders start on WhatsApp: send the idea and the size, and I'll come back with the details."],
-  contact_n2: ["كل تصميم فيه تعديلين مشمولين.", "Every design includes two revisions."],
+  contact_n2: ["السعر النهائي بيتحدد حسب تفاصيل الشغل.", "The final price depends on the details of the job."],
   contact_n3: ["التسليم ملفات جاهزة للنشر أو الطباعة.", "Delivered as files ready to post or print."],
   contact_h2: ["عندك فكرة؟ يلا ننفذها.", "Got an idea? Let's make it."],
   contact_p: ["ابعتلي رسالة ونتكلم في التفاصيل.", "Send me a message and we'll talk through the details."],
@@ -1112,7 +1112,7 @@ async function countVisit() {
     if (action === "hit") try { sessionStorage.setItem("counted", "1"); } catch {}
     const node = $("visitsCount");
     node.dataset.target = VISITS.start + value;
-    node.textContent = "0";
+    node.textContent = VISITS.start.toLocaleString("en");
     $("visits").hidden = false;
     playVisits();
   } catch {}   // لو الخدمة مش متاحة القسم كله بيفضل مخفي (مفيش أرقام مزوّقة)
@@ -1128,7 +1128,7 @@ function playVisits() {
     requestAnimationFrame(function step(t) {
       t0 ??= t;
       const k = Math.min((t - t0) / 1800, 1);
-      node.textContent = Math.round(target * (1 - (1 - k) ** 3)).toLocaleString("en");
+      node.textContent = Math.round(VISITS.start + (target - VISITS.start) * (1 - (1 - k) ** 3)).toLocaleString("en");
       if (k < 1) requestAnimationFrame(step);
     });
   };
@@ -1334,6 +1334,7 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
 </body>
 </html>
+
 
 
 
