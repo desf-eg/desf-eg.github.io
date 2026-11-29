@@ -495,7 +495,7 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
 
   <section class="wrap block" id="insta" hidden>
     <div class="head">
-      <div><span class="eyebrow" data-i18n="ig_eyebrow">من شغلي</span><h2 data-i18n="ig_h2">تصميماتي</h2></div>
+      <div><span class="eyebrow" data-i18n="ig_eyebrow">من شغلي</span><h2 data-i18n="ig_h2">تصاميمي</h2></div>
       <a class="btn" id="igFollow" target="_blank" rel="noopener" data-i18n="ig_follow">تابعني ↗</a>
     </div>
     <div class="grid" id="igGrid"></div>
@@ -753,11 +753,11 @@ const I18N = {
   all: ["الكل", "All"],
   view_prefix: ["عرض ", "View "],
   ig_eyebrow: ["من شغلي", "From my work"],
-  ig_h2: ["تصميماتي", "My designs"],
+  ig_h2: ["تصاميمي", "My designs"],
   ig_follow: ["تابعني ↗", "Follow me ↗"],
   ig_video: ["فيديو ▶", "Video ▶"],
   ig_design: ["تصميم ↗", "Design ↗"],
-  ig_alt: ["بوست من إنستجرام", "Instagram post"],
+  ig_alt: ["تصاميمي", "My designs"],
   about_eyebrow: ["عني", "About"],
   about_h2: ["أنا سيف، ببدأ من الفكرة قبل الشكل.", "I'm Saif. I start from the idea before the look."],
   about_p: ["مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.", "Graphic designer. I love calm design that delivers the message clearly. Every element in a design has to have a reason."],
@@ -814,7 +814,7 @@ const I18N = {
   contact_n3: ["التسليم ملفات جاهزة للنشر أو الطباعة.", "Delivered as files ready to post or print."],
   contact_h2: ["عندك فكرة؟ يلا ننفذها.", "Got an idea? Let's make it."],
   contact_p: ["ابعتلي رسالة ونتكلم في التفاصيل.", "Send me a message and we'll talk through the details."],
-  c_instagram: ["إنستجرام", "Instagram"],
+  c_instagram: ["تصاميمي", "My designs"],
   c_whatsapp: ["واتساب", "WhatsApp"],
   c_email: ["إيميل", "Email"],
   footer_name: ["سيف بدوي", "Saif Badawi"],
@@ -1232,7 +1232,7 @@ function buildFootSocial() {
   const box = $("footSocial");
   if (!box) return;
   box.textContent = "";
-  const labels = { instagram: "Instagram", whatsapp: "WhatsApp", behance: "Behance", email: T("c_email") };
+  const labels = { instagram: T("c_instagram"), whatsapp: "WhatsApp", behance: "Behance", email: T("c_email") };
   Object.entries(CONTACT).forEach(([key, value]) => {
     if (!value) return;
     const a = el("a", { textContent: labels[key] + " ↗" });
