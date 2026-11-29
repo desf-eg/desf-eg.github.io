@@ -676,6 +676,20 @@ const PROJECTS = [
 // مثال: "https://feeds.behold.so/XXXXXXXX"  (لو فاضي القسم بيستخبى)
 const INSTAGRAM_FEED = "https://feeds.behold.so/093zEw17iUtbZb89Dryp";
 
+// عنوان مناسب لكل كارت (المفتاح لينك البوست): [عربي, English]
+const IG_TITLES = {
+  "https://www.instagram.com/p/DgS5QMHmIvV/": ["زيت جوز الهند — الحواج", "Coconut oil — El Hawag"],
+  "https://www.instagram.com/p/DgNZVuGiIYJ/": ["سماعات AMD Ryzen RZ-09", "AMD Ryzen RZ-09 earbuds"],
+  "https://www.instagram.com/p/DgLNPKSKWae/": ["Adidas Adizero Adios Pro 3", "Adidas Adizero Adios Pro 3"],
+  "https://www.instagram.com/p/C9TV7WwIxtE/": ["إعلان شاورما", "Shawarma ad"],
+  "https://www.instagram.com/p/C9N9uhbo8Eh/": ["تصميم كريستيانو رونالدو", "Cristiano Ronaldo design"],
+  "https://www.instagram.com/p/C9LkGTUo58A/": ["إعلان بيج شيبس", "Big Chips ad"]
+};
+// بوستات أول صورتها مش التصميم نفسه (زي كاروسيل قبل/بعد): بنعرض التصميم النهائي من مجلد images
+const IG_MEDIA = {
+  "https://www.instagram.com/p/DgS5QMHmIvV/": { src: "images/coconut.jpg", width: 1254, height: 1254 }
+};
+
 // قايمة الأسعار (بالجنيه) — عدّل براحتك، ولو عايز تخفيها خليها []
 const PRICES = [
   { name: "بوست سوشيال ميديا", name_en: "Social media post", price: 250, unit: "للتصميم", unit_en: "per design", features: ["تصميم واحد", "مقاس مناسب للمنصة", "تعديلين"], features_en: ["One design", "Sized for the platform", "Two revisions"] },
@@ -742,7 +756,7 @@ const I18N = {
   ig_h2: ["تصميماتي", "My designs"],
   ig_follow: ["تابعني ↗", "Follow me ↗"],
   ig_video: ["فيديو ▶", "Video ▶"],
-  ig_post: ["إنستجرام ↗", "Instagram ↗"],
+  ig_design: ["تصميم ↗", "Design ↗"],
   ig_alt: ["بوست من إنستجرام", "Instagram post"],
   about_eyebrow: ["عني", "About"],
   about_h2: ["أنا سيف، ببدأ من الفكرة قبل الشكل.", "I'm Saif. I start from the idea before the look."],
@@ -1063,40 +1077,48 @@ function buildPlans() {
 buildPlans();
 
 // آخر بوستات إنستجرام (عن طريق behold.so)
+let igData = null;
+function renderIgCards() {
+  if (!igData) return;
+  const grid = $("igGrid");
+  grid.replaceChildren();
+  (igData.posts || []).forEach(post => {
+    const size = post.sizes?.medium;
+    const over = IG_MEDIA[post.permalink];
+    const src = over?.src || size?.mediaUrl || post.thumbnailUrl || (post.mediaType !== "VIDEO" && post.mediaUrl);
+    if (!src || !post.permalink?.startsWith("https://")) return;
+    const title = (IG_TITLES[post.permalink] || [])[lang === "en" ? 1 : 0]
+      || (post.mediaType === "VIDEO" ? T("ig_video") : T("ig_design"));
+    const a = el("a", { className: "card", href: post.permalink, target: "_blank", rel: "noopener" });
+    const img = el("img", { src, alt: title || T("ig_alt"), loading: "lazy" });
+    const w = over?.width || size?.width, h = over?.height || size?.height;
+    if (w) { img.width = w; img.height = h; }
+    img.onerror = () => { a.remove(); $("insta").hidden = !$("igGrid").children.length; };
+    const shot = el("span", { className: "shot" });
+    shot.append(img);
+    const info = el("span", { className: "info" });
+    info.append(el("strong", { textContent: title }));
+    a.append(shot, info);
+    grid.append(a);
+  });
+  $("insta").hidden = !grid.children.length;
+}
 async function loadInstagram() {
   if (!INSTAGRAM_FEED) return;
   const cacheKey = "ig:" + INSTAGRAM_FEED;
-  let data;
   try {
     const saved = JSON.parse(sessionStorage.getItem(cacheKey));
-    if (Date.now() - saved.time < 30 * 60 * 1000) data = saved.data;
+    if (Date.now() - saved.time < 30 * 60 * 1000) igData = saved.data;
   } catch {}
   try {
-    if (!data) {
+    if (!igData) {
       const res = await fetch(INSTAGRAM_FEED);
       if (!res.ok) return;
-      data = await res.json();
-      try { sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), data })); } catch {}
+      igData = await res.json();
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), data: igData })); } catch {}
     }
-    (data.posts || []).forEach(post => {
-      const size = post.sizes?.medium;
-      const src = size?.mediaUrl || post.thumbnailUrl || (post.mediaType !== "VIDEO" && post.mediaUrl);
-      if (!src || !post.permalink?.startsWith("https://")) return;
-      const text = (post.prunedCaption || post.caption || "").trim();
-      const a = el("a", { className: "card", href: post.permalink, target: "_blank", rel: "noopener" });
-      const img = el("img", { src, alt: post.altText || text.slice(0, 80) || T("ig_alt"), loading: "lazy" });
-      if (size?.width) { img.width = size.width; img.height = size.height; }
-      img.onerror = () => { a.remove(); $("insta").hidden = !$("igGrid").children.length; };
-      const shot = el("span", { className: "shot" });
-      shot.append(img);
-      const info = el("span", { className: "info" });
-      info.append(el("strong", { textContent: post.mediaType === "VIDEO" ? T("ig_video") : T("ig_post") }));
-      if (text) info.append(el("small", { textContent: text }));
-      a.append(shot, info);
-      $("igGrid").append(a);
-    });
-    $("insta").hidden = !$("igGrid").children.length;
-    $("igFollow").href = CONTACT.instagram || "https://instagram.com/" + data.username;
+    renderIgCards();
+    $("igFollow").href = CONTACT.instagram || "https://instagram.com/" + igData.username;
   } catch {}   // لو الخدمة مش متاحة القسم بيستخبى
 }
 loadInstagram();
@@ -1329,6 +1351,7 @@ function applyLang(l, save) {
   buildAboutFacts();
   buildSocial();
   buildFootSocial();
+  renderIgCards();
   if (save) try { localStorage.setItem("lang", l); } catch {}
 }
 $("lang").onclick = () => applyLang(lang === "ar" ? "en" : "ar", true);
@@ -1336,6 +1359,7 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
 </body>
 </html>
+
 
 
 
