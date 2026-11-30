@@ -419,6 +419,15 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;translate:none}
 }
+/* شريط الحديث فوق الفوتر */
+.hadith{position:relative;padding:clamp(30px,5vw,48px) 0;border-top:1px solid var(--line);background:radial-gradient(120% 160% at 50% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%)}
+.hadith-in{display:grid;justify-items:center;align-content:center;gap:12px;min-height:6.8rem;text-align:center}
+.hadith-body{display:grid;justify-items:center;gap:10px;transition:opacity .45s var(--ease),translate .45s var(--ease)}
+.hadith-body.out{opacity:0;translate:0 7px}
+.hadith-text{margin:0;max-width:58ch;font-size:clamp(.93rem,1.5vw,1.05rem);line-height:1.85;color:var(--text);opacity:.9;unicode-bidi:isolate;text-wrap:pretty}
+.hadith-src{font-size:.72rem;letter-spacing:.03em;color:var(--accent);font-style:normal;opacity:.85;unicode-bidi:isolate}
+@media (max-width:560px){.hadith-in{min-height:7.6rem}}
+@media (prefers-reduced-motion:reduce){.hadith-body{transition:none}}
 </style>
 </head>
 <body>
@@ -584,6 +593,15 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
     </div>
   </section>
 </main>
+
+<section class="hadith" id="hadith" data-i18n-aria="aria_hadith" aria-label="حديث">
+  <div class="wrap hadith-in">
+    <div class="hadith-body" id="hBody">
+      <p class="hadith-text" id="hText" dir="rtl"></p>
+      <cite class="hadith-src" id="hSrc"></cite>
+    </div>
+  </div>
+</section>
 
 <footer class="wrap">
   <div class="foot-grid">
@@ -827,9 +845,135 @@ const I18N = {
   v_order: ["عايز تصميم زي ده؟ ↗", "Want a design like this? ↗"],
   v_palette: ["الألوان المستخدمة", "Colors used"],
   v_copy: ["انسخ الكود", "Copy"],
-  v_copied: ["اتنسخ ✓", "Copied ✓"]
+  v_copied: ["اتنسخ ✓", "Copied ✓"],
+  aria_hadith: ["حديث من صحيح البخاري وصحيح مسلم", "A hadith from Sahih al-Bukhari and Sahih Muslim"]
 };
 const T = k => I18N[k][lang === "en" ? 1 : 0];
+// شريط الحديث: ٥٠ حديث من الصحيحين، بيتغيّر كل ٩ ثواني وبيقف لما الماوس أو اللمس يكون عليه
+const HADITHS = [
+  {ar:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",en:"The reward of deeds depends upon the intentions and every person will get the reward according to what he has intended. So whoever emigrated for worldly benefits or for a woman to marry, his emigration was for what he emigrated for.",ref:"Sahih al-Bukhari 1"},
+  {ar:"لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",en:"None of you will have faith till he wishes for his (Muslim) brother what he likes for himself.",ref:"Sahih al-Bukhari 13"},
+  {ar:"دَعْهُ فَإِنَّ الْحَيَاءَ مِنَ الإِيمَانِ",en:"Leave him as Haya' is a part of faith.",ref:"Sahih al-Bukhari 24"},
+  {ar:"إِنَّ الْمُؤْمِنَ لِلْمُؤْمِنِ كَالْبُنْيَانِ، يَشُدُّ بَعْضُهُ بَعْضًا",en:"A faithful believer to a faithful believer is like the bricks of a wall, enforcing each other.",ref:"Sahih al-Bukhari 481"},
+  {ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",en:"The best among you (Muslims) are those who learn the Qur'an and teach it.",ref:"Sahih al-Bukhari 5027"},
+  {ar:"أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا",en:"I and the one who looks after an orphan will be like this in Paradise.",ref:"Sahih al-Bukhari 5304"},
+  {ar:"السَّاعِي عَلَى الأَرْمَلَةِ وَالْمِسْكِينِ كَالْمُجَاهِدِ فِي سَبِيلِ اللَّهِ، أَوِ الْقَائِمِ اللَّيْلَ الصَّائِمِ النَّهَارَ",en:"The one who looks after a widow or a poor person is like a Mujahid (warrior) who fights for Allah's Cause, or like him who performs prayers all the night and fasts all the day.",ref:"Sahih al-Bukhari 5353"},
+  {ar:"لاَ يَدْخُلُ الْجَنَّةَ قَاطِعٌ",en:"The person who severs the bond of kinship will not enter Paradise.",ref:"Sahih al-Bukhari 5984"},
+  {ar:"أَوَ أَمْلِكُ لَكَ أَنْ نَزَعَ اللَّهُ مِنْ قَلْبِكَ الرَّحْمَةَ",en:"I cannot put mercy in your heart after Allah has taken it away from it.",ref:"Sahih al-Bukhari 5998"},
+  {ar:"مَا مِنْ مُسْلِمٍ غَرَسَ غَرْسًا فَأَكَلَ مِنْهُ إِنْسَانٌ أَوْ دَابَّةٌ إِلاَّ كَانَ لَهُ صَدَقَةً",en:"If any Muslim plants any plant and a human being or an animal eats of it, he will be rewarded as if he had given that much in charity.",ref:"Sahih al-Bukhari 6012"},
+  {ar:"مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ",en:"He who is not merciful to others, will not be treated mercifully.",ref:"Sahih al-Bukhari 6013"},
+  {ar:"مَا زَالَ يُوصِينِي جِبْرِيلُ بِالْجَارِ حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ",en:"Gabriel continued to recommend me about treating the neighbors Kindly and politely so much so that I thought he would order me to make them as my heirs.",ref:"Sahih al-Bukhari 6014"},
+  {ar:"يَا نِسَاءَ الْمُسْلِمَاتِ لاَ تَحْقِرَنَّ جَارَةٌ لِجَارَتِهَا وَلَوْ فِرْسِنَ شَاةٍ",en:"O Muslim ladies! A neighbouress should not look down upon the present of her neighbouress even it were the hooves of a sheep.",ref:"Sahih al-Bukhari 6017"},
+  {ar:"لاَ يَرْمِي رَجُلٌ رَجُلاً بِالْفُسُوقِ، وَلاَ يَرْمِيهِ بِالْكُفْرِ، إِلاَّ ارْتَدَّتْ عَلَيْهِ، إِنْ لَمْ يَكُنْ صَاحِبُهُ كَذَلِكَ",en:"If somebody accuses another of Fusuq (by calling him 'Fasiq' i.e. a wicked person) or accuses him of Kufr, such an accusation will revert to him (i.e. the accuser) if his companion (the accused) is innocent.",ref:"Sahih al-Bukhari 6045"},
+  {ar:"مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ وَالْجَهْلَ فَلَيْسَ لِلَّهِ حَاجَةٌ أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ",en:"Whoever does not give up false statements (i.e. telling lies), and evil deeds, and speaking bad words to others, Allah is not in need of his (fasting) leaving his food and drink.",ref:"Sahih al-Bukhari 6057"},
+  {ar:"تَجِدُ مِنْ شَرِّ النَّاسِ يَوْمَ الْقِيَامَةِ عِنْدَ اللَّهِ ذَا الْوَجْهَيْنِ، الَّذِي يَأْتِي هَؤُلاَءِ بِوَجْهٍ وَهَؤُلاَءِ بِوَجْهٍ",en:"The worst people in the Sight of Allah on the Day of Resurrection will be the double faced people who appear to some people with one face and to other people with another face.",ref:"Sahih al-Bukhari 6058"},
+  {ar:"لاَ تَبَاغَضُوا، وَلاَ تَحَاسَدُوا، وَلاَ تَدَابَرُوا، وَكُونُوا عِبَادَ اللَّهِ إِخْوَانًا، وَلاَ يَحِلُّ لِمُسْلِمٍ أَنْ يَهْجُرَ أَخَاهُ فَوْقَ ثَلاَثَةِ أَيَّامٍ",en:"Do not hate one another, and do not be jealous of one another, and do not desert each other, and O, Allah's worshipers! Be brothers. Lo! It is not permissible for any Muslim to desert (not talk to) his brother (Muslim) for more than three days.",ref:"Sahih al-Bukhari 6065"},
+  {ar:"مَا رَأَيْتُ النَّبِيَّ صلى الله عليه وسلم مُسْتَجْمِعًا قَطُّ ضَاحِكًا حَتَّى أَرَى مِنْهُ لَهَوَاتِهِ، إِنَّمَا كَانَ يَتَبَسَّمُ",en:"I never saw the Prophet (ﷺ) laughing to an extent that one could see his palate, but he always used to smile only.",ref:"Sahih al-Bukhari 6092"},
+  {ar:"آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ",en:"The signs of a hypocrite are three: Whenever he speaks, he tells a lie; and whenever he promises, he breaks his promise; and whenever he is entrusted, he betrays (proves to be dishonest).",ref:"Sahih al-Bukhari 6095"},
+  {ar:"لَيْسَ أَحَدٌ ـ أَوْ لَيْسَ شَىْءٌ ـ أَصْبَرَ عَلَى أَذًى سَمِعَهُ مِنَ اللَّهِ، إِنَّهُمْ لَيَدْعُونَ لَهُ وَلَدًا، وَإِنَّهُ لَيُعَافِيهِمْ وَيَرْزُقُهُمْ",en:"None is more patient than Allah against the harmful saying. He hears from the people they ascribe children to Him, yet He gives them health and (supplies them with) provision.",ref:"Sahih al-Bukhari 6099"},
+  {ar:"إِنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلاَمِ النُّبُوَّةِ الأُولَى إِذَا لَمْ تَسْتَحِي فَاصْنَعْ مَا شِئْتَ",en:"One of the sayings of the early Prophets which the people have got is: If you don't feel ashamed (from Haya': pious shyness from committing religeous indiscretions) do whatever you like.",ref:"Sahih al-Bukhari 6120"},
+  {ar:"يَسِّرُوا وَلاَ تُعَسِّرُوا، وَسَكِّنُوا وَلاَ تُنَفِّرُوا",en:"Make things easy for the people, and do not make it difficult for them, and make them calm (with glad tidings) and do not repulse (them).",ref:"Sahih al-Bukhari 6125"},
+  {ar:"لاَ يُلْدَغُ الْمُؤْمِنُ مِنْ جُحْرٍ وَاحِدٍ مَرَّتَيْنِ",en:"A believer is not stung twice (by something) out of one and the same hole.",ref:"Sahih al-Bukhari 6133"},
+  {ar:"أَصْدَقُ كَلِمَةٍ قَالَهَا الشَّاعِرُ كَلِمَةُ لَبِيدٍ أَلاَ كُلُّ شَىْءٍ مَا خَلاَ اللَّهَ بَاطِلُ",en:"The most true words said by a poet were the words of Labid: 'Verily, everything except Allah is perishable'",ref:"Sahih al-Bukhari 6147"},
+  {ar:"سَدِّدُوا وَقَارِبُوا، وَاعْلَمُوا أَنْ لَنْ يُدْخِلَ أَحَدَكُمْ عَمَلُهُ الْجَنَّةَ، وَأَنَّ أَحَبَّ الأَعْمَالِ أَدْوَمُهَا إِلَى اللَّهِ، وَإِنْ قَلَّ",en:"Do good deeds properly, sincerely and moderately and know that your deeds will not make you enter Paradise, and that the most beloved deed to Allah is the most regular and constant even if it were little.",ref:"Sahih al-Bukhari 6464"},
+  {ar:"الإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً وَالْحَيَاءُ شُعْبَةٌ مِنَ الإِيمَانِ",en:"Iman has over seventy branches, and modesty is a branch of Iman.",ref:"Sahih Muslim 35a"},
+  {ar:"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى وَالْيَدُ الْعُلْيَا الْمُنْفِقَةُ وَالسُّفْلَى السَّائِلَةُ",en:"The upper hand is better than the lower one, the upper being the one which bestows and the lower one which begs.",ref:"Sahih Muslim 1033"},
+  {ar:"لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ",en:"Richness does not lie in the abundance of (worldly) goods but richness is the richness of the soul (heart, self).",ref:"Sahih Muslim 1051"},
+  {ar:"إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلاَّ مِنْ ثَلاَثَةٍ إِلاَّ مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",en:"When a man dies, his acts come to an end, but three, recurring charity, or knowledge (by which people) benefit, or a pious child, who prays for him (for the deceased).",ref:"Sahih Muslim 1631"},
+  {ar:"مَنْ لاَ يَرْحَمِ النَّاسَ لاَ يَرْحَمْهُ اللَّهُ عَزَّ وَجَلَّ",en:"He who shows no mercy to the people, Allah, the Exalted and Glorious, does not show mercy to him.",ref:"Sahih Muslim 2319a"},
+  {ar:"لاَ يَحِلُّ لِلْمُؤْمِنِ أَنْ يَهْجُرَ أَخَاهُ فَوْقَ ثَلاَثَةِ أَيَّامٍ",en:"It is not permissible for a Muslim to have estranged relations with his brother beyond three days.",ref:"Sahih Muslim 2561"},
+  {ar:"إِنَّ اللَّهَ يَقُولُ يَوْمَ الْقِيَامَةِ أَيْنَ الْمُتَحَابُّونَ بِجَلاَلِي الْيَوْمَ أُظِلُّهُمْ فِي ظِلِّي يَوْمَ لاَ ظِلَّ إِلاَّ ظِلِّي",en:"Verily. Allah would say on the Day of Resurrection: Where are those who have mutual love for My Glory's sake? Today I shall shelter them in My shadow when there is no other shadow but the shadow of Mine.",ref:"Sahih Muslim 2566"},
+  {ar:"عَائِدُ الْمَرِيضِ فِي مَخْرَفَةِ الْجَنَّةِ حَتَّى يَرْجِعَ",en:"The one who visits the sick is in fact like one who is in the fruit garden of Paradise so long as he does not return.",ref:"Sahih Muslim 2568a"},
+  {ar:"مَا مِنْ مُسْلِمٍ يُشَاكُ شَوْكَةً فَمَا فَوْقَهَا إِلاَّ كُتِبَتْ لَهُ بِهَا دَرَجَةٌ وَمُحِيَتْ عَنْهُ بِهَا خَطِيئَةٌ",en:"If a Muslim runs a thorn or (gets into trouble) severe than this, there is assured for him (a higher) rank and his sins are obliterated.",ref:"Sahih Muslim 2572a"},
+  {ar:"مَا يُصِيبُ الْمُؤْمِنَ مِنْ وَصَبٍ وَلاَ نَصَبٍ وَلاَ سَقَمٍ وَلاَ حَزَنٍ حَتَّى الْهَمِّ يُهَمُّهُ إِلاَّ كُفِّرَ بِهِ مِنْ سَيِّئَاتِهِ",en:"Never a believer is stricken with discomfort, hardship or illness, grief or even with mental worry that his sins are not expiated for him.",ref:"Sahih Muslim 2573"},
+  {ar:"إِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ",en:"Oppression is the darkness on the Day of Resurrection.",ref:"Sahih Muslim 2579"},
+  {ar:"لَتُؤَدُّنَّ الْحُقُوقَ إِلَى أَهْلِهَا يَوْمَ الْقِيَامَةِ حَتَّى يُقَادَ لِلشَّاةِ الْجَلْحَاءِ مِنَ الشَّاةِ الْقَرْنَاءِ",en:"Rights will certainly be restored to those entitled to them on the Day of Resurrection, (to the point that) even the hornless sheep will lay claim upon the horned one.",ref:"Sahih Muslim 2582"},
+  {ar:"مَثَلُ الْمُؤْمِنِينَ فِي تَوَادِّهِمْ وَتَرَاحُمِهِمْ وَتَعَاطُفِهِمْ مَثَلُ الْجَسَدِ إِذَا اشْتَكَى مِنْهُ عُضْوٌ تَدَاعَى لَهُ سَائِرُ الْجَسَدِ بِالسَّهَرِ وَالْحُمَّى",en:"The similitude of believers in regard to mutual love, affection, fellow-feeling is that of one body; when any limb of it aches, the whole body aches, because of sleeplessness and fever.",ref:"Sahih Muslim 2586a"},
+  {ar:"الْمُسْتَبَّانِ مَا قَالاَ فَعَلَى الْبَادِئِ مَا لَمْ يَعْتَدِ الْمَظْلُومُ",en:"When two persons indulge in hurling (abuses) upon one another, it would be the first one who would be the sinner so long as the oppressed does not transgress the limits.",ref:"Sahih Muslim 2587"},
+  {ar:"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلاَّ عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ",en:"Charity does not decrease wealth, no one forgives another except that Allah increases his honor, and no one humbles himself for the sake of Allah except that Allah raises his status.",ref:"Sahih Muslim 2588"},
+  {ar:"لاَ يَسْتُرُ اللَّهُ عَلَى عَبْدٍ فِي الدُّنْيَا إِلاَّ سَتَرَهُ اللَّهُ يَوْمَ الْقِيَامَةِ",en:"The servant (whose fault) Allah conceals in this world, Allah would also conceal (his faults) on the Day of Resurrection.",ref:"Sahih Muslim 2590a"},
+  {ar:"مَنْ يُحْرَمِ الرِّفْقَ يُحْرَمِ الْخَيْرَ",en:"He who is deprived of tenderly feelings is in fact deprived of good.",ref:"Sahih Muslim 2592a"},
+  {ar:"يَا عَائِشَةُ إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ وَيُعْطِي عَلَى الرِّفْقِ مَا لاَ يُعْطِي عَلَى الْعُنْفِ وَمَا لاَ يُعْطِي عَلَى مَا سِوَاهُ",en:"A'isha, verily Allah is kind and He loves kindness and confers upon kindness which he does not confer upon severity and does not confer upon anything else besides it (kindness).",ref:"Sahih Muslim 2593"},
+  {ar:"إِنَّ الرِّفْقَ لاَ يَكُونُ فِي شَىْءٍ إِلاَّ زَانَهُ وَلاَ يُنْزَعُ مِنْ شَىْءٍ إِلاَّ شَانَهُ",en:"Kindness is not to be found in anything but that it adds to its beauty and it is not withdrawn from anything but it makes it defective.",ref:"Sahih Muslim 2594a"},
+  {ar:"إِنِّي لَمْ أُبْعَثْ لَعَّانًا وَإِنَّمَا بُعِثْتُ رَحْمَةً",en:"I have not been sent as the invoker of curse, but I have been sent as mercy.",ref:"Sahih Muslim 2599"},
+  {ar:"لَيْسَ الْكَذَّابُ الَّذِي يُصْلِحُ بَيْنَ النَّاسِ وَيَقُولُ خَيْرًا وَيَنْمِي خَيْرًا",en:"A liar is not one who tries to bring reconciliation amongst people and speaks good (in order to avert dispute), or he conveys good.",ref:"Sahih Muslim 2605a"},
+  {ar:"لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",en:"The strong-man is not one who wrestles well but the strong man is one who controls himself when he is in a fit of rage.",ref:"Sahih Muslim 2609a"},
+  {ar:"إِذَا قَاتَلَ أَحَدُكُمْ أَخَاهُ فَلْيَجْتَنِبِ الْوَجْهَ",en:"When any one of you fights with his brother he should avoid striking at the face.",ref:"Sahih Muslim 2612a"},
+  {ar:"لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",en:"to me: Don't consider anything insignificant out of good things even if it is that you meet your brother with a cheerful countenance.",ref:"Sahih Muslim 2626"},
+  {ar:"لَمَّا خَلَقَ اللَّهُ الْخَلْقَ كَتَبَ فِي كِتَابِهِ فَهُوَ عِنْدَهُ فَوْقَ الْعَرْشِ إِنَّ رَحْمَتِي تَغْلِبُ غَضَبِي",en:"When Allah created the creation as He was upon the Throne, He put down in His Book: Verily, My mercy predominates My wrath.",ref:"Sahih Muslim 2751a"}
+];
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const toArDigits = s => String(s).replace(/\d/g, d => AR_DIGITS[+d]);
+function hadithRef(ref){
+  const m = /^Sahih (al-Bukhari|Muslim) (\S+)$/.exec(ref || "");
+  const book = m && m[1] === "Muslim" ? "muslim" : "bukhari";
+  const num = m ? m[2].replace(/[a-z]+$/i, "") : "";
+  if (lang === "en") return (book === "muslim" ? "Sahih Muslim " : "Sahih al-Bukhari ") + num;
+  return (book === "muslim" ? "صحيح مسلم " : "صحيح البخاري ") + toArDigits(num);
+}
+let hadithIdx = 0, hadithTimer = 0, hadithPaused = false, hadithSwapping = false;
+function renderHadith(){
+  const h = HADITHS[hadithIdx], t = $("hText"), s = $("hSrc");
+  if (!h || !t || !s) return;
+  t.textContent = lang === "en" ? h.en : h.ar;
+  t.setAttribute("dir", lang === "en" ? "ltr" : "rtl");
+  s.textContent = hadithRef(h.ref);
+}
+function swapHadith(){
+  const body = $("hBody");
+  if (hadithSwapping || HADITHS.length < 2) return;
+  hadithIdx = (hadithIdx + 1) % HADITHS.length;
+  if (calm || !body) return renderHadith();
+  hadithSwapping = true;
+  body.classList.add("out");
+  setTimeout(() => {
+    renderHadith();
+    body.classList.remove("out");
+    hadithSwapping = false;
+  }, 450);
+}
+function measureHadith(){
+  const sec = $("hadith"), t = $("hText"), s = $("hSrc");
+  if (!sec || !t || !s) return;
+  const curText = t.textContent, curDir = t.getAttribute("dir");
+  let max = 0;
+  HADITHS.forEach(h => {
+    [["ar","rtl",h.ar],["en","ltr",h.en]].forEach(pair => {
+      t.setAttribute("dir", pair[1]);
+      t.textContent = pair[2];
+      max = Math.max(max, t.offsetHeight);
+    });
+  });
+  t.textContent = curText;
+  if (curDir) t.setAttribute("dir", curDir);
+  const cs = getComputedStyle(sec);
+  const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  sec.style.minHeight = Math.ceil(max + s.offsetHeight + 24 + pad) + "px";
+}
+let hadithResize = 0;
+addEventListener("resize", () => { clearTimeout(hadithResize); hadithResize = setTimeout(measureHadith, 220); }, { passive: true });
+function startHadith(){
+  clearInterval(hadithTimer);
+  if (HADITHS.length < 2) return;
+  hadithTimer = setInterval(() => { if (!hadithPaused && !document.hidden) swapHadith(); }, 9000);
+}
+(function initHadith(){
+  const sec = $("hadith");
+  if (!sec) return;
+  renderHadith();
+  startHadith();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHadith); else setTimeout(measureHadith, 900);
+  let touchResume = 0;
+  const pause = () => { hadithPaused = true; };
+  const resume = () => { hadithPaused = false; };
+  sec.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pause(); });
+  sec.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") resume(); });
+  sec.addEventListener("touchstart", () => { clearTimeout(touchResume); pause(); }, { passive: true });
+  sec.addEventListener("touchend", () => { clearTimeout(touchResume); touchResume = setTimeout(resume, 4000); }, { passive: true });
+  sec.addEventListener("focusin", pause);
+  sec.addEventListener("focusout", resume);
+})();
+
 const CAT_EN = { "إعلانات منتجات": "Product ads", "تصاميم رياضية": "Sports designs" };
 const titleOf = p => lang === "en" ? (p.title_en || p.title) : p.title;
 const catOf = p => lang === "en" ? (CAT_EN[p.category] || p.category) : p.category;
@@ -1351,6 +1495,7 @@ function applyLang(l, save) {
   buildAboutFacts();
   buildSocial();
   buildFootSocial();
+  renderHadith();
   renderIgCards();
   if (save) try { localStorage.setItem("lang", l); } catch {}
 }
