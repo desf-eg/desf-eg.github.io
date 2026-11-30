@@ -21,7 +21,7 @@
     ".ba-lb.on{opacity:1;pointer-events:auto}" +
     ".ba-lb-box{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:14px 14px 20px;transform:scale(.94);transition:transform .3s var(--ease)}" +
     ".ba-lb.on .ba-lb-box{transform:none}" +
-    ".ba-lb-box img{width:100%;max-height:62vh;object-fit:contain;display:block;border-radius:14px;background:color-mix(in srgb,var(--text) 6%,var(--surface))}" +
+    ".ba-lb-box img{width:100%;max-height:50vh;object-fit:contain;display:block;border-radius:14px;background:color-mix(in srgb,var(--text) 6%,var(--surface))}" +
     ".ba-lb-x{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2;line-height:1}" +
     ".ba-lb-info{padding:14px 6px 0;display:flex;flex-direction:column;gap:8px}" +
     ".ba-lb-info h4{margin:0;font-size:1.15rem}.ba-lb-info p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}" +
@@ -50,7 +50,7 @@
     "div.art-stack button.s1{top:3%;left:0;z-index:2;--r:-10deg}" +
     "div.art-stack button.s2{top:24%;left:44%;z-index:1;--r:10deg}" +
     "div.art-stack button.s0 img{filter:none}div.art-stack button:not(.s0) img{filter:brightness(.82);transition:filter .9s}" +
-    ".hero{min-height:0;padding-bottom:36px}" +
+    ".hero{min-height:0;padding-bottom:0}" +
     "@media(max-width:900px){.ba-grid{grid-template-columns:1fr}}" +
     "@media(prefers-reduced-motion:reduce){div.art-stack button{transition:none}}";
   D.head.appendChild(css);
