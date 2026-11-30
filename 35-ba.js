@@ -177,3 +177,5 @@
   D.addEventListener("mouseleave",function(){g.style.opacity="0"});
   addEventListener("touchend",function(){setTimeout(function(){g.style.opacity="0"},900)},{passive:true});
 })();
+
+;(function(){var D=document;var s=D.createElement("style");s.textContent=".logo .ltxt{font-weight:800;letter-spacing:.14em;font-size:1.05rem;max-width:90px;overflow:hidden;opacity:1;transition:max-width .45s ease,opacity .35s ease}header.scrolled .logo .ltxt{max-width:0;opacity:0}@media(max-width:760px){.logo .ltxt{font-size:.9rem;max-width:70px}}@media(prefers-reduced-motion:reduce){.logo .ltxt{transition:none}}";D.head.appendChild(s);var a=D.querySelector(".logo");if(a){var t=D.createElement("span");t.className="ltxt";t.setAttribute("aria-hidden","true");t.textContent="DESF";a.appendChild(t)}})();
