@@ -1,0 +1,27 @@
+name: seed-gallery-images
+on:
+  push:
+    paths:
+      - .github/workflows/seed-gallery-images.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download three designs
+        run: |
+          mkdir -p images
+          curl -fsSL -o images/shawarma.jpg "https://behold.pictures/eyJ1IjoiOWd2THRqODZVNVBSVkZxd2gzZWtuQktZUDUwMyIsImYiOiIwOTN6RXcxN2lVdGJaYjg5RHJ5cCIsInAiOiIxNzkzNzEyMzQwMTc2MjU1NCIsImgiOiIxaDFiZjU4In0.jpg?class=originalLarge"
+          curl -fsSL -o images/chips.jpg "https://behold.pictures/eyJ1IjoiOWd2THRqODZVNVBSVkZxd2gzZWtuQktZUDUwMyIsImYiOiIwOTN6RXcxN2lVdGJaYjg5RHJ5cCIsInAiOiIxODAzNDAxNTMyMjA0ODc4MSIsImgiOiIxZ3ZoMTd0In0.jpg?class=originalLarge"
+          curl -fsSL -o images/ronaldo-united.jpg "https://behold.pictures/eyJ1IjoiOWd2THRqODZVNVBSVkZxd2gzZWtuQktZUDUwMyIsImYiOiIwOTN6RXcxN2lVdGJaYjg5RHJ5cCIsInAiOiIxNzk0NjczNjE5MDcxNTA5NyIsImgiOiIxNjhsaXZsIn0.jpg?class=originalLarge"
+          ls -l images
+      - name: Commit
+        run: |
+          git config user.name "Instinct"
+          git config user.email "instinct@users.noreply.github.com"
+          git add images/shawarma.jpg images/chips.jpg images/ronaldo-united.jpg
+          git diff --cached --quiet || git commit -m "Add shawarma, chips and Ronaldo United designs to images"
+          git push
