@@ -145,8 +145,8 @@ header nav{display:flex;align-items:center;justify-content:space-between;height:
 
 /* الواجهة */
 .hero{overflow:hidden;min-height:100svh;display:flex;align-items:center;position:relative;padding:110px 0 70px}
-.glow{position:absolute;width:48vmax;height:48vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 65%);top:-10vmax;left:-14vmax;animation:float 12s ease-in-out infinite alternate;transition:translate .8s var(--ease)}
-@keyframes float{to{transform:translate(12vmax,10vmax) scale(1.15)}}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 55% at 18% 24%,color-mix(in srgb,var(--accent) 16%,transparent) 0%,color-mix(in srgb,var(--accent) 7%,transparent) 40%,transparent 100%)}
+
 .hero .wrap{position:relative}
 .tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:.82rem;color:var(--muted);margin-bottom:26px}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
@@ -485,7 +485,7 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
 
 <main id="top">
   <section class="hero">
-    <div class="glow" id="glow"></div>
+
     <div class="wrap">
       <div>
       <div class="tag fade"><i></i><span data-i18n="hero_tag">DESF</span></div>
@@ -1368,10 +1368,7 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// الإضاءة اللي بتتحرك مع الماوس
-if (!calm) addEventListener("pointermove", e => {
-  if (e.pointerType === "mouse") $("glow").style.translate = `${e.clientX * .08}px ${e.clientY * .08}px`;
-});
+
 
 // الوضع الفاتح / الغامق
 const setTheme = t => document.documentElement.dataset.theme = t;
