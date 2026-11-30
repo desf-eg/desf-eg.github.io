@@ -595,6 +595,7 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
       <p class="hadith-text" id="hText" dir="rtl"></p>
       <cite class="hadith-src" id="hSrc"></cite>
     </div>
+    <small class="hadith-hint" data-i18n="hadith_hint">اضغط مطولاً لتثبيت الحديث</small>
   </div>
 </section>
 
@@ -820,7 +821,8 @@ const I18N = {
   v_palette: ["الألوان المستخدمة", "Colors used"],
   v_copy: ["انسخ الكود", "Copy"],
   v_copied: ["اتنسخ ✓", "Copied ✓"],
-  aria_hadith: ["حديث من صحيح البخاري وصحيح مسلم", "A hadith from Sahih al-Bukhari and Sahih Muslim"]
+  aria_hadith: ["حديث من صحيح البخاري وصحيح مسلم", "A hadith from Sahih al-Bukhari and Sahih Muslim"],
+  hadith_hint: ["اضغط مطولاً لتثبيت الحديث", "Press and hold to keep the hadith"]
 };
 const T = k => I18N[k][lang === "en" ? 1 : 0];
 // شريط الحديث: ٥٠ حديث من الصحيحين، بيتغيّر كل ٩ ثواني وبيقف لما الماوس أو اللمس يكون عليه
@@ -929,7 +931,7 @@ addEventListener("resize", () => { clearTimeout(hadithResize); hadithResize = se
 function startHadith(){
   clearInterval(hadithTimer);
   if (HADITHS.length < 2) return;
-  hadithTimer = setInterval(() => { if (!hadithPaused && !document.hidden) swapHadith(); }, 9000);
+  hadithTimer = setInterval(() => { if (!hadithPaused && !document.hidden) swapHadith(); }, 6000);
 }
 (function initHadith(){
   const sec = $("hadith");
@@ -940,10 +942,9 @@ function startHadith(){
   let touchResume = 0;
   const pause = () => { hadithPaused = true; };
   const resume = () => { hadithPaused = false; };
-  sec.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pause(); });
-  sec.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") resume(); });
-  sec.addEventListener("touchstart", () => { clearTimeout(touchResume); pause(); }, { passive: true });
-  sec.addEventListener("touchend", () => { clearTimeout(touchResume); touchResume = setTimeout(resume, 4000); }, { passive: true });
+  sec.addEventListener("pointerdown", pause);
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => sec.addEventListener(ev, resume));
+  sec.addEventListener("contextmenu", e => e.preventDefault());
   sec.addEventListener("focusin", pause);
   sec.addEventListener("focusout", resume);
 })();
@@ -1489,6 +1490,7 @@ syncFeed();
 $("lang").onclick = () => applyLang(lang === "ar" ? "en" : "ar", true);
 try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
+<script src="35-ba.js" defer></script>
 </body>
 </html>
 
