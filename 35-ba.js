@@ -9,13 +9,25 @@
       noteAr: "تصميم مفاهيمي من عندي، مش إعلان رسمي من رولكس.", noteEn: "My own concept design, not an official Rolex ad." }
   ];
   var TXT = {
-    ar: { eye: "قبل وبعد", h2: "من الصورة العادية للتصميم", before: "قبل", after: "بعد", alt: "تصميم" },
-    en: { eye: "Before & after", h2: "From plain photo to final design", before: "Before", after: "After", alt: "Design" }
+    ar: { desc: "تصميم إعلاني نهائي بعد تعديل الصورة الأصلية.", pal: "ألوان التصميم", close: "إغلاق", eye: "قبل وبعد", h2: "من الصورة العادية للتصميم", before: "قبل", after: "بعد", alt: "تصميم" },
+    en: { desc: "Final ad design, made from the original photo.", pal: "Design colors", close: "Close", eye: "Before & after", h2: "From plain photo to final design", before: "Before", after: "After", alt: "Design" }
   };
   var css = D.createElement("style");
   css.textContent =
     ".ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}" +
     ".ba-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}" +
+    ".ba-card .ba-pair figure+figure .ba-img{cursor:zoom-in}" +
+    ".ba-lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s}" +
+    ".ba-lb.on{opacity:1;pointer-events:auto}" +
+    ".ba-lb-box{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:14px 14px 20px;transform:scale(.94);transition:transform .3s var(--ease)}" +
+    ".ba-lb.on .ba-lb-box{transform:none}" +
+    ".ba-lb-box img{width:100%;max-height:62vh;object-fit:contain;display:block;border-radius:14px;background:color-mix(in srgb,var(--text) 6%,var(--surface))}" +
+    ".ba-lb-x{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2;line-height:1}" +
+    ".ba-lb-info{padding:14px 6px 0;display:flex;flex-direction:column;gap:8px}" +
+    ".ba-lb-info h4{margin:0;font-size:1.15rem}.ba-lb-info p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}" +
+    ".ba-lb-info small{font-size:.76rem;color:var(--muted);font-weight:600}" +
+    ".ba-sw{display:flex;gap:12px;flex-wrap:wrap}.ba-sw span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.68rem;color:var(--muted);direction:ltr}" +
+    ".ba-sw i{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:block}" +
     ".ba-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 18px 44px rgba(0,0,0,.28)}" +
     ".ba-top{display:flex;align-items:center;justify-content:space-between;gap:10px}" +
     ".ba-card h3{font-size:1.02rem;font-weight:700;margin:0}" +
@@ -38,17 +50,75 @@
     "div.art-stack button.s1{top:3%;left:0;z-index:2;--r:-10deg}" +
     "div.art-stack button.s2{top:24%;left:44%;z-index:1;--r:10deg}" +
     "div.art-stack button.s0 img{filter:none}div.art-stack button:not(.s0) img{filter:brightness(.82);transition:filter .9s}" +
-    ".cta-strip{padding-top:0;padding-bottom:10px}" +
-    ".cta-in{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:24px;padding:22px 26px}" +
-    ".cta-prices{display:flex;gap:12px;flex-wrap:wrap}" +
-    ".cta-price{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;gap:2px;min-width:130px}" +
-    ".cta-price small{font-size:.74rem;color:var(--muted)}" +
-    ".cta-price b{font-size:1.25rem}.cta-price b i{font-style:normal;font-size:.75rem;font-weight:500;color:var(--muted);margin-inline-start:5px}" +
-    ".cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.05rem;padding:15px 28px;border-radius:99px;text-decoration:none;box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 40%,transparent);transition:transform .3s var(--ease)}" +
-    ".cta-btn:hover{transform:translateY(-3px) scale(1.03)}" +
-    "@media(max-width:900px){.ba-grid{grid-template-columns:1fr}.cta-in{flex-direction:column;align-items:stretch;text-align:center;padding:20px}.cta-prices{justify-content:center}.cta-btn{justify-content:center}}" +
-    "@media(prefers-reduced-motion:reduce){div.art-stack button{transition:none}}";
+    ".mq-sec{padding:6px 0 26px;overflow:hidden;display:flex;flex-direction:column;gap:18px}" +
+    ".mq-row{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}" +
+    ".mq-track{display:flex;gap:16px;width:max-content;padding:10px 0;animation:mqL 48s linear infinite}" +
+    ".mq-track.rev{animation-name:mqR}" +
+    ".mq-row.hold .mq-track{animation-play-state:paused}" +
+    "@keyframes mqL{to{transform:translateX(calc(-50% - 8px))}}@keyframes mqR{from{transform:translateX(calc(-50% - 8px))}to{transform:none}}" +
+    ".mq-c{flex:none;width:150px;height:150px;border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 22%,transparent);transition:transform .35s var(--ease),box-shadow .35s}" +
+    ".mq-c:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 0 34px color-mix(in srgb,var(--accent) 55%,transparent)}" +
+    ".mq-c img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}" +
+    ".mq-mid{display:flex;flex-direction:column;align-items:center;gap:16px;padding:6px 18px;text-align:center}" +
+    ".mq-tag{margin:0;font-size:clamp(2rem,6.5vw,4.2rem);font-weight:900;line-height:1.15;color:transparent;-webkit-text-stroke:2px var(--accent)}" +
+    ".mq-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.92rem;padding:10px 22px;border-radius:99px;text-decoration:none;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .3s var(--ease)}" +
+    ".mq-btn:hover{transform:translateY(-2px) scale(1.04)}" +
+    "@media(max-width:600px){.mq-c{width:110px;height:110px;border-radius:16px}.mq-tag{-webkit-text-stroke-width:1.5px}}" +
+    "@media(max-width:900px){.ba-grid{grid-template-columns:1fr}}" +
+    "@media(prefers-reduced-motion:reduce){div.art-stack button{transition:none}.mq-track{animation:none}.mq-row{overflow-x:auto}}";
   D.head.appendChild(css);
+
+  var lb = null;
+  function palette(img, cb) {
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var c = D.createElement("canvas"), W = 64, H = Math.max(1, Math.round(64 * im.naturalHeight / im.naturalWidth));
+        c.width = W; c.height = H; var x = c.getContext("2d"); x.drawImage(im, 0, 0, W, H);
+        var px = x.getImageData(0, 0, W, H).data, bins = {};
+        for (var i = 0; i < px.length; i += 4) {
+          if (px[i + 3] < 200) continue;
+          var r = px[i] >> 5, g = px[i + 1] >> 5, b = px[i + 2] >> 5, k = r * 64 + g * 8 + b;
+          var o = bins[k] || (bins[k] = { n: 0, r: 0, g: 0, b: 0 });
+          o.n++; o.r += px[i]; o.g += px[i + 1]; o.b += px[i + 2];
+        }
+        var arr = Object.keys(bins).map(function (k) { var o = bins[k]; return { n: o.n, c: [Math.round(o.r / o.n), Math.round(o.g / o.n), Math.round(o.b / o.n)] }; })
+          .sort(function (a, b) { return b.n - a.n; });
+        var out = [];
+        arr.forEach(function (o) {
+          if (out.length >= 5) return;
+          var ok = out.every(function (q) { return Math.abs(q[0] - o.c[0]) + Math.abs(q[1] - o.c[1]) + Math.abs(q[2] - o.c[2]) > 90; });
+          if (ok) out.push(o.c);
+        });
+        cb(out.map(function (c) { return "#" + c.map(function (v) { return (v < 16 ? "0" : "") + v.toString(16); }).join("").toUpperCase(); }));
+      } catch (e) { cb([]); }
+    };
+    im.onerror = function () { cb([]); };
+    im.src = img;
+  }
+  function closeLb() { if (lb) lb.classList.remove("on"); D.body.style.overflow = ""; }
+  function openLb(p) {
+    var l = R.lang === "en" ? "en" : "ar", t = TXT[l];
+    if (!lb) {
+      lb = D.createElement("div"); lb.className = "ba-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      D.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+      D.body.appendChild(lb);
+    }
+    var name = l === "en" ? p.en : p.ar, note = l === "en" ? p.noteEn : p.noteAr;
+    lb.innerHTML = '<div class="ba-lb-box"><button class="ba-lb-x" aria-label="' + t.close + '">\u00d7</button><img alt="">' +
+      '<div class="ba-lb-info"><h4></h4><p></p><small>' + t.pal + '</small><div class="ba-sw"></div></div></div>';
+    lb.querySelector("img").src = p.a; lb.querySelector("img").alt = name;
+    lb.querySelector("h4").textContent = name;
+    lb.querySelector("p").textContent = t.desc + (note ? " " + note : "");
+    lb.querySelector(".ba-lb-x").addEventListener("click", closeLb);
+    var sw = lb.querySelector(".ba-sw");
+    palette(p.a, function (cols) {
+      sw.innerHTML = cols.map(function (c) { return '<span><i style="background:' + c + '"></i>' + c + '</span>'; }).join("");
+    });
+    D.body.style.overflow = "hidden";
+    requestAnimationFrame(function () { lb.classList.add("on"); });
+  }
   function build() {
     var old = D.getElementById("beforeafter");
     var l = R.lang === "en" ? "en" : "ar", t = TXT[l];
@@ -72,7 +142,8 @@
         w.className = "ba-img";
         i.src = x[0]; i.loading = "lazy"; i.alt = (l === "en" ? p.en : p.ar) + " - " + x[1];
         var cap = D.createElement("figcaption"); cap.textContent = x[1];
-        w.appendChild(i); f.appendChild(w); f.appendChild(cap); pr.appendChild(f);
+        w.appendChild(i); f.appendChild(w);
+        if (x[1] === t.after) { w.tabIndex = 0; w.setAttribute("role", "button"); w.setAttribute("aria-label", (l === "en" ? p.en : p.ar)); w.addEventListener("click", function () { openLb(p); }); w.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openLb(p); } }); } f.appendChild(cap); pr.appendChild(f);
       });
       var ar = D.createElement("div"); ar.className = "ba-arrow"; ar.innerHTML = "<span>\u2192</span>"; pr.appendChild(ar);
       c.appendChild(pr);
@@ -90,20 +161,34 @@
   new MutationObserver(build).observe(R, { attributes: true, attributeFilter: ["lang"] });
 
   var CTA = {
-    ar: { t: "اطلب تصميمك على واتساب", a: "بوست سوشيال ميديا", b: "بوستر / مطبوعات", from: "ابتداءً من", cur: "جنيه" },
-    en: { t: "Order your design on WhatsApp", a: "Social media post", b: "Poster / print", from: "From", cur: "EGP" }
+    ar: { tag: "تصاميم بتخلي منتجك يتشاف", t: "اطلب تصميمك على واتساب" },
+    en: { tag: "Designs that make your product seen", t: "Order your design on WhatsApp" }
   };
-  var PRICE_A = 250, PRICE_B = 350, WA = "https://wa.me/201200819703";
+  var WA = "https://wa.me/201200819703";
+  var TH = ["adizero","chips","coconut","diwan","earbuds","honey","hoodie","logitech","msi","ronaldo-united","ronaldo","shawarma","vinegar"];
+  function row(list) {
+    var h = "";
+    for (var k = 0; k < 2; k++) list.forEach(function (n) { h += '<span class="mq-c"><img src="images/thumbs/' + n + '.webp" alt="" loading="lazy" draggable="false"></span>'; });
+    return h;
+  }
   function cta() {
     var l = R.lang === "en" ? "en" : "ar", t = CTA[l];
     var s = D.getElementById("ctaStrip");
     if (!s) {
-      s = D.createElement("section"); s.id = "ctaStrip"; s.className = "wrap block cta-strip";
+      s = D.createElement("section"); s.id = "ctaStrip"; s.className = "mq-sec";
       var w = D.getElementById("work"); w.parentNode.insertBefore(s, w);
     }
-    function pr(n, v) { return '<div class="cta-price"><small>' + n + '</small><b>' + t.from + ' ' + v + '<i>' + t.cur + '</i></b></div>'; }
-    s.innerHTML = '<div class="cta-in"><div class="cta-prices">' + pr(t.a, PRICE_A) + pr(t.b, PRICE_B) +
-      '</div><a class="cta-btn" href="' + WA + '" target="_blank" rel="noopener">' + t.t + ' <span aria-hidden="true">\u2197</span></a></div>';
+    var rev = TH.slice().reverse();
+    s.innerHTML = '<div class="mq-row"><div class="mq-track">' + row(TH) + '</div></div>' +
+      '<div class="mq-mid"><h2 class="mq-tag">' + t.tag + '</h2><a class="mq-btn" href="' + WA + '" target="_blank" rel="noopener">' + t.t + ' <span aria-hidden="true">\u2197</span></a></div>' +
+      '<div class="mq-row"><div class="mq-track rev">' + row(rev) + '</div></div>';
+    ["mq-row"].forEach(function () {
+      Array.prototype.forEach.call(s.querySelectorAll(".mq-row"), function (r) {
+        var on = function () { r.classList.add("hold"); }, off = function () { r.classList.remove("hold"); };
+        r.addEventListener("mouseenter", on); r.addEventListener("mouseleave", off);
+        r.addEventListener("touchstart", on, { passive: true }); r.addEventListener("touchend", off); r.addEventListener("touchcancel", off);
+      });
+    });
   }
   cta();
   new MutationObserver(cta).observe(R, { attributes: true, attributeFilter: ["lang"] });
