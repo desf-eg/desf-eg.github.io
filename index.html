@@ -304,6 +304,10 @@ a.card .info small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:v
 .ios-hint[hidden]{display:none}
 .ios-hint p{margin:0 0 10px;line-height:1.7}
 .ios-hint button{background:var(--accent);color:var(--on-accent);border:0;border-radius:99px;padding:8px 18px;font-weight:600;font-family:inherit;cursor:pointer}
+@media (max-width:720px){
+  .install-fab{right:auto;left:16px}
+  body:has(.install-fab:not([hidden])) .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
 .fab.show{translate:0 0;visibility:visible}
 .skip{font-size:.72rem;color:var(--muted);position:absolute;bottom:28px}
 
