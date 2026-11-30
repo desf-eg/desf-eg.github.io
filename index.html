@@ -286,9 +286,8 @@ h1{font-size:clamp(2.5rem,6.4vw,5.1rem)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{color:var(--muted);font-size:.9rem;font-weight:300;padding:0 0 20px}
 .note{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
-#insta[hidden],#prices[hidden]{display:none}
+#prices[hidden]{display:none}
 a.card .info small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted)}
-#igGrid{grid-auto-rows:auto}
 
 /* زر التواصل العائم (موبايل) */
 .fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;background:var(--accent);color:var(--on-accent);padding:12px 22px;border-radius:99px;font-weight:600;font-size:.85rem;box-shadow:0 10px 30px rgba(0,0,0,.35);translate:0 130px;visibility:hidden;transition:translate .4s var(--ease),visibility .4s;display:none}
@@ -420,7 +419,11 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
   .js .reveal{opacity:1;translate:none}
 }
 /* شريط الحديث فوق الفوتر */
-.hadith{position:relative;padding:clamp(30px,5vw,48px) 0;border-top:1px solid var(--line);background:radial-gradient(120% 160% at 50% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%)}
+.hadith{position:relative;isolation:isolate;padding:clamp(38px,5vw,56px) 0 clamp(30px,4vw,44px);background:radial-gradient(85% 140% at 50% 6%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%)}
+.hadith::before,.hadith::after{content:"";position:absolute;left:0;right:0;height:clamp(72px,9vw,124px);pointer-events:none;z-index:0}
+.hadith::before{top:0;height:clamp(90px,11vw,150px);background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 62%,transparent) 42%,transparent 100%)}
+.hadith::after{bottom:0;background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 46%,transparent) 54%,transparent 100%)}
+.hadith-in{position:relative;z-index:1}
 .hadith-in{display:grid;justify-items:center;align-content:center;gap:12px;min-height:6.8rem;text-align:center}
 .hadith-body{display:grid;justify-items:center;gap:10px;transition:opacity .45s var(--ease),translate .45s var(--ease)}
 .hadith-body.out{opacity:0;translate:0 7px}
@@ -500,14 +503,6 @@ dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="wrap block" id="insta" hidden>
-    <div class="head">
-      <div><span class="eyebrow" data-i18n="ig_eyebrow">من شغلي</span><h2 data-i18n="ig_h2">تصاميمي</h2></div>
-      <a class="btn" id="igFollow" target="_blank" rel="noopener" data-i18n="ig_follow">تابعني ↗</a>
-    </div>
-    <div class="grid" id="igGrid"></div>
   </section>
 
   <section class="wrap block about" id="about">
@@ -684,29 +679,14 @@ const PROJECTS = [
   { title: "هودي Adidas", title_en: "Adidas hoodie", category: "إعلانات منتجات", image: "images/hoodie.jpg", thumb: "images/thumbs/hoodie.webp", palette: ["#030303", "#4f443d", "#a58973", "#7d6655", "#2b221b"], size: [1214, 1296], fmt: "JPG", kb: 316 },
   { title: "سماعات AMD Ryzen RZ-09", title_en: "AMD Ryzen RZ-09 earbuds", category: "إعلانات منتجات", image: "images/earbuds.jpg", thumb: "images/thumbs/earbuds.webp", palette: ["#000000", "#393332", "#4c1e0a", "#5a5758", "#af5a28"], size: [1078, 1168], fmt: "JPG", kb: 204 },
   { title: "كريستيانو رونالدو — الهدف ١٠٠٠", title_en: "Cristiano Ronaldo — 1000 goals", category: "تصاميم رياضية", image: "images/ronaldo.jpg", thumb: "images/thumbs/ronaldo.webp", palette: ["#000000", "#423325", "#947850", "#eabf63", "#6a5137"], size: [1122, 1402], fmt: "JPG", kb: 456 },
+  { title: "كريستيانو رونالدو — مانشستر يونايتد", title_en: "Cristiano Ronaldo — Manchester United", category: "تصاميم رياضية", image: "images/ronaldo-united.jpg", thumb: "images/thumbs/ronaldo-united.webp", palette: ["#50090a", "#722626", "#382a26", "#540e0c", "#77726a"], size: [1000, 1000], fmt: "JPG", kb: 185 },
   { title: "عسل نوار البرسيم — امتنان", title_en: "Clover honey — Imtinan", category: "إعلانات منتجات", image: "images/honey.jpg", thumb: "images/thumbs/honey.webp", palette: ["#181a02", "#822608", "#d7a767", "#50680f", "#9f7630"], size: [1211, 1299], fmt: "JPG", kb: 377 },
   { title: "Adidas Adizero Adios Pro 3", title_en: "Adidas Adizero Adios Pro 3", category: "إعلانات منتجات", image: "images/adizero.jpg", thumb: "images/thumbs/adizero.webp", palette: ["#030304", "#d7d6db", "#2f2f33", "#69686e", "#acaab1"], size: [1061, 1182], fmt: "JPG", kb: 201 },
   { title: "ديوان البن — قهوة عربي", title_en: "Diwan coffee — Arabic coffee", category: "إعلانات منتجات", image: "images/diwan.jpg", thumb: "images/thumbs/diwan.webp", palette: ["#140a06", "#392919", "#5e4427", "#8f6836", "#dfba74"], size: [1080, 1350], fmt: "JPG", kb: 76 },
-  { title: "Logitech G", title_en: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp", palette: ["#05060b", "#062d3b", "#0a536c", "#a5e9fa", "#589db3"], size: [1080, 1350], fmt: "JPG", kb: 87 }
+  { title: "Logitech G", title_en: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp", palette: ["#05060b", "#062d3b", "#0a536c", "#a5e9fa", "#589db3"], size: [1080, 1350], fmt: "JPG", kb: 87 },
+  { title: "إعلان شاورما — ليالي الشام", title_en: "Shawarma ad — Layali Al Sham", category: "إعلانات منتجات", image: "images/shawarma.jpg", thumb: "images/thumbs/shawarma.webp", palette: ["#722f08", "#b2662a", "#d4b87e", "#9a4614", "#873b0d"], size: [1000, 1000], fmt: "JPG", kb: 123 },
+  { title: "إعلان بيج شيبس", title_en: "Big Chips ad", category: "إعلانات منتجات", image: "images/chips.jpg", thumb: "images/thumbs/chips.webp", palette: ["#157d5f", "#773829", "#2d9879", "#1e8c6d", "#916749"], size: [1000, 1000], fmt: "JPG", kb: 146 }
 ];
-
-// إنستجرام التلقائي: الصق هنا لينك الـ JSON Feed من behold.so
-// مثال: "https://feeds.behold.so/XXXXXXXX"  (لو فاضي القسم بيستخبى)
-const INSTAGRAM_FEED = "https://feeds.behold.so/093zEw17iUtbZb89Dryp";
-
-// عنوان مناسب لكل كارت (المفتاح لينك البوست): [عربي, English]
-const IG_TITLES = {
-  "https://www.instagram.com/p/DgS5QMHmIvV/": ["زيت جوز الهند — الحواج", "Coconut oil — El Hawag"],
-  "https://www.instagram.com/p/DgNZVuGiIYJ/": ["سماعات AMD Ryzen RZ-09", "AMD Ryzen RZ-09 earbuds"],
-  "https://www.instagram.com/p/DgLNPKSKWae/": ["Adidas Adizero Adios Pro 3", "Adidas Adizero Adios Pro 3"],
-  "https://www.instagram.com/p/C9TV7WwIxtE/": ["إعلان شاورما", "Shawarma ad"],
-  "https://www.instagram.com/p/C9N9uhbo8Eh/": ["تصميم كريستيانو رونالدو", "Cristiano Ronaldo design"],
-  "https://www.instagram.com/p/C9LkGTUo58A/": ["إعلان بيج شيبس", "Big Chips ad"]
-};
-// بوستات أول صورتها مش التصميم نفسه (زي كاروسيل قبل/بعد): بنعرض التصميم النهائي من مجلد images
-const IG_MEDIA = {
-  "https://www.instagram.com/p/DgS5QMHmIvV/": { src: "images/coconut.jpg", width: 1254, height: 1254 }
-};
 
 // قايمة الأسعار (بالجنيه) — عدّل براحتك، ولو عايز تخفيها خليها []
 const PRICES = [
@@ -770,12 +750,6 @@ const I18N = {
   work_h2: ["تصاميمي", "My designs"],
   all: ["الكل", "All"],
   view_prefix: ["عرض ", "View "],
-  ig_eyebrow: ["من شغلي", "From my work"],
-  ig_h2: ["تصاميمي", "My designs"],
-  ig_follow: ["تابعني ↗", "Follow me ↗"],
-  ig_video: ["فيديو ▶", "Video ▶"],
-  ig_design: ["تصميم ↗", "Design ↗"],
-  ig_alt: ["تصاميمي", "My designs"],
   about_eyebrow: ["عني", "About"],
   about_h2: ["أنا سيف، ببدأ من الفكرة قبل الشكل.", "I'm Saif. I start from the idea before the look."],
   about_p: ["مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.", "Graphic designer. I love calm design that delivers the message clearly. Every element in a design has to have a reason."],
@@ -1219,53 +1193,6 @@ function buildPlans() {
   }
 }
 buildPlans();
-
-// آخر بوستات إنستجرام (عن طريق behold.so)
-let igData = null;
-function renderIgCards() {
-  if (!igData) return;
-  const grid = $("igGrid");
-  grid.replaceChildren();
-  (igData.posts || []).forEach(post => {
-    const size = post.sizes?.medium;
-    const over = IG_MEDIA[post.permalink];
-    const src = over?.src || size?.mediaUrl || post.thumbnailUrl || (post.mediaType !== "VIDEO" && post.mediaUrl);
-    if (!src || !post.permalink?.startsWith("https://")) return;
-    const title = (IG_TITLES[post.permalink] || [])[lang === "en" ? 1 : 0]
-      || (post.mediaType === "VIDEO" ? T("ig_video") : T("ig_design"));
-    const a = el("a", { className: "card", href: post.permalink, target: "_blank", rel: "noopener" });
-    const img = el("img", { src, alt: title || T("ig_alt"), loading: "lazy" });
-    const w = over?.width || size?.width, h = over?.height || size?.height;
-    if (w) { img.width = w; img.height = h; }
-    img.onerror = () => { a.remove(); $("insta").hidden = !$("igGrid").children.length; };
-    const shot = el("span", { className: "shot" });
-    shot.append(img);
-    const info = el("span", { className: "info" });
-    info.append(el("strong", { textContent: title }));
-    a.append(shot, info);
-    grid.append(a);
-  });
-  $("insta").hidden = !grid.children.length;
-}
-async function loadInstagram() {
-  if (!INSTAGRAM_FEED) return;
-  const cacheKey = "ig:" + INSTAGRAM_FEED;
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(cacheKey));
-    if (Date.now() - saved.time < 30 * 60 * 1000) igData = saved.data;
-  } catch {}
-  try {
-    if (!igData) {
-      const res = await fetch(INSTAGRAM_FEED);
-      if (!res.ok) return;
-      igData = await res.json();
-      try { sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), data: igData })); } catch {}
-    }
-    renderIgCards();
-    $("igFollow").href = CONTACT.instagram || "https://instagram.com/" + igData.username;
-  } catch {}   // لو الخدمة مش متاحة القسم بيستخبى
-}
-loadInstagram();
 
 // عداد الزيارات — رقم حقيقي بس، وبيبدأ من صفر
 async function countVisit() {
