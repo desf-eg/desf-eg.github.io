@@ -14,7 +14,7 @@
   };
   var css = D.createElement("style");
   css.textContent =
-    ".ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}" +
+    ".ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}" +
     ".ba-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}" +
     ".ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     ".ba-pair figure{position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#0b0b0d}" +
