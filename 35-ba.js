@@ -50,20 +50,9 @@
     "div.art-stack button.s1{top:3%;left:0;z-index:2;--r:-10deg}" +
     "div.art-stack button.s2{top:24%;left:44%;z-index:1;--r:10deg}" +
     "div.art-stack button.s0 img{filter:none}div.art-stack button:not(.s0) img{filter:brightness(.82);transition:filter .9s}" +
-    ".pk-sec{padding-top:0;padding-bottom:20px}" +
-    ".pk-in{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:26px;padding:30px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}" +
-    ".pk-h{margin:0;font-size:clamp(1.5rem,4.5vw,2.4rem);font-weight:900;line-height:1.25}" +
-    ".pk-sub{margin:0;color:var(--muted);font-size:.95rem}" +
-    ".pk-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}" +
-    ".pk-chip{font:inherit;font-weight:600;font-size:.95rem;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:10px 20px;cursor:pointer;animation:pkF 3.2s ease-in-out var(--d) infinite;transition:background .25s,color .25s,border-color .25s,transform .25s}" +
-    ".pk-chip:hover{border-color:var(--accent)}" +
-    ".pk-chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);animation:none;transform:scale(1.08);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 40%,transparent)}" +
-    "@keyframes pkF{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}" +
-    ".pk-btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.1rem;padding:15px 34px;border-radius:99px;text-decoration:none;box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 40%,transparent);transition:transform .3s var(--ease)}" +
-    ".pk-btn:hover{transform:translateY(-3px) scale(1.03)}.pk-btn.pop{animation:pkP .45s var(--ease)}" +
-    "@keyframes pkP{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}" +
+    ".hero{min-height:0;padding-bottom:36px}" +
     "@media(max-width:900px){.ba-grid{grid-template-columns:1fr}}" +
-    "@media(prefers-reduced-motion:reduce){div.art-stack button{transition:none}.pk-chip{animation:none}}";
+    "@media(prefers-reduced-motion:reduce){div.art-stack button{transition:none}}";
   D.head.appendChild(css);
 
   var lb = null;
@@ -158,36 +147,6 @@
   build();
   new MutationObserver(build).observe(R, { attributes: true, attributeFilter: ["lang"] });
 
-  var CTA = {
-    ar: { h: "محتاج تصميم؟ قولي نوعه", sub: "اختار نوع التصميم وابعتلي على واتساب", t: "ابعتلي على واتساب", sv: ["بوست سوشيال", "إعلان منتج", "كاروسيل", "لوجو", "تصميم رياضي"],
-      msg: "السلام عليكم، محتاج تصميم: ", gen: "السلام عليكم، عايز أطلب تصميم" },
-    en: { h: "Need a design? Tell me the type", sub: "Pick a type and message me on WhatsApp", t: "Message me on WhatsApp", sv: ["Social media post", "Product ad", "Carousel", "Logo", "Sports design"],
-      msg: "Hi, I need a design: ", gen: "Hi, I would like to order a design" }
-  };
-  var WA = "https://wa.me/201200819703", pick = -1;
-  function cta() {
-    var l = R.lang === "en" ? "en" : "ar", t = CTA[l];
-    var s = D.getElementById("ctaStrip");
-    if (!s) {
-      s = D.createElement("section"); s.id = "ctaStrip"; s.className = "wrap block pk-sec";
-      var w = D.getElementById("work"); w.parentNode.insertBefore(s, w);
-    }
-    s.innerHTML = '<div class="pk-in"><h2 class="pk-h">' + t.h + '</h2><p class="pk-sub">' + t.sub + '</p><div class="pk-chips">' +
-      t.sv.map(function (x, i) { return '<button type="button" class="pk-chip' + (i === pick ? ' on' : '') + '" style="--d:' + (i * 0.4) + 's">' + x + '</button>'; }).join("") +
-      '</div><a class="pk-btn" target="_blank" rel="noopener">' + t.t + ' <span aria-hidden="true">\u2197</span></a></div>';
-    var btn = s.querySelector(".pk-btn"), chips = s.querySelectorAll(".pk-chip");
-    function link() { btn.href = WA + "?text=" + encodeURIComponent(pick >= 0 ? t.msg + t.sv[pick] : t.gen); }
-    link();
-    Array.prototype.forEach.call(chips, function (c, i) {
-      c.addEventListener("click", function () {
-        pick = pick === i ? -1 : i;
-        Array.prototype.forEach.call(chips, function (o, j) { o.classList.toggle("on", j === pick); });
-        btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); link();
-      });
-    });
-  }
-  cta();
-  new MutationObserver(cta).observe(R, { attributes: true, attributeFilter: ["lang"] });
   (function heroRotate() {
     var st = D.getElementById("stack");
     if (!st) return;
