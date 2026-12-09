@@ -46,7 +46,7 @@
       <p class="course-lead" data-i18n="course_lead">سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.</p>
     </div>
     <div class="ep-grid reveal">
-      <button class="ep" type="button" data-src="videos/ep01.mp4" data-poster="images/course/ep01.jpg" data-t="ep1_t" data-dl="DESF-EP01.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
+      <button class="ep" type="button" data-src="videos/ep01.mp4" data-q480="videos/ep01-480.mp4" data-q360="videos/ep01-360.mp4" data-poster="images/course/ep01.jpg" data-t="ep1_t" data-dl="DESF-EP01.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
         <span class="ep-shot">
           <img src="images/course/ep01.jpg" alt="" loading="lazy" width="640" height="360">
           <span class="ep-num">EP 01 / 30</span>
@@ -57,7 +57,7 @@
           <small data-i18n="ep1_m">الفرق بين تصميم بيبيع وتصميم بيعدّي</small>
         </span>
       </button>
-      <button class="ep" type="button" data-src="videos/ep02.mp4" data-poster="images/course/ep02-poster.jpg" data-t="ep2_t" data-dl="DESF-EP02.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
+      <button class="ep" type="button" data-src="videos/ep02.mp4" data-q480="videos/ep02-480.mp4" data-q360="videos/ep02-360.mp4" data-poster="images/course/ep02-poster.jpg" data-t="ep2_t" data-dl="DESF-EP02.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
         <span class="ep-shot">
           <img src="images/course/ep02.jpg" alt="" loading="lazy" width="640" height="360">
           <span class="ep-num">EP 02 / 30</span>
@@ -118,22 +118,43 @@
   </div>
 </footer>
 
-<dialog id="epPlayer" data-i18n-aria="ep_player" aria-label="مشغّل الحلقة">
+<dialog id="epPlayer" aria-label="مشغّل الحلقة">
   <div class="epp" id="eppWrap">
     <div class="epp-head">
       <h3 id="epvTitle"></h3>
-      <a class="epp-dl" id="epvDl" href="#" download data-i18n="ep_dl">نزّل الحلقة</a>
+      <div class="epp-head-actions">
+        <div class="epp-menu-wrap">
+          <button type="button" class="epp-btn epp-dl" id="epDlBtn" aria-haspopup="true" aria-expanded="false" aria-label="تحميل الحلقة">تحميل</button>
+          <div class="epp-menu" id="epDlMenu" hidden></div>
+        </div>
+        <button type="button" class="epp-btn" id="epClose" aria-label="إغلاق"></button>
+      </div>
     </div>
-    <div class="epp-stage">
+    <div class="epp-stage" id="epStage">
       <img class="epp-poster" id="epPoster" alt="">
-      <video id="epVideo" controls playsinline preload="metadata"></video>
+      <video id="epVideo" playsinline preload="metadata" disablepictureinpicture></video>
+      <button type="button" class="epp-bigplay" id="epBigPlay" aria-label="تشغيل"></button>
     </div>
     <div class="epp-bar">
-      <button type="button" class="epp-btn epp-skip" id="epBack" data-i18n-aria="ep_back" aria-label="رجوع ١٠ ثواني">-10</button>
-      <button type="button" class="epp-btn epp-skip" id="epFwd" data-i18n-aria="ep_fwd" aria-label="تقديم ١٠ ثواني">+10</button>
-      <button type="button" class="epp-btn" id="epFs" data-i18n-aria="ep_fs" aria-label="تكبير الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zM20 9V4h-5v2h3v3zM4 15v5h5v-2H6v-3zM20 15v5h-5v-2h3v-3z"/></svg></button>
-      <span class="epp-hint" data-i18n="ep_hint">اضغط على الفيديو للتشغيل، وعلامة الشاشة الكاملة تحت</span>
-      <button type="button" class="epp-btn" id="epClose" data-i18n-aria="ep_close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
+      <div class="epp-seek" id="epSeek" role="slider" tabindex="0" aria-label="شريط التقدّم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i class="epp-buf" id="epBuf"></i><i class="epp-prog" id="epProg"></i><i class="epp-knob" id="epKnob"></i>
+      </div>
+      <div class="epp-row">
+        <button type="button" class="epp-btn" id="epPlay" data-state="play" aria-label="تشغيل"></button>
+        <button type="button" class="epp-btn epp-skip" id="epBack" aria-label="رجوع ١٠ ثواني">-10</button>
+        <button type="button" class="epp-btn epp-skip" id="epFwd" aria-label="تقديم ١٠ ثواني">+10</button>
+        <span class="epp-time" id="epTime">0:00 / 0:00</span>
+        <span class="epp-spacer"></span>
+        <div class="epp-menu-wrap">
+          <button type="button" class="epp-btn" id="epSpeedBtn" aria-haspopup="true" aria-expanded="false" aria-label="سرعة التشغيل">1×</button>
+          <div class="epp-menu" id="epSpeedMenu" hidden></div>
+        </div>
+        <div class="epp-menu-wrap">
+          <button type="button" class="epp-btn" id="epQualBtn" aria-haspopup="true" aria-expanded="false" aria-label="الجودة">576p</button>
+          <div class="epp-menu" id="epQualMenu" hidden></div>
+        </div>
+        <button type="button" class="epp-btn" id="epFs" aria-label="تكبير الشاشة"></button>
+      </div>
     </div>
   </div>
 </dialog>
@@ -290,61 +311,249 @@ function applyLang(l, save) {
 $("lang").onclick = () => applyLang(lang === "ar" ? "en" : "ar", true);
 try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 
-/* ===== مشغّل الحلقات: تشغيل جوه الموقع، رجوع/تقديم ١٠ ثواني، شاشة كاملة، وتنزيل ===== */
+/* ===== مشغّل الحلقات: مشغّل بتاع الموقع، من غير كنترول المتصفح ===== */
 (function () {
   var dlg = document.getElementById("epPlayer");
   if (!dlg) return;
-  var vid = document.getElementById("epVideo"), wrap = document.getElementById("eppWrap");
-  var po = document.getElementById("epPoster"), dl = document.getElementById("epvDl");
+  var $ = function (id) { return document.getElementById(id); };
+  var vid = $("epVideo"), wrap = $("eppWrap"), poster = $("epPoster");
+  var bigPlay = $("epBigPlay"), playBtn = $("epPlay"), timeEl = $("epTime");
+  var seek = $("epSeek"), prog = $("epProg"), buf = $("epBuf"), knob = $("epKnob");
+  var speedBtn = $("epSpeedBtn"), speedMenu = $("epSpeedMenu");
+  var qualBtn = $("epQualBtn"), qualMenu = $("epQualMenu");
+  var dlBtn = $("epDlBtn"), dlMenu = $("epDlMenu");
+  var fsBtn = $("epFs"), closeBtn = $("epClose"), backBtn = $("epBack"), fwdBtn = $("epFwd");
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+  var ICON_FS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2.4H6.4V10H4zm10 0h6v6h-2.4V6.4H14zM4 14h2.4v3.6H10V20H4zm13.6 0H20v6h-6v-2.4h3.6z"/></svg>';
+  var ICON_EXIT_FS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 4v5.4H4V7h2.9V4zM14.6 4H20v3h-3v2.4h-2.4zM4 17h2.9v3h2.5v2H4zm13.1 0H20v5h-5.4v-2h2.5z"/></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z" transform="translate(2.2 0)"/></svg>';
+  var ep = null, quality = "src", dragging = false, lastState = "";
 
-  document.querySelectorAll(".ep[data-src]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      po.src = btn.dataset.poster || "";
-      po.classList.remove("hide");
-      dlg.classList.remove("portrait");
-      vid.src = btn.dataset.src;
-      vid.poster = btn.dataset.poster || "";
-      document.getElementById("epvTitle").textContent = T(btn.dataset.t);
-      dl.href = btn.dataset.src;
-      dl.setAttribute("download", btn.dataset.dl || "DESF-episode.mp4");
-      dlg.showModal();
-      var p = vid.play();
-      if (p && p.catch) p.catch(function () {});
+  function fmt(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), x = Math.floor(s % 60);
+    return m + ":" + (x < 10 ? "0" : "") + x;
+  }
+  function srcFor(q) { return q === "480" ? ep.q480 : q === "360" ? ep.q360 : ep.src; }
+  function labelFor(q) { return q === "480" ? T("ep_q480") : q === "360" ? T("ep_q360") : T("ep_q_src"); }
+
+  function closeMenus(except) {
+    [[speedMenu, speedBtn], [qualMenu, qualBtn], [dlMenu, dlBtn]].forEach(function (pair) {
+      if (pair[0] !== except) { pair[0].hidden = true; pair[1].setAttribute("aria-expanded", "false"); }
     });
-  });
+  }
+  function toggleMenu(menu, btn) {
+    var willOpen = menu.hidden;
+    closeMenus(willOpen ? menu : null);
+    menu.hidden = !willOpen;
+    btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  }
 
+  function paint() {
+    var d = vid.duration || 0, t = vid.currentTime || 0;
+    var p = d ? Math.min(100, (t / d) * 100) : 0;
+    prog.style.width = p + "%";
+    knob.style.left = "calc(" + p + "% - 6px)";
+    var b = 0;
+    try { if (vid.buffered && vid.buffered.length) b = (vid.buffered.end(vid.buffered.length - 1) / d) * 100; } catch (e) {}
+    buf.style.width = Math.min(100, b) + "%";
+    seek.setAttribute("aria-valuenow", Math.round(p));
+    seek.setAttribute("aria-valuetext", fmt(t) + " / " + fmt(d));
+    timeEl.textContent = fmt(t) + " / " + fmt(d);
+    var playing = !vid.paused && !vid.ended;
+    var state = playing ? "pause" : "play";
+    if (state !== lastState) {
+      lastState = state;
+      playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      playBtn.dataset.state = state;
+      playBtn.setAttribute("aria-label", T(playing ? "ep_pause" : "ep_play"));
+      bigPlay.setAttribute("aria-label", T(playing ? "ep_pause" : "ep_play"));
+    }
+    bigPlay.hidden = playing;
+    poster.classList.toggle("hide", playing || t > 0.15);
+  }
+
+  function togglePlay() {
+    if (vid.paused || vid.ended) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    else vid.pause();
+  }
+  function skip(sec) {
+    if (!vid.duration) return;
+    vid.currentTime = Math.max(0, Math.min(vid.duration, vid.currentTime + sec));
+    paint();
+  }
+  function seekTo(clientX) {
+    var r = seek.getBoundingClientRect();
+    if (!r.width || !vid.duration) return;
+    var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    vid.currentTime = ratio * vid.duration;
+    paint();
+  }
+
+  function buildSpeedMenu() {
+    speedMenu.textContent = "";
+    SPEEDS.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s + "×";
+      if (Math.abs(vid.playbackRate - s) < 0.001) b.className = "on";
+      b.addEventListener("click", function () {
+        vid.playbackRate = s;
+        speedBtn.textContent = s + "×";
+        closeMenus(null);
+        buildSpeedMenu();
+      });
+      speedMenu.appendChild(b);
+    });
+  }
+  function buildQualMenu() {
+    qualMenu.textContent = "";
+    ["src", "480", "360"].forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = labelFor(q);
+      if (q === quality) b.className = "on";
+      b.addEventListener("click", function () { setQuality(q); closeMenus(null); });
+      qualMenu.appendChild(b);
+    });
+  }
+  function buildDlMenu() {
+    dlMenu.textContent = "";
+    [["src", "576p"], ["480", "480p"], ["360", "360p"]].forEach(function (row) {
+      var a = document.createElement("a");
+      a.href = srcFor(row[0]);
+      a.download = (ep.dl || "DESF-episode") + "-" + row[1] + ".mp4";
+      a.textContent = labelFor(row[0]);
+      dlMenu.appendChild(a);
+    });
+  }
+
+  function setQuality(q) {
+    if (q === quality) return;
+    var t = vid.currentTime, wasPlaying = !vid.paused && !vid.ended;
+    quality = q;
+    qualBtn.textContent = q === "src" ? "576p" : q + "p";
+    buildQualMenu();
+    var restore = function () {
+      vid.removeEventListener("loadedmetadata", restore);
+      if (t) { try { vid.currentTime = Math.min(t, (vid.duration || t) - 0.2); } catch (e) {} }
+      if (wasPlaying) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      paint();
+    };
+    vid.addEventListener("loadedmetadata", restore);
+    vid.setAttribute("src", srcFor(q));
+    vid.load();
+    paint();
+  }
+
+  function toggleFs() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      return;
+    }
+    if (wrap.requestFullscreen) { var p = wrap.requestFullscreen(); if (p && p.catch) p.catch(function () {}); }
+    else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
+    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+  }
+
+  function open(card) {
+    ep = {
+      src: card.dataset.src, q480: card.dataset.q480, q360: card.dataset.q360,
+      poster: card.dataset.poster, dl: (card.dataset.dl || "DESF-episode").replace(/\.mp4$/i, ""), title: card.dataset.t
+    };
+    quality = "src";
+    poster.src = ep.poster || "";
+    poster.classList.remove("hide");
+    $("epvTitle").textContent = T(ep.title);
+    vid.playbackRate = 1;
+    speedBtn.textContent = "1×";
+    qualBtn.textContent = "576p";
+    speedBtn.setAttribute("aria-label", T("ep_speed"));
+    qualBtn.setAttribute("aria-label", T("ep_quality"));
+    dlBtn.textContent = T("ep_download");
+    dlBtn.setAttribute("aria-label", T("ep_download"));
+    seek.setAttribute("aria-label", T("ep_seek"));
+    backBtn.setAttribute("aria-label", T("ep_back"));
+    fwdBtn.setAttribute("aria-label", T("ep_fwd"));
+    closeBtn.setAttribute("aria-label", T("ep_close"));
+    buildSpeedMenu();
+    buildQualMenu();
+    buildDlMenu();
+    lastState = "";
+    vid.setAttribute("src", ep.src);
+    vid.load();
+    dlg.showModal();
+    paint();
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+  }
   function close() {
     vid.pause();
     vid.removeAttribute("src");
     vid.load();
+    closeMenus(null);
     if (dlg.open) dlg.close();
-    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
-  }
-  function skip(s) {
-    if (!vid.duration) return;
-    vid.currentTime = Math.min(Math.max(0, vid.currentTime + s), vid.duration);
-  }
-  function fullscreen() {
-    if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); return; }
-    if (wrap.requestFullscreen) wrap.requestFullscreen().catch(function () {});
-    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
   }
 
-  vid.addEventListener("loadedmetadata", function () {
-    dlg.classList.toggle("portrait", vid.videoHeight > vid.videoWidth);
+  document.querySelectorAll(".ep").forEach(function (card) {
+    card.addEventListener("click", function () { open(card); });
   });
-  vid.addEventListener("play", function () { po.classList.add("hide"); });
-  vid.addEventListener("ended", function () { po.classList.remove("hide"); });
-  document.getElementById("epBack").addEventListener("click", function () { skip(-10); });
-  document.getElementById("epFwd").addEventListener("click", function () { skip(10); });
-  document.getElementById("epFs").addEventListener("click", fullscreen);
-  document.getElementById("epClose").addEventListener("click", close);
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
-  dlg.addEventListener("close", function () { vid.pause(); vid.removeAttribute("src"); vid.load(); });
+  if (bigPlay) bigPlay.addEventListener("click", togglePlay);
+  if (playBtn) playBtn.addEventListener("click", togglePlay);
+  if (backBtn) backBtn.addEventListener("click", function () { skip(-10); });
+  if (fwdBtn) fwdBtn.addEventListener("click", function () { skip(10); });
+  if (fsBtn) fsBtn.addEventListener("click", toggleFs);
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  speedBtn.addEventListener("click", function () { buildSpeedMenu(); toggleMenu(speedMenu, speedBtn); });
+  qualBtn.addEventListener("click", function () { buildQualMenu(); toggleMenu(qualMenu, qualBtn); });
+  dlBtn.addEventListener("click", function () { buildDlMenu(); toggleMenu(dlMenu, dlBtn); });
+
+  seek.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    try { seek.setPointerCapture(e.pointerId); } catch (err) {}
+    seekTo(e.clientX);
+  });
+  seek.addEventListener("pointermove", function (e) { if (dragging) seekTo(e.clientX); });
+  seek.addEventListener("pointerup", function () { dragging = false; });
+  seek.addEventListener("pointercancel", function () { dragging = false; });
+
+  vid.addEventListener("timeupdate", paint);
+  vid.addEventListener("progress", paint);
+  vid.addEventListener("loadedmetadata", paint);
+  vid.addEventListener("durationchange", paint);
+  vid.addEventListener("play", paint);
+  vid.addEventListener("pause", paint);
+  vid.addEventListener("ended", function () { paint(); closeMenus(null); });
+  vid.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  vid.addEventListener("click", togglePlay);
+
+  document.addEventListener("fullscreenchange", function () {
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    fsBtn.innerHTML = on ? ICON_EXIT_FS : ICON_FS;
+    fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  fsBtn.innerHTML = ICON_FS;
+  closeBtn.innerHTML = ICON_CLOSE;
+  playBtn.innerHTML = ICON_PLAY;
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".epp-menu-wrap")) closeMenus(null);
+  });
+
   dlg.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { e.preventDefault(); skip(10); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); skip(-10); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); skip(-10); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); skip(10); }
+    else if (e.key === " " || e.key === "k") { e.preventDefault(); togglePlay(); }
+    else if (e.key === "f") { e.preventDefault(); toggleFs(); }
+    else if (e.key === "Escape") { closeMenus(null); }
   });
+  seek.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); skip(-10); }
+    if (e.key === "ArrowRight") { e.preventDefault(); skip(10); }
+  });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", function () { vid.pause(); closeMenus(null); });
 })();
 </script>
 
