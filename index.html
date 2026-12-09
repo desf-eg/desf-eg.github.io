@@ -53,465 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --logo:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIxNiAxOTMgODIwIDgyMCI+PHBhdGggZD0iTTY4Ny4wIDE5Ni4wTDUyOS4yIDI4Ny44TDM5OS4yIDM2MS4wTDM4NS41IDM3MC44TDM3Ni4yIDM3OS44TDM2My41IDM5Ny4yTDM1NS44IDQxNC4wTDM1MS44IDQyOS44TDM1MC41IDQ0Ni44TDM1Mi44IDQ2NS4yTDM1Ny44IDQ4MC41TDM2OC4wIDQ5OC44TDM3OS41IDUxMi4yTDM5Mi4yIDUyMi44TDQ0My4yIDU1NS41TDUxMS44IDU5My4wTDUxNC4wIDU5MS44TDUzMi44IDU2OS41TDU1NC4yIDUzOS4wTDU2OC44IDUxNC41TDU4MC41IDQ5MC4yTDQ5NC44IDQ0My4wTDQ4My41IDQzMy4yTDQ3Ni4yIDQyMy4wTDQ3MS4wIDQwOC44TDQ3MC44IDM5MS44TDQ3NS4wIDM3OC4wTDQ4Mi4wIDM2Ni41TDQ5MS41IDM1Ni44TDU5OS44IDI3Mi4wTDY0MS44IDIzNi44Wk04NzcuOCA2MzYuNUw4NjEuMiA2MjEuMkw4MjUuMCA1OTcuOEw3MzMuNSA1NTAuMEw2OTAuNSA1MjguOEw3MDkuOCA1NTAuMkw3MzAuOCA1NzAuOEw3NTIuNSA1ODkuNUw3ODEuMCA2MTAuNUw3ODYuOCA2MTYuOEw3OTMuOCA2MjkuMkw3OTYuNSA2NDIuNUw3OTQuOCA2NTcuMkw3ODkuOCA2NjkuMkw3ODMuMCA2NzkuMkw3NzEuOCA2OTAuOEw3MjIuNSA3MjYuNUw2NzkuMiA3NjAuMkw2MzcuOCA3OTUuNUw1OTUuOCA4MzQuNUw1NDcuMiA4ODMuMEw0OTkuNSA5MzMuOEw0NTUuNSA5ODQuMkw0MzguNSAxMDA2LjJMNDY2LjUgOTc4LjVMNDkwLjIgOTU4LjJMNTI0LjUgOTM0LjBMNTUzLjAgOTE3LjJMNTgyLjUgOTAyLjBMNjIxLjUgODg0LjBMODM1LjIgNzkyLjhMODUwLjUgNzg1LjJMODY2LjAgNzc0LjJMODc4LjggNzYxLjJMODg5LjIgNzQ2LjBMODk3LjAgNzI4LjVMOTAxLjAgNzA4LjhMOTAwLjggNjg5LjhMODk2LjggNjcwLjhMODg5LjAgNjUyLjhaTTUyNC4yIDM2Ny4wTDUyNC44IDM2OC41TDgzNS44IDUyNS4wTDg1MS41IDUzNC44TDg2OC4yIDU0OS4wTDg3Ny4wIDU2MC4yTDg4NC4yIDU3NC44TDg4NC4wIDQ5NC4wTDg4MS44IDQ3Ny41TDg3Ni41IDQ1OC4yTDg2Ni41IDQzNi4yTDg1NC44IDQxOS4yTDgzOC41IDQwMi44TDgxOC4yIDM4OC4wTDYyOC4wIDI4Ni4yTDYyNi41IDI4Ni4yWk0zNjUuMCA2MDIuNUwzNjUuMiA3MDMuMEwzNjcuMCA3MTMuMEwzNzEuOCA3MjguMEwzNzguMCA3NDAuNUwzODUuMCA3NTEuMEwzOTkuOCA3NjYuOEw0MTcuNSA3NzkuNUw1MzkuMCA4NDMuNUw1NDguNSA4NDcuMkw2MDUuNSA3ODcuOEw2MDMuOCA3NzMuMEw2MDAuNSA3NjEuMkw1OTQuMCA3NDcuOEw1ODcuNSA3MzguMEw1NzYuNSA3MzEuMEw0MTAuOCA2NDEuMEwzODQuOCA2MjMuMEwzNzQuNSA2MTMuNVpNNjIxLjIgNDUyLjJMNjE1LjggNDc0LjBMNjA5LjggNDkyLjBMNTk4LjggNTE4LjhMNTg1LjggNTQ0LjJMNTc1LjggNTYwLjhMNTU4LjggNTg0LjhMNTQ0LjggNjAxLjJMNTI2LjUgNjE5LjJMNTQzLjIgNjMwLjBMNTYxLjIgNjQ0LjhMNTc2LjUgNjYxLjBMNTg3LjAgNjc1LjJMNTk3LjggNjkzLjBMNjA4LjggNzE3LjBMNjE3LjAgNzQxLjVMNjIxLjUgNzYwLjJMNjIxLjUgNjQzLjJMNjEzLjAgNjM5LjBMNjA3LjUgNjM0LjBMNjAyLjggNjI1LjVMNjAxLjUgNjE4LjhMNjAyLjggNjA5LjBMNjA2LjUgNjAxLjhMNjEyLjAgNTk2LjBMNjIwLjggNTkyLjBMNjIxLjggNTkwLjVaTTYzMy41IDQ1Mi41TDYzMy41IDU5MS4wTDY0Mi4yIDU5NS41TDY0OC4wIDYwMS4wTDY1Mi4wIDYwOC4yTDY1My41IDYxNS4yTDY1My4wIDYyMy4wTDY0OC44IDYzMi4yTDY0Mi44IDYzOC41TDYzMy41IDY0My4yTDYzMy44IDc2MC4wTDYzOS44IDczNi44TDY0Ni4wIDcxNy44TDY1OC44IDY5MC4yTDY2OC4yIDY3NC44TDY3Ny44IDY2MS44TDY5My41IDY0NC44TDcxMS4yIDYzMC4yTDcyOC4yIDYxOS4yTDcwOS4wIDYwMC4yTDY5Ni4yIDU4NS4yTDY4NC4wIDU2OC44TDY2OC41IDU0My44TDY1Ni4wIDUxOS4wTDY0Ni4wIDQ5NS4wTDYzOS4wIDQ3NC4wWiIvPjwvc3ZnPg==");
-  --bg:#0f0f11; --surface:#17171a; --text:#f2efe9; --muted:#9b978f;
-  --line:rgba(242,239,233,.12); --accent:#8226F4; --on-accent:#fff;
-  --ease:cubic-bezier(.2,.8,.2,1);
-}
-:root[data-theme="light"]{
-  --bg:#f5f2ec; --surface:#fffdf9; --text:#18171a; --muted:#6c6861;
-  --line:rgba(24,23,26,.12); --accent:#8226F4; --on-accent:#fff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Alexandria",system-ui,sans-serif;line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-section{scroll-margin-top:80px}
-
-/* شاشة التحميل: اللوجو بيتركّب حتة حتة */
-.loader{position:fixed;inset:0;z-index:100;display:none;place-content:center;justify-items:center;gap:26px;background:var(--bg)}
-html.loading .loader,.loader.out{display:grid}
-html.loading{overflow:hidden}
-html.loading header,html.loading main,html.loading main *{animation-play-state:paused!important}
-.loader svg{width:min(250px,62vw);aspect-ratio:1;overflow:visible;fill:var(--text);stroke:var(--text);stroke-width:2.5}
-.loader path{stroke-dasharray:1;animation:var(--in) 1.1s var(--ease) var(--d) both,draw 1.2s ease-in-out var(--d) both,paint .6s ease calc(var(--d) + .65s) both}
-/* ١) الخطين اللي على الجنب */
-.side-a{--in:from-left;--d:.15s}
-.side-b{--in:from-right;--d:.35s}
-/* ٢) باقي حرف الـ S */
-.band-a{--in:from-top-right;--d:1.05s}
-.band-b{--in:from-bottom-left;--d:1.2s}
-/* ٣) سن القلم */
-.pen-a{--in:from-top;--d:1.85s}
-.pen-b{--in:from-bottom;--d:1.85s}
-@keyframes from-left{from{transform:translate(-330px,150px);opacity:0}30%{opacity:1}}
-@keyframes from-right{from{transform:translate(330px,-150px);opacity:0}30%{opacity:1}}
-@keyframes from-top-right{from{transform:translate(210px,-150px);opacity:0}}
-@keyframes from-bottom-left{from{transform:translate(-210px,150px);opacity:0}}
-@keyframes from-top{from{transform:translateY(-230px);opacity:0}}
-@keyframes from-bottom{from{transform:translateY(230px);opacity:0}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes paint{from{fill-opacity:0}to{fill-opacity:1}}
-.loader .art{animation:shine 1s ease 2.65s both}
-@keyframes shine{50%{transform:scale(1.07);filter:drop-shadow(0 0 22px var(--accent))}}
-.loader .name{direction:ltr;font-weight:600;font-size:.85rem;letter-spacing:.45em;text-indent:.45em;animation:fadeUp .8s var(--ease) 2.3s both}
-.bar{width:180px;height:2px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);transform-origin:right;transform:scaleX(0)}
-.loader output{font-size:.75rem;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums;margin-top:-14px}
-.loader.out{animation:leave .8s cubic-bezier(.7,0,.2,1) .15s forwards;pointer-events:none}
-@keyframes leave{to{clip-path:inset(0 0 100% 0)}}
-
-/* شريط التقدم */
-.progress{position:fixed;top:0;right:0;left:0;height:3px;background:var(--accent);transform-origin:right;transform:scaleX(0);z-index:30}
-
-/* الهيدر */
-header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-header nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
-.logo{font-weight:800;font-size:1.1rem;direction:ltr;white-space:nowrap}
-.logo b{color:var(--accent)}
-.logo{display:flex;align-items:center}
-.logo .mark{width:34px;height:34px;margin-right:10px;order:-1}
-.mark{display:block;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
-.lmark{width:34px;height:34px;margin-right:10px;order:-1;fill:currentColor;overflow:visible;display:block;transform-origin:center;animation:lroot 9s cubic-bezier(.3,.9,.3,1) infinite}
-.lmark use,.lmark .lp{transform-box:fill-box;transform-origin:center}
-.lmark .la{animation:la 9s cubic-bezier(.22,1.14,.3,1) infinite}
-.lmark .lb{animation:lb 9s cubic-bezier(.22,1.14,.3,1) infinite}
-.lmark .lc{animation:lc 9s cubic-bezier(.22,1.14,.3,1) infinite}
-.lmark .ld{animation:ld 9s cubic-bezier(.22,1.14,.3,1) infinite}
-.lmark .lp{animation:lpen 9s cubic-bezier(.3,1.1,.3,1) infinite}
-.lmark .pn{animation:pn 9s cubic-bezier(.3,.9,.3,1) infinite}
-.lmark .pp{animation:pp 9s cubic-bezier(.3,.9,.3,1) infinite}
-.lmark .cl1{animation:lhl 9s cubic-bezier(.25,.9,.25,1) infinite}
-.lmark .cr1{animation:lhr 9s cubic-bezier(.25,.9,.25,1) infinite}
-.lmark .lseam{opacity:0;animation:lseam 9s ease-in-out infinite}
-.lmark .lblade{opacity:0;animation:lblade 9s linear infinite}
-.lmark stop.sa{stop-color:var(--accent)}
-@keyframes la{0%{opacity:0;transform:translate(86px,-70px) rotate(14deg)}8.3%{opacity:1;transform:none}90.5%{opacity:1;transform:none}96%,100%{opacity:0;transform:translate(52px,-42px) rotate(9deg)}}
-@keyframes lb{0%,1.3%{opacity:0;transform:translate(-86px,70px) rotate(-14deg)}10%{opacity:1;transform:none}89%{opacity:1;transform:none}94.5%,100%{opacity:0;transform:translate(-52px,42px) rotate(-9deg)}}
-@keyframes lc{0%,2.8%{opacity:0;transform:translate(76px,26px) rotate(8deg)}11.7%{opacity:1;transform:none}87.5%{opacity:1;transform:none}93%,100%{opacity:0;transform:translate(46px,16px) rotate(5deg)}}
-@keyframes ld{0%,4.2%{opacity:0;transform:translate(-76px,-26px) rotate(-8deg)}13.3%{opacity:1;transform:none}85.5%{opacity:1;transform:none}91.5%,100%{opacity:0;transform:translate(-46px,-16px) rotate(-5deg)}}
-@keyframes lpen{0%,6.1%{opacity:0;transform:translateY(-300px) rotate(-10deg)}14%{opacity:1;transform:translateY(14px) rotate(2deg)}16.1%{opacity:1;transform:none}83%{opacity:1;transform:none}89.5%,100%{opacity:0;transform:translateY(-190px) rotate(-6deg)}}
-@keyframes lhl{0%,28.3%{transform:none}34.4%,38.3%{transform:translateX(-36px)}42%{transform:translateX(3px)}44.5%{transform:none}80%{transform:none}85%{transform:translateX(-30px)}92%,100%{transform:translateX(-38px)}}
-@keyframes lhr{0%,28.3%{transform:none}34.4%,38.3%{transform:translateX(36px)}42%{transform:translateX(-3px)}44.5%{transform:none}80%{transform:none}85%{transform:translateX(30px)}92%,100%{transform:translateX(38px)}}
-@keyframes pn{0%,28.3%{transform:none}34.4%,38.3%{transform:translateX(-11px)}42%{transform:none}80%{transform:none}85%{transform:translateX(-9px)}92%,100%{transform:translateX(-12px)}}
-@keyframes pp{0%,28.3%{transform:none}34.4%,38.3%{transform:translateX(11px)}42%{transform:none}80%{transform:none}85%{transform:translateX(9px)}92%,100%{transform:translateX(12px)}}
-@keyframes lseam{0%,28.3%{opacity:0}30.5%{opacity:.9}34.4%,38.3%{opacity:.6}41%{opacity:.15}42.8%{opacity:.95}46%,100%{opacity:0}}
-@keyframes lblade{0%,26.7%{opacity:0;transform:translateY(-760px)}28.2%{opacity:1;transform:translateY(-680px)}32.2%{opacity:1;transform:translateY(660px)}33.7%,100%{opacity:0;transform:translateY(800px)}}
-@keyframes lroot{0%,41%{transform:none}43.5%{transform:scale(1.045)}47%,100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.lmark,.lmark *{animation:none!important}}
-.badge .mark{width:58px;height:58px}
-.links{display:flex;align-items:center;gap:26px;font-size:.9rem}
-.links a{color:var(--muted);transition:color .25s}
-.links a:hover{color:var(--text)}
-.theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--ease)}
-.lang{height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:.8rem;color:var(--muted);transition:color .25s,border-color .25s,transform .4s var(--ease)}
-.lang:hover{color:var(--text);border-color:var(--text)}
-.theme:hover{transform:rotate(180deg)}
-.theme::before{content:"";width:15px;height:15px;border-radius:50%;background:linear-gradient(90deg,var(--text) 50%,transparent 50%);border:1.5px solid var(--text)}
-
-/* الواجهة */
-.hero{overflow:hidden;min-height:100svh;display:flex;align-items:center;position:relative;padding:110px 0 70px}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 55% at 18% 24%,color-mix(in srgb,var(--accent) 16%,transparent) 0%,color-mix(in srgb,var(--accent) 7%,transparent) 40%,transparent 100%)}
-
-.hero .wrap{position:relative}
-.tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:.82rem;color:var(--muted);margin-bottom:26px}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
-h1{font-size:clamp(2.5rem,8.4vw,6.4rem);font-weight:800;line-height:1.3;max-width:13ch}
-.word{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.08em}
-.word span{display:inline-block;animation:rise 1s var(--ease) both;animation-delay:calc(var(--i) * .12s + .15s)}
-.word.hl span{color:var(--accent)}
-@keyframes rise{from{transform:translateY(115%)}}
-.lead{color:var(--muted);max-width:46ch;margin:22px 0 34px;font-weight:300;font-size:1.05rem}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.fade{animation:fadeUp .9s var(--ease) both;animation-delay:var(--d,0s)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:.92rem;transition:transform .3s var(--ease),background .3s,border-color .3s}
-.btn:hover{transform:translateY(-3px);border-color:var(--text)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.badge{position:absolute;left:0;bottom:-10px;width:150px;height:150px;direction:ltr}
-.badge svg{width:100%;height:100%;animation:spin 18s linear infinite;fill:var(--muted);font-size:11px;letter-spacing:2.4px}
-.badge span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.8rem;color:var(--accent)}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* الشريط المتحرك */
-.marquee{border-block:1px solid var(--line);overflow:hidden;direction:ltr;padding:18px 0}
-.track{display:flex;width:max-content;animation:slide 28s linear infinite}
-.group{display:flex;flex-shrink:0}
-.group span{white-space:nowrap;padding-inline:28px;font-size:1.15rem;font-weight:600}
-.group span::after{content:"✦";color:var(--accent);margin-inline-end:56px}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* الأعمال */
-.block{padding:110px 0 0}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:38px}
-h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;line-height:1.4}
-.eyebrow{color:var(--accent);font-size:.85rem;font-weight:600}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{padding:8px 18px;border-radius:99px;border:1px solid var(--line);font-size:.83rem;color:var(--muted);transition:.25s}
-.filters button:hover{color:var(--text)}
-.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;grid-auto-rows:8px;align-items:start}
-.card{display:block;width:100%;margin-bottom:0;position:relative;border-radius:18px;overflow:hidden;background:var(--surface);text-align:start;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease)}
-.card[hidden]{display:none}
-.card.pop{animation:pop .6s var(--ease) both}
-@keyframes pop{from{opacity:0;scale:.94}}
-.shot{display:block;overflow:hidden}
-.card img{display:block;width:100%;height:auto;transition:scale .7s var(--ease)}
-.card:hover img{scale:1.06}
-.info{display:block;padding:14px 18px 16px;border-top:1px solid var(--line)}
-.info strong{display:block;font-size:.95rem;line-height:1.6}
-.info small{color:var(--accent);font-size:.75rem}
-
-/* عني */
-.about{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
-.about p{color:var(--muted);font-weight:300;margin-top:18px;max-width:48ch}
-.sig{display:flex;align-items:center;gap:14px;margin-top:28px}
-.sig-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.15rem;flex:0 0 auto}
-.sig b{display:block;font-size:1rem;line-height:1.4}
-.sig small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px;line-height:1.5}
-.about-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
-.about-facts li{flex:1 1 120px;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.about-facts strong{display:block;font-size:.95rem;line-height:1.3;color:var(--accent)}
-.about-facts span{display:block;color:var(--muted);font-size:.78rem;margin-top:6px;line-height:1.5}
-.about-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.services{list-style:none;border-top:1px solid var(--line)}
-.services li{display:flex;gap:20px;padding:24px 4px;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
-.services li:hover{padding-inline-start:18px}
-.services em{font-style:normal;color:var(--accent);font-size:.72rem;font-weight:700;padding-top:5px;min-width:26px;font-variant-numeric:tabular-nums}
-.services h3{font-size:1.1rem}
-.services div p{margin-top:4px;font-size:.9rem}
-
-/* التواصل */
-.contact{margin:120px auto 0;background:var(--accent);color:var(--on-accent);border-radius:28px;padding:clamp(36px,5.5vw,68px);position:relative;overflow:hidden}
-.contact::after{content:"";position:absolute;inset-inline-end:-90px;bottom:-160px;width:340px;height:340px;border-radius:50%;border:1px solid currentColor;opacity:.16;pointer-events:none}
-.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4.5vw,56px);align-items:center;position:relative;z-index:1}
-.contact .eyebrow{color:currentColor;opacity:.72}
-.contact h2{font-size:clamp(1.85rem,4.1vw,2.9rem);line-height:1.15;margin-top:10px}
-.contact p{margin:14px 0 26px;max-width:36ch;font-weight:300;opacity:.88}
-.contact .actions{justify-content:flex-start;gap:12px}
-.contact .btn{border-color:currentColor}
-.contact .btn.primary-cta{background:var(--on-accent);border-color:var(--on-accent);color:var(--accent)}
-.contact-notes-wrap{background:var(--on-accent);color:var(--accent);border-radius:22px;padding:26px 26px 22px}
-.contact-notes-h{font-size:.8rem;letter-spacing:.02em;opacity:.72;margin-bottom:14px}
-.contact-notes{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:note}
-.contact-notes li{display:flex;gap:12px;align-items:flex-start;font-size:.87rem;line-height:1.6;font-weight:500;counter-increment:note}
-.contact-notes li::before{content:counter(note,decimal-leading-zero);font-size:.68rem;font-weight:700;opacity:.55;padding-top:3px;font-variant-numeric:tabular-nums}
-footer{display:block;padding:34px 0;color:var(--muted);font-size:.83rem}
-
-/* الواجهة: صور من الأعمال */
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
-h1{font-size:clamp(2.5rem,6.4vw,5.1rem)}
-.art-stack{position:relative;aspect-ratio:1;width:100%;max-width:460px;justify-self:end;direction:ltr}
-.art-stack button{position:absolute;width:56%;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);rotate:var(--r);transition:scale .4s var(--ease),rotate .4s var(--ease);animation:deal 1s var(--ease) var(--d) both,bob 6s ease-in-out calc(var(--d) + 1s) infinite alternate}
-.art-stack img{display:block;width:100%;height:auto}
-.art-stack button:nth-child(1){top:14%;left:22%;z-index:3;--r:0deg;--d:.5s}
-.art-stack button:nth-child(2){top:3%;left:0;z-index:2;--r:-10deg;--d:.7s}
-.art-stack button:nth-child(3){top:24%;left:44%;z-index:1;--r:10deg;--d:.9s}
-.art-stack button:hover{scale:1.07;rotate:0deg;z-index:4}
-@keyframes deal{from{opacity:0;translate:0 60px}}
-@keyframes bob{to{transform:translateY(-14px)}}
-.stats{display:flex;gap:34px;margin-top:38px}
-.stats div{display:flex;flex-direction:column}
-.stats [hidden]{display:none}
-.stats strong{font-size:1.9rem;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
-.stats span{font-size:.78rem;color:var(--muted)}
-.badge{left:auto;right:-10px;bottom:-4%;width:120px;height:120px;z-index:5;border-radius:50%;background:color-mix(in srgb,var(--bg) 88%,transparent)}
-.badge .mark{width:46px;height:46px}
-
-/* خطوات الشغل */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;transition:transform .35s var(--ease),border-color .35s}
-.steps li:hover{transform:translateY(-6px);border-color:var(--accent)}
-.steps li::before{content:"0" counter(s);color:var(--accent);font-weight:800;font-size:1.6rem}
-.steps h3{font-size:1.05rem;margin-top:12px}
-.steps p{color:var(--muted);font-size:.86rem;font-weight:300}
-
-/* الأسعار */
-.plans{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.plan{width:calc((100% - 32px)/3)}
-.plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px;transition:transform .35s var(--ease),border-color .35s}
-.plan:hover{transform:translateY(-6px);border-color:var(--accent)}
-.plan.featured{border:2px solid var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface) 65%);box-shadow:0 18px 44px -18px color-mix(in srgb,var(--accent) 45%,transparent)}
-.plan .pills{position:absolute;top:16px;left:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px}
-.plan.featured h3{margin-top:34px}
-.plan .disc{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:700;margin-inline-start:8px;vertical-align:middle}
-.plan .price s{color:var(--muted);font-size:1rem;margin-inline:6px;opacity:.8}
-.plan .pill{background:var(--accent);color:var(--on-accent);border-radius:99px;padding:3px 12px;font-size:.7rem;font-weight:600}
-.plan h3{font-size:1.05rem;margin-top:12px}
-.plan .price{margin:14px 0 2px;color:var(--muted);font-size:.8rem}
-.plan .price strong{font-size:2.4rem;font-weight:800;color:var(--text);margin-inline:6px;font-variant-numeric:tabular-nums}
-.plan small{color:var(--muted);font-size:.75rem}
-.plan .per{color:var(--accent);font-size:.8rem;font-weight:600;margin:8px 0 0}
-.plan ul{list-style:none;margin:20px 0 26px;font-size:.88rem;font-weight:300}
-.plan li{padding:5px 0}
-.plan li::before{content:"✓";color:var(--accent);font-weight:600;margin-inline-end:10px}
-.plan .btn{margin-top:auto;justify-content:center;padding:11px 20px}
-.plan.featured .btn{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .3s}
-.faq details:hover,.faq details[open]{border-color:var(--accent)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:.98rem;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1;transition:transform .3s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{color:var(--muted);font-size:.9rem;font-weight:300;padding:0 0 20px}
-.note{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
-#prices[hidden]{display:none}
-a.card .info small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted)}
-
-/* زر التواصل العائم (موبايل) */
-.fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;background:var(--accent);color:var(--on-accent);padding:12px 22px;border-radius:99px;font-weight:600;font-size:.85rem;box-shadow:0 10px 30px rgba(0,0,0,.35);translate:0 130px;visibility:hidden;transition:translate .4s var(--ease),visibility .4s;display:none}
-.install-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;background:var(--accent);color:var(--on-accent);padding:12px 20px;border-radius:99px;font-weight:600;font-size:.85rem;box-shadow:0 10px 30px rgba(0,0,0,.35);border:0;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;transition:transform .2s var(--ease)}
-.install-fab:hover{transform:translateY(-2px)}
-.install-fab[hidden]{display:none}
-.install-fab svg{width:16px;height:16px;fill:currentColor;flex:none}
-.ios-hint{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:16;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:min(340px,86vw);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:.85rem;text-align:center}
-.ios-hint[hidden]{display:none}
-.ios-hint p{margin:0 0 10px;line-height:1.7}
-.ios-hint button{background:var(--accent);color:var(--on-accent);border:0;border-radius:99px;padding:8px 18px;font-weight:600;font-family:inherit;cursor:pointer}
-@media (max-width:720px){
-  .install-fab{right:auto;left:16px}
-  body:has(.install-fab:not([hidden])) .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
-}
-.fab.show{translate:0 0;visibility:visible}
-.skip{font-size:.72rem;color:var(--muted);position:absolute;bottom:28px}
-
-/* عرض التصميم */
-dialog{margin:auto;border:0;background:transparent;color:var(--text);width:min(940px,94vw);max-height:94vh;overflow:visible;text-align:start;padding:0}
-dialog[open]{animation:zoom .4s var(--ease)}
-@keyframes zoom{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
-dialog::backdrop{background:rgba(5,5,7,.92);backdrop-filter:blur(10px)}
-.vw{display:flex;flex-direction:column;width:min(940px,94vw);min-width:min(320px,94vw);background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;max-height:92vh;margin:0 auto}
-.vw-stage{position:relative;flex:1 1 auto;min-height:120px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
-dialog img#vImg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border-radius:0;object-fit:contain;object-position:center;touch-action:pan-y;user-select:none}
-.vw-nav{position:absolute;inset-inline:0;top:50%;translate:0 -50%;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
-.vw-nav button{pointer-events:auto;width:40px;height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(8,8,10,.6);color:#fff;backdrop-filter:blur(6px);font-size:1rem;line-height:1;display:grid;place-items:center;padding:0;margin:0;cursor:pointer;transition:background .2s,color .2s}
-.vw-nav button:hover{background:var(--accent);color:var(--on-accent);border-color:transparent}
-.vw-close{position:absolute;top:10px;inset-inline-start:10px;z-index:2;width:36px;height:36px;padding:0;margin:0;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(8,8,10,.62);color:#fff;backdrop-filter:blur(6px);display:grid;place-items:center;font:400 1rem/1 system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
-.vw-close:hover{background:var(--accent);color:var(--on-accent);border-color:transparent}
-.vw-body{flex:0 0 auto;padding:16px clamp(14px,2.6vw,22px) 18px;display:flex;flex-direction:column;gap:12px}
-.vw-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:flex-start}
-#vTitle{margin:0;font-size:clamp(1rem,2.2vw,1.22rem);font-weight:700;line-height:1.45}
-.vw-tag{font-size:.72rem;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.vw-pal-block{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}
-.vw-lab{margin:0;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.vw-pal{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.sw{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit}
-.sw i{display:block;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
-.sw b{font:600 .62rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);direction:ltr;letter-spacing:.02em}
-.sw:hover i,.sw:focus-visible i{outline:2px solid var(--accent);outline-offset:2px}
-.sw.copied b{color:var(--accent)}
-.vw-foot{display:flex;flex-direction:column;align-items:stretch;gap:11px;border-top:1px solid var(--line);padding-top:13px}
-.vw-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.vw-actions{display:flex}
-.vw-actions .order{flex:1;text-align:center;white-space:nowrap}
-#vMeta{font-size:.72rem;color:var(--muted);direction:ltr}
-#vCount{font-size:.75rem;color:var(--muted);direction:ltr}
-dialog .order{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:11px 22px;font-weight:600;font-size:.86rem;text-decoration:none}
-dialog button.vbtn{color:var(--text);border:1px solid var(--line);background:transparent;border-radius:99px;padding:9px 18px;margin:0;cursor:pointer;font:inherit;font-size:.82rem}
-dialog button.vbtn:hover{border-color:var(--accent);color:var(--accent)}
-@media (max-width:640px){
-  dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh}
-  .vw{width:100vw;min-width:100vw;border-radius:0;border:0;max-height:100dvh;min-height:100dvh}
-  .vw-stage{flex:1 1 auto;min-height:0}
-  dialog img#vImg{max-height:100%}
-  .vw-body{padding:16px 16px calc(16px + env(safe-area-inset-bottom));gap:13px}
-  .sw i{width:34px;height:34px}
-  .vw-nav button{width:36px;height:36px}
-  .vw-foot{gap:10px}
-  dialog .order{padding:9px 18px;font-size:.82rem}
-}
-
-/* ظهور العناصر مع السكرول */
-.js .reveal{opacity:0;translate:0 40px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
-.js .reveal.in{opacity:1;translate:0 0}
-
-@media (min-width:861px){
-  .plan.featured{transform:scale(1.04)}
-  .plan.featured:hover{transform:scale(1.04) translateY(-6px)}
-}
-@media (max-width:860px){
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .card{border-radius:14px}
-  .about{grid-template-columns:1fr;gap:36px}
-  .contact-grid{grid-template-columns:1fr;gap:26px}
-  .contact{padding:32px 22px;border-radius:24px}
-  .contact-notes-wrap{padding:22px 20px 18px}
-  .contact p{max-width:none}
-  .hero{padding-top:104px}
-  .hero .wrap{grid-template-columns:1fr;gap:34px}
-  .art-stack{justify-self:center;max-width:390px}
-  .badge{width:92px;height:92px;right:0}
-  .badge .mark{width:34px;height:34px}
-  .badge svg{font-size:11px}
-  .steps{grid-template-columns:1fr 1fr}
-  .plan{width:calc((100% - 16px)/2)}
-  .fab{display:block}
-  .info{padding:10px 12px 12px}
-  .info strong{font-size:.78rem}
-  .info small{font-size:.68rem}
-}
-@media (max-width:560px){
-  .links{gap:14px;font-size:.8rem}
-  .links .hide{display:none}
-  .plan{width:100%}
-  .links{gap:11px;font-size:.76rem}
-  .links a[href="#about"]{display:none}
-  .logo{font-size:.95rem}
-  .logo .mark{width:28px;height:28px;margin-inline-end:7px}
-  .logo .lmark{width:28px;height:28px;margin-right:0;margin-inline-end:7px}
-  .theme{width:34px;height:34px;flex-shrink:0}
-  .lang{height:34px;padding:0 12px;font-size:.72rem;flex-shrink:0}
-  footer{padding-bottom:90px}
-  .block{padding-top:80px}
-}
-[dir=ltr] .progress,[dir=ltr] .bar i{transform-origin:left}
-
-/* عداد الزيارات */
-.visits{padding-top:110px}
-.visits[hidden]{display:none}
-.visits-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,44px)}
-#visits:not([hidden]) .visits-card{animation:fadeUp .8s var(--ease) both}
-@keyframes fadeUp{from{opacity:0;translate:0 26px}}
-.visits-copy h2{font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.3}
-.visits-copy p{color:var(--muted);margin-top:8px;font-size:.92rem}
-.visits-num{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
-.visits-num strong{font-size:clamp(2.3rem,6vw,3.4rem);font-weight:800;line-height:1;background:linear-gradient(100deg,var(--text) 20%,var(--accent) 55%,var(--text) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-.visits-num>span:last-child{color:var(--muted);font-size:.9rem}
-.live{position:relative;width:11px;height:11px;border-radius:50%;background:var(--accent);flex-shrink:0}
-.live::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:.55;animation:pulse 2.4s var(--ease) infinite}
-@keyframes pulse{0%{transform:scale(.55);opacity:.7}70%{transform:scale(1.7);opacity:0}100%{opacity:0}}
-@keyframes shine{to{background-position:-220% 0}}
-
-/* الفوتر */
-.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:34px;padding:clamp(38px,6vw,64px) 0 30px;border-top:1px solid var(--line)}
-.foot-name{font-weight:800;font-size:1.15rem}
-.foot-brand p{color:var(--muted);font-size:.88rem;margin-top:10px;max-width:34ch}
-.foot-links,.foot-contact{display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:.9rem}
-.foot-links h3,.foot-contact h3{font-size:.78rem;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:4px}
-.foot-links a,#footSocial a{color:var(--text);opacity:.85;transition:opacity .2s,color .2s}
-.foot-links a:hover,#footSocial a:hover{opacity:1;color:var(--accent)}
-#footSocial{display:flex;flex-direction:column;gap:9px}
-.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .js .reveal{opacity:1;translate:none}
-}
-/* شريط الحديث فوق الفوتر */
-.hadith{position:relative;isolation:isolate;padding:clamp(38px,5vw,56px) 0 clamp(30px,4vw,44px);background:radial-gradient(85% 140% at 50% 6%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%)}
-.hadith::before,.hadith::after{content:"";position:absolute;left:0;right:0;height:clamp(72px,9vw,124px);pointer-events:none;z-index:0}
-.hadith::before{top:0;height:clamp(90px,11vw,150px);background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 62%,transparent) 42%,transparent 100%)}
-.hadith::after{bottom:0;background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 46%,transparent) 54%,transparent 100%)}
-.hadith-in{position:relative;z-index:1}
-.hadith-in{display:grid;justify-items:center;align-content:center;gap:12px;min-height:6.8rem;text-align:center}
-.hadith-body{display:grid;justify-items:center;gap:10px;transition:opacity .45s var(--ease),translate .45s var(--ease)}
-.hadith-body.out{opacity:0;translate:0 7px}
-.hadith-text{margin:0;max-width:58ch;font-size:clamp(.93rem,1.5vw,1.05rem);line-height:1.85;color:var(--text);opacity:.9;unicode-bidi:isolate;text-wrap:pretty}
-.hadith-src{font-size:.72rem;letter-spacing:.03em;color:var(--accent);font-style:normal;opacity:.85;unicode-bidi:isolate}
-@media (max-width:560px){.hadith-in{min-height:7.6rem}}
-@media (prefers-reduced-motion:reduce){.hadith-body{transition:none}}
-
-/* ===== الكورس: FROM ZERO TO DESIGNER ===== */
-.course-head{margin-bottom:36px}
-.course-head h2{margin:6px 0 0}
-.course-lead{max-width:52ch;color:var(--muted);font-size:.95rem;line-height:1.85;margin:14px 0 0}
-.course h2{letter-spacing:.01em;unicode-bidi:isolate}
-.ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:860px){.ep-grid{grid-template-columns:1fr;gap:14px}}
-.ep{position:relative;display:flex;flex-direction:column;text-align:start;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden;font:inherit;color:inherit;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease)}
-button.ep{cursor:pointer}
-.ep:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 26px 54px -30px color-mix(in srgb,var(--accent) 60%,transparent)}
-.ep-shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0b0f}
-.ep-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .7s var(--ease)}
-.ep:hover .ep-shot img{scale:1.05}
-.ep-num{position:absolute;top:11px;inset-inline-end:11px;z-index:2;font-size:.66rem;font-weight:700;letter-spacing:.1em;padding:4px 10px;border-radius:99px;background:rgba(9,9,13,.62);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
-.ep-play{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
-.ep-play i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 9px color-mix(in srgb,var(--accent) 20%,transparent),0 16px 34px -12px rgba(0,0,0,.75);transition:scale .35s var(--ease),box-shadow .35s var(--ease)}
-.ep-play i::after{content:"";width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-inline-start:4px}
-.ep:hover .ep-play i{scale:1.09;box-shadow:0 0 0 13px color-mix(in srgb,var(--accent) 24%,transparent),0 18px 38px -12px rgba(0,0,0,.8)}
-.ep-body{display:flex;flex-direction:column;gap:5px;padding:15px 18px 17px}
-.ep-body strong{font-size:.98rem;line-height:1.55;font-weight:700}
-.ep-body small{color:var(--muted);font-size:.8rem;line-height:1.6}
-.ep.soon{opacity:.85;cursor:default}
-.ep.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
-.ep.soon .ep-shot{display:grid;place-items:center;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 18%,var(--surface)),var(--surface) 72%)}
-.ep-soon-txt{display:grid;justify-items:center;gap:8px}
-.ep-soon-txt b{font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:5px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent)}
-
-/* ===== مشغّل الحلقات ===== */
-#epPlayer{border:0;padding:0;background:transparent;max-width:min(1000px,94vw);width:100%}
-#epPlayer.portrait{max-width:min(560px,94vw)}
-#epPlayer::backdrop{background:rgba(6,6,10,.86);backdrop-filter:blur(7px)}
-#epPlayer[open]{animation:epIn .42s var(--ease)}
-@keyframes epIn{from{opacity:0;transform:translateY(18px) scale(.955)}to{opacity:1;transform:none}}
-.epp{background:#0b0b10;border:1px solid rgba(255,255,255,.13);border-radius:22px;overflow:hidden;box-shadow:0 44px 100px -44px rgba(0,0,0,.95)}
-.epp-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
-.epp-head h3{margin:0;font-size:.96rem;font-weight:700;color:#f4f2ee;line-height:1.5}
-.epp-stage{position:relative;width:fit-content;max-width:100%;margin:0 auto;background:#000}
-.epp-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.epp-poster{display:block;width:auto;height:auto;max-width:100%;max-height:min(74vh,720px);background:#000;z-index:1;pointer-events:none;opacity:1;transition:opacity .35s var(--ease)}
-.epp-poster.hide{opacity:0}
-.epp-bar{display:flex;align-items:center;gap:10px;padding:10px 14px 12px;background:linear-gradient(#15151b,#0d0d12);border-top:1px solid rgba(255,255,255,.07)}
-.epp-btn{display:inline-grid;place-items:center;height:38px;min-width:38px;padding:0 10px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f0eef2;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .2s}
-.epp-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.epp-btn:active{transform:scale(.96)}
-.epp-btn svg{width:17px;height:17px;fill:currentColor}
-.epp-btn.epp-skip{direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.epp-hint{margin-inline-start:auto;font-size:.72rem;color:#a9a4b4;line-height:1.5}
-.epp-dl{display:inline-grid;place-items:center;height:34px;padding:0 16px;border-radius:99px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
-@media (max-width:560px){.epp-hint{display:none}.epp-btn{height:34px;min-width:34px}}
-@media (prefers-reduced-motion:reduce){#epPlayer[open]{animation:none}.ep,.ep-shot img,.ep-play i{transition:none}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="loader" id="loader" role="status" data-i18n-aria="aria_loader" aria-label="جاري تحميل الموقع">
@@ -537,7 +79,7 @@ button.ep{cursor:pointer}
     <a href="#top" class="logo"><svg class="lmark" viewBox="216 193 820 820" aria-hidden="true" focusable="false"><defs><path id="lp0" d="M687.0 196.0L529.2 287.8L399.2 361.0L385.5 370.8L376.2 379.8L363.5 397.2L355.8 414.0L351.8 429.8L350.5 446.8L352.8 465.2L357.8 480.5L368.0 498.8L379.5 512.2L392.2 522.8L443.2 555.5L511.8 593.0L514.0 591.8L532.8 569.5L554.2 539.0L568.8 514.5L580.5 490.2L494.8 443.0L483.5 433.2L476.2 423.0L471.0 408.8L470.8 391.8L475.0 378.0L482.0 366.5L491.5 356.8L599.8 272.0L641.8 236.8Z"/><path id="lp1" d="M877.8 636.5L861.2 621.2L825.0 597.8L733.5 550.0L690.5 528.8L709.8 550.2L730.8 570.8L752.5 589.5L781.0 610.5L786.8 616.8L793.8 629.2L796.5 642.5L794.8 657.2L789.8 669.2L783.0 679.2L771.8 690.8L722.5 726.5L679.2 760.2L637.8 795.5L595.8 834.5L547.2 883.0L499.5 933.8L455.5 984.2L438.5 1006.2L466.5 978.5L490.2 958.2L524.5 934.0L553.0 917.2L582.5 902.0L621.5 884.0L835.2 792.8L850.5 785.2L866.0 774.2L878.8 761.2L889.2 746.0L897.0 728.5L901.0 708.8L900.8 689.8L896.8 670.8L889.0 652.8Z"/><path id="lp2" d="M524.2 367.0L524.8 368.5L835.8 525.0L851.5 534.8L868.2 549.0L877.0 560.2L884.2 574.8L884.0 494.0L881.8 477.5L876.5 458.2L866.5 436.2L854.8 419.2L838.5 402.8L818.2 388.0L628.0 286.2L626.5 286.2Z"/><path id="lp3" d="M365.0 602.5L365.2 703.0L367.0 713.0L371.8 728.0L378.0 740.5L385.0 751.0L399.8 766.8L417.5 779.5L539.0 843.5L548.5 847.2L605.5 787.8L603.8 773.0L600.5 761.2L594.0 747.8L587.5 738.0L576.5 731.0L410.8 641.0L384.8 623.0L374.5 613.5Z"/><path id="lp4" d="M621.2 452.2L615.8 474.0L609.8 492.0L598.8 518.8L585.8 544.2L575.8 560.8L558.8 584.8L544.8 601.2L526.5 619.2L543.2 630.0L561.2 644.8L576.5 661.0L587.0 675.2L597.8 693.0L608.8 717.0L617.0 741.5L621.5 760.2L621.5 643.2L613.0 639.0L607.5 634.0L602.8 625.5L601.5 618.8L602.8 609.0L606.5 601.8L612.0 596.0L620.8 592.0L621.8 590.5Z"/><path id="lp5" d="M633.5 452.5L633.5 591.0L642.2 595.5L648.0 601.0L652.0 608.2L653.5 615.2L653.0 623.0L648.8 632.2L642.8 638.5L633.5 643.2L633.8 760.0L639.8 736.8L646.0 717.8L658.8 690.2L668.2 674.8L677.8 661.8L693.5 644.8L711.2 630.2L728.2 619.2L709.0 600.2L696.2 585.2L684.0 568.8L668.5 543.8L656.0 519.0L646.0 495.0L639.0 474.0Z"/><clipPath id="cl1"><rect x="200" y="150" width="427" height="900"/></clipPath><clipPath id="cr1"><rect x="626" y="150" width="440" height="900"/></clipPath><linearGradient id="lbc" x1="0" y1="0" x2="0" y2="1"><stop class="sa" offset="0" stop-color="#8226F4" stop-opacity="0"/><stop class="sa" offset=".3" stop-color="#8226F4" stop-opacity=".95"/><stop class="sa" offset=".72" stop-color="#8226F4" stop-opacity="1"/><stop class="sa" offset="1" stop-color="#8226F4" stop-opacity="0"/></linearGradient><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="sa" stop-color="#8226F4" stop-opacity="0"/><stop offset=".5" class="sa" stop-color="#8226F4" stop-opacity=".5"/><stop offset="1" class="sa" stop-color="#8226F4" stop-opacity="0"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="1" y2="0"><stop class="sa" offset="0" stop-color="#8226F4" stop-opacity="0"/><stop class="sa" offset=".32" stop-color="#8226F4" stop-opacity=".55"/><stop class="sa" offset=".5" stop-color="#8226F4" stop-opacity="1"/><stop class="sa" offset=".68" stop-color="#8226F4" stop-opacity=".55"/><stop class="sa" offset="1" stop-color="#8226F4" stop-opacity="0"/></linearGradient><radialGradient id="ltip"><stop class="sa" offset="0" stop-color="#8226F4" stop-opacity=".95"/><stop class="sa" offset=".45" stop-color="#8226F4" stop-opacity=".45"/><stop class="sa" offset="1" stop-color="#8226F4" stop-opacity="0"/></radialGradient><clipPath id="lclip"><rect x="216" y="193" width="820" height="820"/></clipPath></defs><g clip-path="url(#lclip)" class="lseamwrap"><rect class="lseam" x="594" y="300" width="66" height="600" fill="url(#lsg)"/></g><g clip-path="url(#cl1)" class="lh cl1"><use href="#lp0" class="la"/><use href="#lp1" class="lb"/><use href="#lp2" class="lc"/><use href="#lp3" class="ld"/></g><g clip-path="url(#cr1)" class="lh cr1"><use href="#lp0" class="la"/><use href="#lp1" class="lb"/><use href="#lp2" class="lc"/><use href="#lp3" class="ld"/></g><g class="lp"><use href="#lp4" class="pn"/><use href="#lp5" class="pp"/></g><g clip-path="url(#lclip)"><g class="lblade"><rect x="581" y="453" width="92" height="300" fill="url(#lbg)"/><rect x="612" y="453" width="29" height="300" fill="url(#lbc)"/><circle cx="626.5" cy="748" r="58" fill="url(#ltip)"/></g></g></svg><span class="sr-only">DESF</span></a>
     <div class="links">
       <a href="#work" data-i18n="nav_work">أعمالي</a>
-      <a href="#course" data-i18n="nav_course">الكورس</a>
+      <a href="course.html" data-i18n="nav_course">الكورس</a>
       <a href="#prices" data-i18n="nav_prices">الأسعار</a>
       <a href="#about" data-i18n="nav_about">عني</a>
       <a href="#contact" class="hide" data-i18n="nav_contact">تواصل</a>
@@ -592,40 +134,18 @@ button.ep{cursor:pointer}
       <h2 data-i18n="course_h2">FROM ZERO TO DESIGNER</h2>
       <p class="course-lead" data-i18n="course_lead">سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.</p>
     </div>
-    <div class="ep-grid reveal">
-      <button class="ep" type="button" data-src="videos/ep01.mp4" data-poster="images/course/ep01.jpg" data-t="ep1_t" data-dl="DESF-EP01.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
-        <span class="ep-shot">
-          <img src="images/course/ep01.jpg" alt="" loading="lazy" width="640" height="360">
-          <span class="ep-num">EP 01 / 30</span>
-          <span class="ep-play" aria-hidden="true"><i></i></span>
-        </span>
-        <span class="ep-body">
-          <strong data-i18n="ep1_t">الحلقة ١ — ليه صورة واحدة بتخليك تشتري؟</strong>
-          <small data-i18n="ep1_m">الفرق بين تصميم بيبيع وتصميم بيعدّي</small>
-        </span>
-      </button>
-      <button class="ep" type="button" data-src="videos/ep02.mp4" data-poster="images/course/ep02-poster.jpg" data-t="ep2_t" data-dl="DESF-EP02.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
-        <span class="ep-shot">
-          <img src="images/course/ep02.jpg" alt="" loading="lazy" width="640" height="360">
-          <span class="ep-num">EP 02 / 30</span>
-          <span class="ep-play" aria-hidden="true"><i></i></span>
-        </span>
-        <span class="ep-body">
-          <strong data-i18n="ep2_t">الحلقة ٢ — عناصر التصميم</strong>
-          <small data-i18n="ep2_m">النقطة، الخط، الشكل، اللون، الملمس، والمساحة</small>
-        </span>
-      </button>
-      <div class="ep soon">
-        <span class="ep-shot">
-          <span class="ep-num">EP 03 / 30</span>
-          <span class="ep-soon-txt"><b data-i18n="ep3_soon">قريباً</b></span>
-        </span>
-        <span class="ep-body">
-          <strong data-i18n="ep3_t">الحلقة ٣</strong>
-          <small data-i18n="ep3_m">بتنزل قريب على تيك توك</small>
-        </span>
-      </div>
-    </div>
+    <a class="course-card reveal" href="course.html">
+      <span class="cc-shot">
+        <img src="images/course/ep01.jpg" alt="" loading="lazy" width="640" height="360">
+        <span class="ep-num">EP 01–02 / 30</span>
+        <span class="ep-play" aria-hidden="true"><i></i></span>
+      </span>
+      <span class="cc-body">
+        <strong data-i18n="course_card_t">الحلقة ١ و٢ متاحين للمشاهدة</strong>
+        <small data-i18n="course_card_m">افتح صفحة الكورس تشوف الحلقات جوه الموقع، بتكبير وتحميل. الحلقة ٣ قريباً.</small>
+        <span class="cc-cta" data-i18n="course_card_cta">افتح الكورس</span>
+      </span>
+    </a>
   </section>
 
   <section class="wrap block about" id="about">
@@ -731,7 +251,7 @@ button.ep{cursor:pointer}
     <nav class="foot-links" aria-labelledby="footNavH">
       <h3 id="footNavH" data-i18n="footer_nav">الموقع</h3>
       <a href="#work" data-i18n="nav_work">أعمالي</a>
-      <a href="#course" data-i18n="nav_course">الكورس</a>
+      <a href="course.html" data-i18n="nav_course">الكورس</a>
       <a href="#prices" data-i18n="nav_prices">الأسعار</a>
       <a href="#about" data-i18n="nav_about">عني</a>
       <a href="#contact" data-i18n="nav_contact">تواصل</a>
@@ -747,16 +267,6 @@ button.ep{cursor:pointer}
   </div>
 </footer>
 
-<button id="installBtn" class="install-fab" type="button" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4l2.3 2.3V4a1 1 0 0 1 1-1zM5 17a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></svg>
-  <span data-i18n="install_btn">ثبّت الموقع</span>
-</button>
-<div id="iosHint" class="ios-hint" hidden>
-  <p data-i18n="install_ios">من سفاري: دوس زرار «مشاركة» وبعدين «إضافة إلى الشاشة الرئيسية»</p>
-  <button id="iosHintClose" type="button" data-i18n="install_close">تمام</button>
-</div>
-
-<a class="fab" id="fab" href="#contact" data-i18n="fab">تواصل معايا</a>
 
 <dialog id="viewer" data-i18n-aria="aria_viewer" aria-label="عرض التصميم">
   <div class="vw">
@@ -790,18 +300,12 @@ button.ep{cursor:pointer}
   </div>
 </dialog>
 
+<script src="assets/data.js"></script>
 <script>
 /* ============================================================
    عدّل من هنا بس 👇
    ============================================================ */
 
-// روابط التواصل (سيب الخانة فاضية "" لو مش عايزها تظهر)
-const CONTACT = {
-  instagram: "https://instagram.com/so00ofa",
-  whatsapp:  "https://wa.me/201200819703",
-  behance:   "",   // مثال: "https://behance.net/username"
-  email:     ""    // مثال: "name@example.com"
-};
 
 // تصاميمك: حط الصور في فولدر images واكتب المسار في image
 // أول ٣ تصاميم بيظهروا في واجهة الموقع
@@ -855,191 +359,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // اللغة: عربي (الافتراضي) / English — الاختيار بيتحفظ في localStorage
 let lang = "ar";
-const I18N = {
-  meta_title: ["DESF | سيف بدوي — مصمم جرافيك", "DESF | Saif Badawi — Graphic Designer"],
-  meta_desc: ["معرض أعمال سيف بدوي، مصمم جرافيك.", "The graphic design portfolio of Saif Badawi."],
-  meta_ogdesc: ["سيف بدوي — مصمم جرافيك: إعلانات منتجات، هوية بصرية، وسوشيال ميديا. شوف الشغل واطلب تصميمك.", "Saif Badawi — graphic designer: product ads, brand identity and social media. See the work and order your design."],
-  nav_work: ["أعمالي", "Work"],
-  nav_course: ["الكورس", "Course"],
-  nav_prices: ["الأسعار", "Pricing"],
-  nav_about: ["عني", "About"],
-  nav_contact: ["تواصل", "Contact"],
-  aria_theme: ["تغيير بين الوضع الفاتح والغامق", "Toggle light and dark mode"],
-  aria_loader: ["جاري تحميل الموقع", "Loading the site"],
-  loader_skip: ["دوس في أي مكان للتخطي", "Click anywhere to skip"],
-  hero_tag: ["DESF", "DESF"],
-  h1_0: ["تصاميم", "Simple"],
-  h1_1: ["بسيطة،", "designs,"],
-  h1_2: ["تأثيرها", "big"],
-  h1_3: ["كبير.", "impact."],
-  hero_lead: ["بحوّل الأفكار لشكل بصري نضيف ومريح للعين، من غير زحمة.", "I turn ideas into clean, easy-on-the-eye visuals, without the clutter."],
-  hero_cta1: ["شوف أعمالي ↓", "See my work ↓"],
-  hero_cta2: ["كلّمني", "Contact me"],
-  stat_visits: ["زيارة للموقع", "site visits"],
-  visits_eyebrow: ["أرقام الموقع", "Site stats"],
-  visits_h2: ["عدد المقبلين على الموقع", "Site visitors"],
-  footer_tag: ["مصمم جرافيك — إعلانات منتجات، هوية بصرية، وسوشيال ميديا.", "Graphic designer — product ads, brand identity and social media."],
-  footer_nav: ["الموقع", "Site"],
-  footer_contact: ["تواصل", "Contact"],
-  work_eyebrow: ["معرض الأعمال", "Portfolio"],
-  work_h2: ["تصاميمي", "My designs"],
-  all: ["الكل", "All"],
-  view_prefix: ["عرض ", "View "],
-  about_eyebrow: ["عني", "About"],
-  about_h2: ["أنا سيف، ببدأ من الفكرة قبل الشكل.", "I'm Saif. I start from the idea before the look."],
-  about_p: ["مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.", "Graphic designer. I love calm design that delivers the message clearly. Every element in a design has to have a reason."],
-  sig_mark: ["س", "S"],
-  sig_name: ["سيف بدوي", "Saif Badawi"],
-  sig_role: ["مصمم جرافيك — إعلانات منتجات، هوية بصرية وسوشيال ميديا", "Graphic designer — product ads, brand identity and social media"],
-  about_cta_work: ["شوف الشغل", "See the work"],
-  about_cta_order: ["اطلب تصميم على واتساب", "Order a design on WhatsApp"],
-  about_msg: ["عايز أطلب تصميم", "I'd like to order a design"],
-  fact1_h: ["التسليم", "Delivery"],
-  fact1_p: ["ملفات جاهزة للنشر أو الطباعة", "Files ready to post or print"],
-  fact2_h: ["أول تصور", "First draft"],
-  fact2_p: ["تشوفه وتقول رأيك قبل التعديلات", "You see it and give your feedback before revisions"],
-  fact3_h: ["الطلب", "Ordering"],
-  fact3_p: ["من واتساب، ونكمل التفاصيل هناك", "On WhatsApp, and we sort out the details there"],
-  svc1_h: ["الهوية البصرية", "Brand identity"],
-  svc1_p: ["لوجو وألوان وخطوط تعبّر عن البراند.", "A logo, colors and type that express the brand."],
-  svc2_h: ["تصاميم السوشيال ميديا", "Social media designs"],
-  svc2_p: ["بوستات وستوريز بشكل متناسق.", "Posts and stories in a consistent style."],
-  svc3_h: ["إعلانات المنتجات", "Product ads"],
-  svc3_p: ["تصاميم تبرز المنتج ومميزاته وتلفت النظر.", "Designs that show off the product and its features and catch the eye."],
-  proc_eyebrow: ["خطوات الشغل", "The process"],
-  proc_h2: ["بنشتغل إزاي؟", "How does it work?"],
-  step1_h: ["الفكرة", "The idea"],
-  step1_p: ["نتكلم عن المنتج والجمهور والهدف من التصميم.", "We talk about the product, the audience and the goal of the design."],
-  step2_h: ["أول تصور", "First draft"],
-  step2_p: ["بجهز شكل مبدئي تشوفه وتقول رأيك.", "I prepare an initial concept for you to see and react to."],
-  step3_h: ["التعديلات", "Revisions"],
-  step3_p: ["نظبط التفاصيل لحد ما نوصل للشكل المناسب.", "We fine-tune the details until we reach the right look."],
-  step4_h: ["التسليم", "Delivery"],
-  step4_p: ["ملفات جاهزة للنشر أو الطباعة.", "Files ready to publish or print."],
-  prices_eyebrow: ["الأسعار", "Pricing"],
-  faq_eyebrow: ["أسئلة شائعة", "FAQ"],
-  faq_h2: ["قبل ما تطلب", "Before you order"],
-  faq1_q: ["أطلب إزاي؟", "How do I order?"],
-  faq1_a: ["اضغط «اطلب دلوقتي» على الباقة اللي عاجباك، وهتفتحلك محادثة واتساب جاهزة، وبنكمل التفاصيل من هناك.", "Press \"Order now\" on the plan you want. A WhatsApp chat opens with the plan name ready, and we go over the details there."],
-  faq2_q: ["التعديلات مشمولة؟", "Are revisions included?"],
-  faq2_a: ["أيوه. البوست والإعلان والبوستر فيهم تعديلين.", "Yes. The social post, product ad and poster each include two revisions."],
-  faq3_q: ["الباقة بتتسلم إزاي؟", "How is the pack delivered?"],
-  faq3_a: ["باقة ١٢ بوست بتتسلم على دفعات، بستايل متناسق بين كل البوستات.", "The 12-post pack is delivered in batches, in one consistent style."],
-  faq4_q: ["الأسعار نهائية؟", "Are the prices final?"],
-  faq4_a: ["الأسعار تبدأ من الأرقام دي، والسعر النهائي بيتحدد حسب تفاصيل الشغل.", "Prices start from these numbers. The final price depends on the details of the work."],
-  prices_h2: ["اختار اللي يناسبك", "Pick what suits you"],
-  prices_note: ["الأسعار تبدأ من الأرقام دي، والسعر النهائي بيتحدد حسب تفاصيل الشغل.", "Prices start from these numbers; the final price depends on the details of the work."],
-  from: ["يبدأ من", "From"],
-  egp: ["ج.م", "EGP"],
-  order_now: ["اطلب دلوقتي", "Order now"],
-  order_msg: ["عايز أطلب: ", "I'd like to order: "],
-  order_like: ["عايز تصميم زي: ", "I'd like a design like: "],
-  contact_eyebrow: ["تواصل", "Contact"],
-  contact_notes_h: ["اللي محتاج تعرفه", "Good to know"],
-  contact_n1: ["الطلب بيبدأ من واتساب: ابعت الفكرة والمقاس، وأرد عليك بالتفاصيل.", "Orders start on WhatsApp: send the idea and the size, and I'll come back with the details."],
-  contact_n2: ["السعر النهائي بيتحدد حسب تفاصيل الشغل.", "The final price depends on the details of the job."],
-  contact_n3: ["التسليم ملفات جاهزة للنشر أو الطباعة.", "Delivered as files ready to post or print."],
-  contact_h2: ["عندك فكرة؟ يلا ننفذها.", "Got an idea? Let's make it."],
-  contact_p: ["ابعتلي رسالة ونتكلم في التفاصيل.", "Send me a message and we'll talk through the details."],
-  c_instagram: ["تصاميمي", "My designs"],
-  c_whatsapp: ["واتساب", "WhatsApp"],
-  c_email: ["إيميل", "Email"],
-  footer_name: ["DESF", "DESF"],
-  footer_top: ["ارجع لفوق ↑", "Back to top ↑"],
-  install_btn: ["ثبّت الموقع", "Install app"],
-  install_ios: ["من سفاري: دوس زرار «مشاركة» وبعدين «إضافة إلى الشاشة الرئيسية»", "In Safari: tap the Share button, then \"Add to Home Screen\"."],
-  install_close: ["تمام", "Got it"],
-  fab: ["تواصل معايا", "Contact me"],
-  aria_viewer: ["عرض التصميم", "Design viewer"],
-  v_prev: ["التصميم السابق", "Previous design"],
-  v_next: ["التصميم التالي", "Next design"],
-  v_close: ["إغلاق", "Close"],
-  v_order: ["عايز تصميم زي ده؟ ↗", "Want a design like this? ↗"],
-  v_palette: ["الألوان المستخدمة", "Colors used"],
-  v_copy: ["انسخ الكود", "Copy"],
-  v_copied: ["اتنسخ ✓", "Copied ✓"],
-  course_eyebrow: ["كورس", "Course"],
-  course_h2: ["FROM ZERO TO DESIGNER", "FROM ZERO TO DESIGNER"],
-  course_lead: ["سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.", "A graphic design series from zero: each episode breaks down one design rule on a real design, and ends with a challenge in the comments."],
-  ep1_t: ["الحلقة ١ — ليه صورة واحدة بتخليك تشتري؟", "Episode 1 — Why does one image make you buy?"],
-  ep1_m: ["الفرق بين تصميم بيبيع وتصميم بيعدّي", "The difference between a design that sells and one that gets skipped"],
-  ep2_t: ["الحلقة ٢ — عناصر التصميم", "Episode 2 — Elements of design"],
-  ep2_m: ["النقطة، الخط، الشكل، اللون، الملمس، والمساحة", "Point, line, shape, color, texture and space"],
-  ep3_t: ["الحلقة ٣", "Episode 3"],
-  ep3_m: ["بتنزل قريب على تيك توك", "Coming soon on TikTok"],
-  ep3_soon: ["قريباً", "Coming soon"],
-  ep_play: ["تشغيل", "Play"],
-  ep_pause: ["إيقاف مؤقت", "Pause"],
-  ep_back: ["رجوع ١٠ ثواني", "Back 10 seconds"],
-  ep_fwd: ["تقديم ١٠ ثواني", "Forward 10 seconds"],
-  ep_seek: ["شريط التقدم", "Seek"],
-  ep_mute: ["كتم الصوت", "Mute"],
-  ep_unmute: ["تشغيل الصوت", "Unmute"],
-  ep_dl: ["نزّل الحلقة", "Download episode"],
-  ep_fs: ["تكبير الشاشة", "Fullscreen"],
-  ep_close: ["إغلاق المشغّل", "Close player"],
-  ep_player: ["مشغّل الحلقة", "Episode player"],
-  ep_watch: ["شغّل الحلقة", "Play episode"],
-  ep_hint: ["اضغط على الفيديو للتشغيل، وعلامة الشاشة الكاملة تحت", "Tap the video to play; fullscreen is below"],
-  aria_hadith: ["حديث من صحيح البخاري وصحيح مسلم", "A hadith from Sahih al-Bukhari and Sahih Muslim"],
-  hadith_hint: ["اضغط مطولاً لتثبيت الحديث", "Press and hold to keep the hadith"]
-};
 const T = k => I18N[k][lang === "en" ? 1 : 0];
 // شريط الحديث: ٥٠ حديث من الصحيحين، بيتغيّر كل ٩ ثواني وبيقف لما الماوس أو اللمس يكون عليه
-const HADITHS = [
-  {ar:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",en:"The reward of deeds depends upon the intentions and every person will get the reward according to what he has intended. So whoever emigrated for worldly benefits or for a woman to marry, his emigration was for what he emigrated for.",ref:"Sahih al-Bukhari 1"},
-  {ar:"لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",en:"None of you will have faith till he wishes for his (Muslim) brother what he likes for himself.",ref:"Sahih al-Bukhari 13"},
-  {ar:"دَعْهُ فَإِنَّ الْحَيَاءَ مِنَ الإِيمَانِ",en:"Leave him as Haya' is a part of faith.",ref:"Sahih al-Bukhari 24"},
-  {ar:"إِنَّ الْمُؤْمِنَ لِلْمُؤْمِنِ كَالْبُنْيَانِ، يَشُدُّ بَعْضُهُ بَعْضًا",en:"A faithful believer to a faithful believer is like the bricks of a wall, enforcing each other.",ref:"Sahih al-Bukhari 481"},
-  {ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",en:"The best among you (Muslims) are those who learn the Qur'an and teach it.",ref:"Sahih al-Bukhari 5027"},
-  {ar:"أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا",en:"I and the one who looks after an orphan will be like this in Paradise.",ref:"Sahih al-Bukhari 5304"},
-  {ar:"السَّاعِي عَلَى الأَرْمَلَةِ وَالْمِسْكِينِ كَالْمُجَاهِدِ فِي سَبِيلِ اللَّهِ، أَوِ الْقَائِمِ اللَّيْلَ الصَّائِمِ النَّهَارَ",en:"The one who looks after a widow or a poor person is like a Mujahid (warrior) who fights for Allah's Cause, or like him who performs prayers all the night and fasts all the day.",ref:"Sahih al-Bukhari 5353"},
-  {ar:"لاَ يَدْخُلُ الْجَنَّةَ قَاطِعٌ",en:"The person who severs the bond of kinship will not enter Paradise.",ref:"Sahih al-Bukhari 5984"},
-  {ar:"أَوَ أَمْلِكُ لَكَ أَنْ نَزَعَ اللَّهُ مِنْ قَلْبِكَ الرَّحْمَةَ",en:"I cannot put mercy in your heart after Allah has taken it away from it.",ref:"Sahih al-Bukhari 5998"},
-  {ar:"مَا مِنْ مُسْلِمٍ غَرَسَ غَرْسًا فَأَكَلَ مِنْهُ إِنْسَانٌ أَوْ دَابَّةٌ إِلاَّ كَانَ لَهُ صَدَقَةً",en:"If any Muslim plants any plant and a human being or an animal eats of it, he will be rewarded as if he had given that much in charity.",ref:"Sahih al-Bukhari 6012"},
-  {ar:"مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ",en:"He who is not merciful to others, will not be treated mercifully.",ref:"Sahih al-Bukhari 6013"},
-  {ar:"مَا زَالَ يُوصِينِي جِبْرِيلُ بِالْجَارِ حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ",en:"Gabriel continued to recommend me about treating the neighbors Kindly and politely so much so that I thought he would order me to make them as my heirs.",ref:"Sahih al-Bukhari 6014"},
-  {ar:"يَا نِسَاءَ الْمُسْلِمَاتِ لاَ تَحْقِرَنَّ جَارَةٌ لِجَارَتِهَا وَلَوْ فِرْسِنَ شَاةٍ",en:"O Muslim ladies! A neighbouress should not look down upon the present of her neighbouress even it were the hooves of a sheep.",ref:"Sahih al-Bukhari 6017"},
-  {ar:"لاَ يَرْمِي رَجُلٌ رَجُلاً بِالْفُسُوقِ، وَلاَ يَرْمِيهِ بِالْكُفْرِ، إِلاَّ ارْتَدَّتْ عَلَيْهِ، إِنْ لَمْ يَكُنْ صَاحِبُهُ كَذَلِكَ",en:"If somebody accuses another of Fusuq (by calling him 'Fasiq' i.e. a wicked person) or accuses him of Kufr, such an accusation will revert to him (i.e. the accuser) if his companion (the accused) is innocent.",ref:"Sahih al-Bukhari 6045"},
-  {ar:"مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ وَالْجَهْلَ فَلَيْسَ لِلَّهِ حَاجَةٌ أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ",en:"Whoever does not give up false statements (i.e. telling lies), and evil deeds, and speaking bad words to others, Allah is not in need of his (fasting) leaving his food and drink.",ref:"Sahih al-Bukhari 6057"},
-  {ar:"تَجِدُ مِنْ شَرِّ النَّاسِ يَوْمَ الْقِيَامَةِ عِنْدَ اللَّهِ ذَا الْوَجْهَيْنِ، الَّذِي يَأْتِي هَؤُلاَءِ بِوَجْهٍ وَهَؤُلاَءِ بِوَجْهٍ",en:"The worst people in the Sight of Allah on the Day of Resurrection will be the double faced people who appear to some people with one face and to other people with another face.",ref:"Sahih al-Bukhari 6058"},
-  {ar:"لاَ تَبَاغَضُوا، وَلاَ تَحَاسَدُوا، وَلاَ تَدَابَرُوا، وَكُونُوا عِبَادَ اللَّهِ إِخْوَانًا، وَلاَ يَحِلُّ لِمُسْلِمٍ أَنْ يَهْجُرَ أَخَاهُ فَوْقَ ثَلاَثَةِ أَيَّامٍ",en:"Do not hate one another, and do not be jealous of one another, and do not desert each other, and O, Allah's worshipers! Be brothers. Lo! It is not permissible for any Muslim to desert (not talk to) his brother (Muslim) for more than three days.",ref:"Sahih al-Bukhari 6065"},
-  {ar:"مَا رَأَيْتُ النَّبِيَّ صلى الله عليه وسلم مُسْتَجْمِعًا قَطُّ ضَاحِكًا حَتَّى أَرَى مِنْهُ لَهَوَاتِهِ، إِنَّمَا كَانَ يَتَبَسَّمُ",en:"I never saw the Prophet (ﷺ) laughing to an extent that one could see his palate, but he always used to smile only.",ref:"Sahih al-Bukhari 6092"},
-  {ar:"آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ",en:"The signs of a hypocrite are three: Whenever he speaks, he tells a lie; and whenever he promises, he breaks his promise; and whenever he is entrusted, he betrays (proves to be dishonest).",ref:"Sahih al-Bukhari 6095"},
-  {ar:"لَيْسَ أَحَدٌ ـ أَوْ لَيْسَ شَىْءٌ ـ أَصْبَرَ عَلَى أَذًى سَمِعَهُ مِنَ اللَّهِ، إِنَّهُمْ لَيَدْعُونَ لَهُ وَلَدًا، وَإِنَّهُ لَيُعَافِيهِمْ وَيَرْزُقُهُمْ",en:"None is more patient than Allah against the harmful saying. He hears from the people they ascribe children to Him, yet He gives them health and (supplies them with) provision.",ref:"Sahih al-Bukhari 6099"},
-  {ar:"إِنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلاَمِ النُّبُوَّةِ الأُولَى إِذَا لَمْ تَسْتَحِي فَاصْنَعْ مَا شِئْتَ",en:"One of the sayings of the early Prophets which the people have got is: If you don't feel ashamed (from Haya': pious shyness from committing religeous indiscretions) do whatever you like.",ref:"Sahih al-Bukhari 6120"},
-  {ar:"يَسِّرُوا وَلاَ تُعَسِّرُوا، وَسَكِّنُوا وَلاَ تُنَفِّرُوا",en:"Make things easy for the people, and do not make it difficult for them, and make them calm (with glad tidings) and do not repulse (them).",ref:"Sahih al-Bukhari 6125"},
-  {ar:"لاَ يُلْدَغُ الْمُؤْمِنُ مِنْ جُحْرٍ وَاحِدٍ مَرَّتَيْنِ",en:"A believer is not stung twice (by something) out of one and the same hole.",ref:"Sahih al-Bukhari 6133"},
-  {ar:"أَصْدَقُ كَلِمَةٍ قَالَهَا الشَّاعِرُ كَلِمَةُ لَبِيدٍ أَلاَ كُلُّ شَىْءٍ مَا خَلاَ اللَّهَ بَاطِلُ",en:"The most true words said by a poet were the words of Labid: 'Verily, everything except Allah is perishable'",ref:"Sahih al-Bukhari 6147"},
-  {ar:"سَدِّدُوا وَقَارِبُوا، وَاعْلَمُوا أَنْ لَنْ يُدْخِلَ أَحَدَكُمْ عَمَلُهُ الْجَنَّةَ، وَأَنَّ أَحَبَّ الأَعْمَالِ أَدْوَمُهَا إِلَى اللَّهِ، وَإِنْ قَلَّ",en:"Do good deeds properly, sincerely and moderately and know that your deeds will not make you enter Paradise, and that the most beloved deed to Allah is the most regular and constant even if it were little.",ref:"Sahih al-Bukhari 6464"},
-  {ar:"الإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً وَالْحَيَاءُ شُعْبَةٌ مِنَ الإِيمَانِ",en:"Iman has over seventy branches, and modesty is a branch of Iman.",ref:"Sahih Muslim 35a"},
-  {ar:"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى وَالْيَدُ الْعُلْيَا الْمُنْفِقَةُ وَالسُّفْلَى السَّائِلَةُ",en:"The upper hand is better than the lower one, the upper being the one which bestows and the lower one which begs.",ref:"Sahih Muslim 1033"},
-  {ar:"لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ",en:"Richness does not lie in the abundance of (worldly) goods but richness is the richness of the soul (heart, self).",ref:"Sahih Muslim 1051"},
-  {ar:"إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلاَّ مِنْ ثَلاَثَةٍ إِلاَّ مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",en:"When a man dies, his acts come to an end, but three, recurring charity, or knowledge (by which people) benefit, or a pious child, who prays for him (for the deceased).",ref:"Sahih Muslim 1631"},
-  {ar:"مَنْ لاَ يَرْحَمِ النَّاسَ لاَ يَرْحَمْهُ اللَّهُ عَزَّ وَجَلَّ",en:"He who shows no mercy to the people, Allah, the Exalted and Glorious, does not show mercy to him.",ref:"Sahih Muslim 2319a"},
-  {ar:"لاَ يَحِلُّ لِلْمُؤْمِنِ أَنْ يَهْجُرَ أَخَاهُ فَوْقَ ثَلاَثَةِ أَيَّامٍ",en:"It is not permissible for a Muslim to have estranged relations with his brother beyond three days.",ref:"Sahih Muslim 2561"},
-  {ar:"إِنَّ اللَّهَ يَقُولُ يَوْمَ الْقِيَامَةِ أَيْنَ الْمُتَحَابُّونَ بِجَلاَلِي الْيَوْمَ أُظِلُّهُمْ فِي ظِلِّي يَوْمَ لاَ ظِلَّ إِلاَّ ظِلِّي",en:"Verily. Allah would say on the Day of Resurrection: Where are those who have mutual love for My Glory's sake? Today I shall shelter them in My shadow when there is no other shadow but the shadow of Mine.",ref:"Sahih Muslim 2566"},
-  {ar:"عَائِدُ الْمَرِيضِ فِي مَخْرَفَةِ الْجَنَّةِ حَتَّى يَرْجِعَ",en:"The one who visits the sick is in fact like one who is in the fruit garden of Paradise so long as he does not return.",ref:"Sahih Muslim 2568a"},
-  {ar:"مَا مِنْ مُسْلِمٍ يُشَاكُ شَوْكَةً فَمَا فَوْقَهَا إِلاَّ كُتِبَتْ لَهُ بِهَا دَرَجَةٌ وَمُحِيَتْ عَنْهُ بِهَا خَطِيئَةٌ",en:"If a Muslim runs a thorn or (gets into trouble) severe than this, there is assured for him (a higher) rank and his sins are obliterated.",ref:"Sahih Muslim 2572a"},
-  {ar:"مَا يُصِيبُ الْمُؤْمِنَ مِنْ وَصَبٍ وَلاَ نَصَبٍ وَلاَ سَقَمٍ وَلاَ حَزَنٍ حَتَّى الْهَمِّ يُهَمُّهُ إِلاَّ كُفِّرَ بِهِ مِنْ سَيِّئَاتِهِ",en:"Never a believer is stricken with discomfort, hardship or illness, grief or even with mental worry that his sins are not expiated for him.",ref:"Sahih Muslim 2573"},
-  {ar:"إِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ",en:"Oppression is the darkness on the Day of Resurrection.",ref:"Sahih Muslim 2579"},
-  {ar:"لَتُؤَدُّنَّ الْحُقُوقَ إِلَى أَهْلِهَا يَوْمَ الْقِيَامَةِ حَتَّى يُقَادَ لِلشَّاةِ الْجَلْحَاءِ مِنَ الشَّاةِ الْقَرْنَاءِ",en:"Rights will certainly be restored to those entitled to them on the Day of Resurrection, (to the point that) even the hornless sheep will lay claim upon the horned one.",ref:"Sahih Muslim 2582"},
-  {ar:"مَثَلُ الْمُؤْمِنِينَ فِي تَوَادِّهِمْ وَتَرَاحُمِهِمْ وَتَعَاطُفِهِمْ مَثَلُ الْجَسَدِ إِذَا اشْتَكَى مِنْهُ عُضْوٌ تَدَاعَى لَهُ سَائِرُ الْجَسَدِ بِالسَّهَرِ وَالْحُمَّى",en:"The similitude of believers in regard to mutual love, affection, fellow-feeling is that of one body; when any limb of it aches, the whole body aches, because of sleeplessness and fever.",ref:"Sahih Muslim 2586a"},
-  {ar:"الْمُسْتَبَّانِ مَا قَالاَ فَعَلَى الْبَادِئِ مَا لَمْ يَعْتَدِ الْمَظْلُومُ",en:"When two persons indulge in hurling (abuses) upon one another, it would be the first one who would be the sinner so long as the oppressed does not transgress the limits.",ref:"Sahih Muslim 2587"},
-  {ar:"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلاَّ عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ",en:"Charity does not decrease wealth, no one forgives another except that Allah increases his honor, and no one humbles himself for the sake of Allah except that Allah raises his status.",ref:"Sahih Muslim 2588"},
-  {ar:"لاَ يَسْتُرُ اللَّهُ عَلَى عَبْدٍ فِي الدُّنْيَا إِلاَّ سَتَرَهُ اللَّهُ يَوْمَ الْقِيَامَةِ",en:"The servant (whose fault) Allah conceals in this world, Allah would also conceal (his faults) on the Day of Resurrection.",ref:"Sahih Muslim 2590a"},
-  {ar:"مَنْ يُحْرَمِ الرِّفْقَ يُحْرَمِ الْخَيْرَ",en:"He who is deprived of tenderly feelings is in fact deprived of good.",ref:"Sahih Muslim 2592a"},
-  {ar:"يَا عَائِشَةُ إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ وَيُعْطِي عَلَى الرِّفْقِ مَا لاَ يُعْطِي عَلَى الْعُنْفِ وَمَا لاَ يُعْطِي عَلَى مَا سِوَاهُ",en:"A'isha, verily Allah is kind and He loves kindness and confers upon kindness which he does not confer upon severity and does not confer upon anything else besides it (kindness).",ref:"Sahih Muslim 2593"},
-  {ar:"إِنَّ الرِّفْقَ لاَ يَكُونُ فِي شَىْءٍ إِلاَّ زَانَهُ وَلاَ يُنْزَعُ مِنْ شَىْءٍ إِلاَّ شَانَهُ",en:"Kindness is not to be found in anything but that it adds to its beauty and it is not withdrawn from anything but it makes it defective.",ref:"Sahih Muslim 2594a"},
-  {ar:"إِنِّي لَمْ أُبْعَثْ لَعَّانًا وَإِنَّمَا بُعِثْتُ رَحْمَةً",en:"I have not been sent as the invoker of curse, but I have been sent as mercy.",ref:"Sahih Muslim 2599"},
-  {ar:"لَيْسَ الْكَذَّابُ الَّذِي يُصْلِحُ بَيْنَ النَّاسِ وَيَقُولُ خَيْرًا وَيَنْمِي خَيْرًا",en:"A liar is not one who tries to bring reconciliation amongst people and speaks good (in order to avert dispute), or he conveys good.",ref:"Sahih Muslim 2605a"},
-  {ar:"لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",en:"The strong-man is not one who wrestles well but the strong man is one who controls himself when he is in a fit of rage.",ref:"Sahih Muslim 2609a"},
-  {ar:"إِذَا قَاتَلَ أَحَدُكُمْ أَخَاهُ فَلْيَجْتَنِبِ الْوَجْهَ",en:"When any one of you fights with his brother he should avoid striking at the face.",ref:"Sahih Muslim 2612a"},
-  {ar:"لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",en:"to me: Don't consider anything insignificant out of good things even if it is that you meet your brother with a cheerful countenance.",ref:"Sahih Muslim 2626"},
-  {ar:"لَمَّا خَلَقَ اللَّهُ الْخَلْقَ كَتَبَ فِي كِتَابِهِ فَهُوَ عِنْدَهُ فَوْقَ الْعَرْشِ إِنَّ رَحْمَتِي تَغْلِبُ غَضَبِي",en:"When Allah created the creation as He was upon the Throne, He put down in His Book: Verily, My mercy predominates My wrath.",ref:"Sahih Muslim 2751a"}
-];
-const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const toArDigits = s => String(s).replace(/\d/g, d => AR_DIGITS[+d]);
 function hadithRef(ref){
   const m = /^Sahih (al-Bukhari|Muslim) (\S+)$/.exec(ref || "");
   const book = m && m[1] === "Muslim" ? "muslim" : "bukhari";
@@ -1320,12 +641,6 @@ PROJECTS.slice(0, 3).forEach((p, i) => {
   $("stack").append(b);
 });
 
-// زر التواصل العائم يختفي لما توصل لقسم التواصل
-let atContact = false;
-const toggleFab = () => $("fab").classList.toggle("show", scrollY > 500 && !atContact);
-addEventListener("scroll", toggleFab, { passive: true });
-if ("IntersectionObserver" in window)
-  new IntersectionObserver(([e]) => { atContact = e.isIntersecting; toggleFab(); }).observe($("contact"));
 
 // قايمة الأسعار
 function buildPlans() {
@@ -1648,110 +963,15 @@ $("lang").onclick = () => applyLang(lang === "ar" ? "en" : "ar", true);
 try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
 <script>
-// PWA: تسجيل الـ service worker وزرار التثبيت
+// PWA: تسجيل الـ service worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").then(r => { r.update(); }).catch(() => {});
   });
 }
-(function () {
-  const btn = $("installBtn"), hint = $("iosHint"), close = $("iosHintClose");
-  let deferred = null;
-  const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const showBtn = () => { if (!standalone()) btn.hidden = false; };
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; showBtn(); });
-  window.addEventListener("appinstalled", () => { btn.hidden = true; hint.hidden = true; deferred = null; });
-  if (isIOS && !standalone()) showBtn();
-  btn.addEventListener("click", async () => {
-    if (deferred) {
-      deferred.prompt();
-      try { await deferred.userChoice; } catch (e) {}
-      deferred = null; btn.hidden = true;
-    } else if (isIOS) {
-      hint.hidden = !hint.hidden;
-    }
-  });
-  close.addEventListener("click", () => { hint.hidden = true; });
-})();
 </script>
-<dialog id="epPlayer" data-i18n-aria="ep_player" aria-label="مشغّل الحلقة">
-  <div class="epp" id="eppWrap">
-    <div class="epp-head">
-      <h3 id="epvTitle"></h3>
-      <a class="epp-dl" id="epvDl" href="#" download data-i18n="ep_dl">نزّل الحلقة</a>
-    </div>
-    <div class="epp-stage">
-      <img class="epp-poster" id="epPoster" alt="">
-      <video id="epVideo" controls playsinline preload="metadata"></video>
-    </div>
-    <div class="epp-bar">
-      <button type="button" class="epp-btn epp-skip" id="epBack" data-i18n-aria="ep_back" aria-label="رجوع ١٠ ثواني">-10</button>
-      <button type="button" class="epp-btn epp-skip" id="epFwd" data-i18n-aria="ep_fwd" aria-label="تقديم ١٠ ثواني">+10</button>
-      <button type="button" class="epp-btn" id="epFs" data-i18n-aria="ep_fs" aria-label="تكبير الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zM20 9V4h-5v2h3v3zM4 15v5h5v-2H6v-3zM20 15v5h-5v-2h3v-3z"/></svg></button>
-      <span class="epp-hint" data-i18n="ep_hint">اضغط على الفيديو للتشغيل، وعلامة الشاشة الكاملة تحت</span>
-      <button type="button" class="epp-btn" id="epClose" data-i18n-aria="ep_close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
-    </div>
-  </div>
-</dialog>
-<script>
-/* ===== مشغّل الحلقات: تشغيل جوه الموقع، رجوع/تقديم ١٠ ثواني، شاشة كاملة، وتنزيل ===== */
-(function () {
-  var dlg = document.getElementById("epPlayer");
-  if (!dlg) return;
-  var vid = document.getElementById("epVideo"), wrap = document.getElementById("eppWrap");
-  var po = document.getElementById("epPoster"), dl = document.getElementById("epvDl");
 
-  document.querySelectorAll(".ep[data-src]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      po.src = btn.dataset.poster || "";
-      po.classList.remove("hide");
-      dlg.classList.remove("portrait");
-      vid.src = btn.dataset.src;
-      vid.poster = btn.dataset.poster || "";
-      document.getElementById("epvTitle").textContent = T(btn.dataset.t);
-      dl.href = btn.dataset.src;
-      dl.setAttribute("download", btn.dataset.dl || "DESF-episode.mp4");
-      dlg.showModal();
-      var p = vid.play();
-      if (p && p.catch) p.catch(function () {});
-    });
-  });
 
-  function close() {
-    vid.pause();
-    vid.removeAttribute("src");
-    vid.load();
-    if (dlg.open) dlg.close();
-    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
-  }
-  function skip(s) {
-    if (!vid.duration) return;
-    vid.currentTime = Math.min(Math.max(0, vid.currentTime + s), vid.duration);
-  }
-  function fullscreen() {
-    if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); return; }
-    if (wrap.requestFullscreen) wrap.requestFullscreen().catch(function () {});
-    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
-  }
-
-  vid.addEventListener("loadedmetadata", function () {
-    dlg.classList.toggle("portrait", vid.videoHeight > vid.videoWidth);
-  });
-  vid.addEventListener("play", function () { po.classList.add("hide"); });
-  vid.addEventListener("ended", function () { po.classList.remove("hide"); });
-  document.getElementById("epBack").addEventListener("click", function () { skip(-10); });
-  document.getElementById("epFwd").addEventListener("click", function () { skip(10); });
-  document.getElementById("epFs").addEventListener("click", fullscreen);
-  document.getElementById("epClose").addEventListener("click", close);
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
-  dlg.addEventListener("close", function () { vid.pause(); vid.removeAttribute("src"); vid.load(); });
-  dlg.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { e.preventDefault(); skip(10); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); skip(-10); }
-  });
-})();
-</script>
 <script src="35-ba.js" defer></script>
 </body>
 </html>
