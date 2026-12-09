@@ -410,6 +410,8 @@ button.ep{cursor:pointer}
 .ep-body{display:flex;flex-direction:column;gap:5px;padding:15px 18px 17px}
 .ep-body strong{font-size:.98rem;line-height:1.55;font-weight:700}
 .ep-body small{color:var(--muted);font-size:.8rem;line-height:1.6}
+.ep-dur{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;align-self:flex-start}
+.ep-dur::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.85;flex:0 0 auto}
 .ep.soon{opacity:.85;cursor:default}
 .ep.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
 .ep.soon .ep-shot{display:grid;place-items:center;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 18%,var(--surface)),var(--surface) 72%)}
@@ -425,6 +427,8 @@ button.ep{cursor:pointer}
 .epp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
 .epp-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .epp-head h3{margin:0;font-size:.95rem;font-weight:700;color:#f4f2ee;line-height:1.5}
+.epp-title{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.epp-dur{font-size:.72rem;font-weight:700;color:#cfc9dc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);padding:3px 9px;border-radius:99px;font-variant-numeric:tabular-nums;direction:ltr;flex:0 0 auto}
 .epp-stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
 .epp-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block;-webkit-touch-callout:none}
 .epp-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1;pointer-events:none;opacity:1;transition:opacity .35s var(--ease)}

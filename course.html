@@ -55,6 +55,7 @@
         <span class="ep-body">
           <strong data-i18n="ep1_t">الحلقة ١ — ليه صورة واحدة بتخليك تشتري؟</strong>
           <small data-i18n="ep1_m">الفرق بين تصميم بيبيع وتصميم بيعدّي</small>
+          <span class="ep-dur" data-i18n="ep1_dur">١:٤٣</span>
         </span>
       </button>
       <button class="ep" type="button" data-src="videos/ep02.mp4" data-q480="videos/ep02-480.mp4" data-q360="videos/ep02-360.mp4" data-poster="images/course/ep02-poster.jpg" data-t="ep2_t" data-dl="DESF-EP02.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
@@ -66,6 +67,7 @@
         <span class="ep-body">
           <strong data-i18n="ep2_t">الحلقة ٢ — عناصر التصميم</strong>
           <small data-i18n="ep2_m">النقطة، الخط، الشكل، اللون، الملمس، والمساحة</small>
+          <span class="ep-dur" data-i18n="ep2_dur">١:٥٩</span>
         </span>
       </button>
       <button class="ep" type="button" data-src="videos/ep03.mp4" data-q480="videos/ep03-480.mp4" data-q360="videos/ep03-360.mp4" data-poster="images/course/ep03-poster.jpg" data-t="ep3_t" data-dl="DESF-EP03.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
@@ -77,6 +79,7 @@
         <span class="ep-body">
           <strong data-i18n="ep3_t">الحلقة ٣ — التباين</strong>
           <small data-i18n="ep3_m">إيه اللي بيخلي عينك تروح لعنصر واحد</small>
+          <span class="ep-dur" data-i18n="ep3_dur">٢:١٥</span>
         </span>
       </button>
       <button class="ep" type="button" data-src="videos/ep04.mp4" data-q480="videos/ep04-480.mp4" data-q360="videos/ep04-360.mp4" data-poster="images/course/ep04-poster.jpg" data-t="ep4_t" data-dl="DESF-EP04.mp4" data-i18n-aria="ep_watch" aria-label="شغّل الحلقة">
@@ -88,8 +91,19 @@
         <span class="ep-body">
           <strong data-i18n="ep4_t">الحلقة ٤ — محاذاة</strong>
           <small data-i18n="ep4_m">نفس العناصر، والفرق في المحاذاة</small>
+          <span class="ep-dur" data-i18n="ep4_dur">٢:١٥</span>
         </span>
       </button>
+      <div class="ep soon">
+        <span class="ep-shot">
+          <span class="ep-num">EP 05 / 30</span>
+          <span class="ep-soon-txt"><b data-i18n="ep_soon">قريباً</b></span>
+        </span>
+        <span class="ep-body">
+          <strong data-i18n="ep5_t">الحلقة ٥</strong>
+          <small data-i18n="ep5_m">الحلقة الجاية بتنزّل قريب</small>
+        </span>
+      </div>
     </div>
   </section>
 
@@ -133,7 +147,7 @@
 <dialog id="epPlayer" aria-label="مشغّل الحلقة">
   <div class="epp" id="eppWrap">
     <div class="epp-head">
-      <h3 id="epvTitle"></h3>
+      <div class="epp-title"><h3 id="epvTitle"></h3><span class="epp-dur" id="epvDur"></span></div>
       <div class="epp-head-actions">
         <div class="epp-menu-wrap">
           <button type="button" class="epp-btn epp-dl" id="epDlBtn" aria-haspopup="true" aria-expanded="false" aria-label="تحميل الحلقة">تحميل</button>
@@ -344,6 +358,10 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z" transform="translate(2.2 0)"/></svg>';
   var ep = null, quality = "src", dragging = false, lastState = "";
 
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function locDigits(str) {
+    return document.documentElement.lang === "ar" ? str.replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; }) : str;
+  }
   function fmt(s) {
     if (!isFinite(s) || s < 0) s = 0;
     var m = Math.floor(s / 60), x = Math.floor(s % 60);
@@ -362,6 +380,11 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
     closeMenus(willOpen ? menu : null);
     menu.hidden = !willOpen;
     btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  }
+
+  function paintDur() {
+    var el = document.getElementById("epvDur");
+    if (el) el.textContent = vid.duration ? locDigits(fmt(vid.duration)) : "";
   }
 
   function paint() {
@@ -533,8 +556,8 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 
   vid.addEventListener("timeupdate", paint);
   vid.addEventListener("progress", paint);
-  vid.addEventListener("loadedmetadata", paint);
-  vid.addEventListener("durationchange", paint);
+  vid.addEventListener("loadedmetadata", function () { paint(); paintDur(); });
+  vid.addEventListener("durationchange", function () { paint(); paintDur(); });
   vid.addEventListener("play", paint);
   vid.addEventListener("pause", paint);
   vid.addEventListener("ended", function () { paint(); closeMenus(null); });
