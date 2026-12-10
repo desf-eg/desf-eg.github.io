@@ -299,8 +299,6 @@ const PROJECTS = [
   { title: "كريستيانو رونالدو — مانشستر يونايتد", title_en: "Cristiano Ronaldo — Manchester United", category: "تصاميم رياضية", image: "images/ronaldo-united.jpg", ig: "17946736190715097", thumb: "images/thumbs/ronaldo-united.webp", palette: ["#50090a", "#722626", "#382a26", "#540e0c", "#77726a"], size: [1000, 1000], line: "تصميم رياضي عن فترة اللاعب مع مانشستر يونايتد.", line_en: "A sports design on the player's Manchester United years.", fmt: "JPG", kb: 185 },
   { title: "عسل نوار البرسيم — امتنان", title_en: "Clover honey — Imtinan", category: "إعلانات منتجات", image: "images/honey.jpg", thumb: "images/thumbs/honey.webp", palette: ["#181a02", "#822608", "#d7a767", "#50680f", "#9f7630"], size: [1211, 1299], line: "إعلان عسل: البرطمان مع شمع العسل وقايمة الفوايد.", line_en: "A honey ad: the jar with honeycomb and a benefits list.", fmt: "JPG", kb: 377 },
   { title: "Adidas Adizero Adios Pro 3", title_en: "Adidas Adizero Adios Pro 3", category: "إعلانات منتجات", image: "images/adizero.jpg", ig: "18152655601558879", thumb: "images/thumbs/adizero.webp", palette: ["#030304", "#d7d6db", "#2f2f33", "#69686e", "#acaab1"], size: [1061, 1182], line: "إعلان حذاء جري: المنتج بمواصفاته وسعره.", line_en: "A running shoe ad: the product with specs and price.", fmt: "JPG", kb: 201 },
-  { title: "ديوان البن — قهوة عربي", title_en: "Diwan coffee — Arabic coffee", category: "إعلانات منتجات", image: "images/diwan.jpg", thumb: "images/thumbs/diwan.webp", palette: ["#140a06", "#392919", "#5e4427", "#8f6836", "#dfba74"], size: [1080, 1350], line: "إعلان قهوة عربي: ستايل هادي وألوان دافية.", line_en: "An Arabic coffee ad in a quiet, warm palette.", fmt: "JPG", kb: 76 },
-  { title: "Logitech G", title_en: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp", palette: ["#05060b", "#062d3b", "#0a536c", "#a5e9fa", "#589db3"], size: [1080, 1350], line: "إعلان ماوس جيمنج: المنتج بإضاءة زرقا مع مميزاته.", line_en: "A gaming mouse ad: the product lit blue, with its features.", fmt: "JPG", kb: 87 },
   { title: "إعلان شاورما — ليالي الشام", title_en: "Shawarma ad — Layali Al Sham", category: "إعلانات منتجات", image: "images/shawarma.jpg", ig: "17937123401762554", thumb: "images/thumbs/shawarma.webp", palette: ["#722f08", "#b2662a", "#d4b87e", "#9a4614", "#873b0d"], size: [1000, 1000], line: "إعلان شاورما: الطبق في نص التصميم مع رقم المحل.", line_en: "A shawarma ad: the plate in the middle, with the shop's number.", fmt: "JPG", kb: 123 },
   { title: "إعلان بيج شيبس", title_en: "Big Chips ad", category: "إعلانات منتجات", image: "images/chips.jpg", ig: "18034015322048781", thumb: "images/thumbs/chips.webp", palette: ["#157d5f", "#773829", "#2d9879", "#1e8c6d", "#916749"], size: [1000, 1000], line: "إعلان شيبس: كيس المنتج بألوان العلامة.", line_en: "A chips ad: the bag in the brand's colours.", fmt: "JPG", kb: 146 }
 ];
@@ -499,8 +497,10 @@ let galleryAll = false;
 function applyGalleryLimit() {
   const btn = $("moreWork");
   const rest = cards.filter(c => c.parentElement.id !== "gridTop");
-  rest.forEach((c, i) => { c.hidden = !galleryAll && i >= GALLERY_FIRST; });
-  if (btn) btn.hidden = galleryAll || rest.length <= GALLERY_FIRST;
+  // لو فضل تصميم واحد بس ورا الزرار، نعرضه ونخفي الزرار بدل زرار بيكشف حاجة واحدة
+  const limit = rest.length <= GALLERY_FIRST + 1 ? rest.length : GALLERY_FIRST;
+  rest.forEach((c, i) => { c.hidden = !galleryAll && i >= limit; });
+  if (btn) btn.hidden = galleryAll || rest.length <= limit;
   layoutGrid();
 }
 if ($("moreWork")) $("moreWork").onclick = () => { galleryAll = true; applyGalleryLimit(); };
