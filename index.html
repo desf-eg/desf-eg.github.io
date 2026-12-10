@@ -450,6 +450,8 @@ document.documentElement.classList.add("js");
 // صورة بنسخة صغيرة، ولو مش موجودة يجرب الأصلية وبعدها شكل مؤقت
 function picture(p, i) {
   const img = el("img", { alt: p.title });
+  // نحفظ مساحة الصورة من الأول عشان المعرض ما ينطش وهو بيحمّل
+  if (p.size) { img.width = p.size[0]; img.height = p.size[1]; }
   const options = [p.thumb, p.image, placeholder(i)].filter(Boolean);
   img.onerror = () => { img.removeAttribute("srcset"); options.length && (img.src = options.shift()); };
   if (p.thumb) {
