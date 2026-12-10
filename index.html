@@ -94,7 +94,6 @@
 
     <div class="wrap">
       <div>
-      <div class="tag fade"><i></i><span data-i18n="hero_tag">DESF</span></div>
       <h1>
         <span class="word" style="--i:0"><span data-i18n="h1_0">تصاميم</span></span>
         <span class="word" style="--i:1"><span data-i18n="h1_1">بسيطة،</span></span>
@@ -104,19 +103,10 @@
       <p class="lead fade" style="--d:.7s" data-i18n="hero_lead">بحوّل الأفكار لشكل بصري نضيف ومريح للعين، من غير زحمة.</p>
       <div class="actions fade" style="--d:.9s">
         <a href="#work" class="btn primary" data-i18n="hero_cta1">شوف أعمالي ↓</a>
-        <a href="#contact" class="btn" data-i18n="hero_cta2">كلّمني</a>
+        <a href="#contact" class="hero-link" data-i18n="hero_cta2">كلّمني</a>
       </div>
       </div>
-      <div class="art-stack">
-        <div id="stack" style="display:contents"></div>
-      <div class="badge" aria-hidden="true">
-        <svg viewBox="0 0 150 150">
-          <path id="circle" fill="none" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/>
-          <text><textPath href="#circle" textLength="360">DESF • DESF • DESF • DESF • DESF •</textPath></text>
-        </svg>
-        <span><i class="mark" aria-hidden="true"></i></span>
-      </div>
-      </div>
+      <div class="hero-art" id="heroArt"></div>
     </div>
   </section>
 
@@ -609,15 +599,19 @@ $("vImg").addEventListener("pointerup", e => {
 $("vImg").draggable = false;
 
 // صور الواجهة
-PROJECTS.slice(0, 3).forEach((p, i) => {
-  const b = el("button", { type: "button" });
+PROJECTS.slice(0, 1).forEach((p, i) => {
+  const b = el("button", { type: "button", className: "hero-shot" });
   b.setAttribute("aria-label", T("view_prefix") + titleOf(p));
-  b.append(picture(p, i));
+  const hi = el("img", { alt: p.title });
+  if (p.size) { hi.width = p.size[0]; hi.height = p.size[1]; }
+  hi.onerror = () => { if (p.thumb) hi.src = p.thumb; };
+  hi.src = p.image || p.thumb;
+  b.append(hi);
   b.onclick = () => {
     $("filters").children[0].click();
     openViewer(cards[i]);
   };
-  $("stack").append(b);
+  $("heroArt").append(b);
 });
 
 
@@ -806,7 +800,7 @@ function updateCards() {
     c.querySelector("small").textContent = catOf(p);
     c.querySelector("img").alt = titleOf(p);
   });
-  [...$("stack").children].forEach((b, i) => b.setAttribute("aria-label", T("view_prefix") + titleOf(PROJECTS[i])));
+  [...$("heroArt").children].forEach((b, i) => b.setAttribute("aria-label", T("view_prefix") + titleOf(PROJECTS[i])));
   if ($("viewer").open) show(current);
   layoutGrid();
 }

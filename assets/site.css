@@ -535,3 +535,18 @@ html[dir="ltr"] .cc-cta::after{content:"→"}
 .epp-menu .epp-mchips>.on{background:color-mix(in srgb,var(--accent) 26%,transparent);border-color:color-mix(in srgb,var(--accent) 70%,transparent);color:#fff}
 .epp-menu .epp-mchips>.on::after{content:""}
 .epp-mchips-last{padding-top:2px}
+
+/* ===== الواجهة: صورة واحدة بدل الكلاستر ===== */
+.hero{min-height:100vh;min-height:100svh;box-sizing:border-box}
+.hero .wrap{grid-template-columns:1.05fr .95fr;gap:48px}
+.hero-art{position:relative;width:100%;max-width:520px;justify-self:end;direction:ltr}
+.hero-art::before{content:"";position:absolute;inset:12% -8% -10% 10%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent 72%);filter:blur(38px);z-index:0;pointer-events:none}
+.hero-art .hero-shot{position:relative;z-index:1;display:block;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:0 34px 80px -34px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07);cursor:pointer;transition:scale .45s var(--ease),box-shadow .45s var(--ease)}
+.hero-art .hero-shot:hover{scale:1.015;box-shadow:0 40px 90px -34px rgba(0,0,0,.66),0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+.hero-art img{display:block;width:100%;height:auto}
+.hero-link{display:inline-flex;align-items:center;gap:6px;padding:6px 2px;font-size:.92rem;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--muted) 45%,transparent);transition:color .2s,border-color .2s}
+.hero-link:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero-art{justify-self:center;max-width:420px}
+}
