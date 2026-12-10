@@ -137,6 +137,7 @@
     <div class="head reveal">
       <div><span class="eyebrow" data-i18n="work_eyebrow">معرض الأعمال</span><h2 data-i18n="work_h2">تصاميمي</h2></div>
     </div>
+    <div class="grid-top" id="gridTop"></div>
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn" id="moreWork" type="button" data-i18n="work_more">شوف الباقي</button></div>
   </section>
@@ -156,27 +157,6 @@
       <li><h3 data-i18n="step3_h">التعديلات</h3><p data-i18n="step3_p">نظبط التفاصيل لحد ما نوصل للشكل المناسب.</p></li>
       <li><h3 data-i18n="step4_h">التسليم</h3><p data-i18n="step4_p">ملفات جاهزة للنشر أو الطباعة.</p></li>
     </ol>
-  </section>
-
-  <section class="wrap block course" id="course">
-    <div class="reveal course-head">
-      <span class="eyebrow" data-i18n="course_eyebrow">كورس</span>
-      <h2 data-i18n="course_h2">FROM ZERO TO DESIGNER</h2>
-      <p class="course-lead" data-i18n="course_lead">سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.</p>
-    </div>
-    <a class="course-card reveal" href="course.html">
-      <span class="cc-shot">
-        <img src="images/course/ep01.jpg" alt="" loading="lazy" width="640" height="360">
-        <span class="ep-num">EP 01–04 / 30</span>
-        <span class="ep-play" aria-hidden="true"><i></i></span>
-      </span>
-      <span class="cc-body">
-        <strong data-i18n="course_card_t">الحلقة ١ لـ ٤ متاحين للمشاهدة</strong>
-        <span class="cc-soon" data-i18n="course_card_soon">الحلقة ٥ بتنزّل قريب، والباقي في السكة.</span>
-        <small data-i18n="course_card_m">افتح صفحة الكورس تشوف الحلقات جوه الموقع، بتكبير وتحميل.</small>
-        <span class="cc-cta" data-i18n="course_card_cta">افتح الكورس</span>
-      </span>
-    </a>
   </section>
 
   <section class="wrap block" id="faq">
@@ -199,6 +179,27 @@
       </div>
   </section>
   </main>
+
+  <section class="wrap block course" id="course">
+    <div class="reveal course-head">
+      <span class="eyebrow" data-i18n="course_eyebrow">كورس</span>
+      <h2 data-i18n="course_h2">FROM ZERO TO DESIGNER</h2>
+      <p class="course-lead" data-i18n="course_lead">سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.</p>
+    </div>
+    <a class="course-card reveal" href="course.html">
+      <span class="cc-shot">
+        <img src="images/course/ep01.jpg" alt="" loading="lazy" width="640" height="360">
+        <span class="ep-num">EP 01–04 / 30</span>
+        <span class="ep-play" aria-hidden="true"><i></i></span>
+      </span>
+      <span class="cc-body">
+        <strong data-i18n="course_card_t">الحلقة ١ لـ ٤ متاحين للمشاهدة</strong>
+        <span class="cc-soon" data-i18n="course_card_soon">الحلقة ٥ بتنزّل قريب، والباقي في السكة.</span>
+        <small data-i18n="course_card_m">افتح صفحة الكورس تشوف الحلقات جوه الموقع، بتكبير وتحميل.</small>
+        <span class="cc-cta" data-i18n="course_card_cta">افتح الكورس</span>
+      </span>
+    </a>
+  </section>
 
 <section class="hadith" id="hadith" data-i18n-aria="aria_hadith" aria-label="حديث">
   <div class="wrap hadith-in">
@@ -270,19 +271,19 @@
 // أول ٣ تصاميم بيظهروا في واجهة الموقع
 // thumb اختيارية: نسخة صغيرة عشان الموقع يفتح أسرع (لو مش عندك امسحها)
 const PROJECTS = [
-  { title: "تجميعة MSI Gaming PC", title_en: "MSI Gaming PC build", category: "إعلانات منتجات", image: "images/msi.jpg", thumb: "images/thumbs/msi.webp", palette: ["#131216", "#c12532", "#441622", "#3a3c4d", "#887181"], size: [1212, 1298], fmt: "JPG", kb: 281 },
-  { title: "خل التفاح — M.Busto", title_en: "Apple cider vinegar — M.Busto", category: "إعلانات منتجات", image: "images/vinegar.jpg", thumb: "images/thumbs/vinegar.webp", palette: ["#81722c", "#5c691a", "#180e05", "#54290f", "#779e2e"], size: [1145, 1374], fmt: "JPG", kb: 377 },
-  { title: "زيت جوز الهند — الحواج", title_en: "Coconut oil — El Hawag", category: "إعلانات منتجات", image: "images/coconut.jpg", ig: "18106544219638241", thumb: "images/thumbs/coconut.webp", palette: ["#1b6dba", "#0f4c8e", "#0a122a", "#532a25", "#ece5e8"], size: [1254, 1254], fmt: "JPG", kb: 338 },
-  { title: "هودي Adidas", title_en: "Adidas hoodie", category: "إعلانات منتجات", image: "images/hoodie.jpg", thumb: "images/thumbs/hoodie.webp", palette: ["#030303", "#4f443d", "#a58973", "#7d6655", "#2b221b"], size: [1214, 1296], fmt: "JPG", kb: 316 },
-  { title: "سماعات AMD Ryzen RZ-09", title_en: "AMD Ryzen RZ-09 earbuds", category: "إعلانات منتجات", image: "images/earbuds.jpg", ig: "18109515731367450", thumb: "images/thumbs/earbuds.webp", palette: ["#000000", "#393332", "#4c1e0a", "#5a5758", "#af5a28"], size: [1078, 1168], fmt: "JPG", kb: 204 },
-  { title: "كريستيانو رونالدو — الهدف ١٠٠٠", title_en: "Cristiano Ronaldo — 1000 goals", category: "تصاميم رياضية", image: "images/ronaldo.jpg", thumb: "images/thumbs/ronaldo.webp", palette: ["#000000", "#423325", "#947850", "#eabf63", "#6a5137"], size: [1122, 1402], fmt: "JPG", kb: 456 },
-  { title: "كريستيانو رونالدو — مانشستر يونايتد", title_en: "Cristiano Ronaldo — Manchester United", category: "تصاميم رياضية", image: "images/ronaldo-united.jpg", ig: "17946736190715097", thumb: "images/thumbs/ronaldo-united.webp", palette: ["#50090a", "#722626", "#382a26", "#540e0c", "#77726a"], size: [1000, 1000], fmt: "JPG", kb: 185 },
-  { title: "عسل نوار البرسيم — امتنان", title_en: "Clover honey — Imtinan", category: "إعلانات منتجات", image: "images/honey.jpg", thumb: "images/thumbs/honey.webp", palette: ["#181a02", "#822608", "#d7a767", "#50680f", "#9f7630"], size: [1211, 1299], fmt: "JPG", kb: 377 },
-  { title: "Adidas Adizero Adios Pro 3", title_en: "Adidas Adizero Adios Pro 3", category: "إعلانات منتجات", image: "images/adizero.jpg", ig: "18152655601558879", thumb: "images/thumbs/adizero.webp", palette: ["#030304", "#d7d6db", "#2f2f33", "#69686e", "#acaab1"], size: [1061, 1182], fmt: "JPG", kb: 201 },
-  { title: "ديوان البن — قهوة عربي", title_en: "Diwan coffee — Arabic coffee", category: "إعلانات منتجات", image: "images/diwan.jpg", thumb: "images/thumbs/diwan.webp", palette: ["#140a06", "#392919", "#5e4427", "#8f6836", "#dfba74"], size: [1080, 1350], fmt: "JPG", kb: 76 },
-  { title: "Logitech G", title_en: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp", palette: ["#05060b", "#062d3b", "#0a536c", "#a5e9fa", "#589db3"], size: [1080, 1350], fmt: "JPG", kb: 87 },
-  { title: "إعلان شاورما — ليالي الشام", title_en: "Shawarma ad — Layali Al Sham", category: "إعلانات منتجات", image: "images/shawarma.jpg", ig: "17937123401762554", thumb: "images/thumbs/shawarma.webp", palette: ["#722f08", "#b2662a", "#d4b87e", "#9a4614", "#873b0d"], size: [1000, 1000], fmt: "JPG", kb: 123 },
-  { title: "إعلان بيج شيبس", title_en: "Big Chips ad", category: "إعلانات منتجات", image: "images/chips.jpg", ig: "18034015322048781", thumb: "images/thumbs/chips.webp", palette: ["#157d5f", "#773829", "#2d9879", "#1e8c6d", "#916749"], size: [1000, 1000], fmt: "JPG", kb: 146 }
+  { title: "تجميعة MSI Gaming PC", title_en: "MSI Gaming PC build", category: "إعلانات منتجات", image: "images/msi.jpg", thumb: "images/thumbs/msi.webp", palette: ["#131216", "#c12532", "#441622", "#3a3c4d", "#887181"], size: [1212, 1298], line: "إعلان منتج لتجميعة جيمنج: المواصفات والسعر في نفس التصميم.", line_en: "A gaming build ad: specs and price in the same layout.", feat: true, fmt: "JPG", kb: 281 },
+  { title: "خل التفاح — M.Busto", title_en: "Apple cider vinegar — M.Busto", category: "إعلانات منتجات", image: "images/vinegar.jpg", thumb: "images/thumbs/vinegar.webp", palette: ["#81722c", "#5c691a", "#180e05", "#54290f", "#779e2e"], size: [1145, 1374], line: "إعلان خل تفاح: المنتج مع التفاح والخامات الطبيعية حواليه.", line_en: "An apple cider vinegar ad: the bottle with the fruit around it.", fmt: "JPG", kb: 377 },
+  { title: "زيت جوز الهند — الحواج", title_en: "Coconut oil — El Hawag", category: "إعلانات منتجات", image: "images/coconut.jpg", ig: "18106544219638241", thumb: "images/thumbs/coconut.webp", palette: ["#1b6dba", "#0f4c8e", "#0a122a", "#532a25", "#ece5e8"], size: [1254, 1254], line: "إعلان زيت جوز هند: المنتج مع المكونات وقايمة الفوايد.", line_en: "A coconut oil ad: the product with its ingredients and benefits.", fmt: "JPG", kb: 338 },
+  { title: "هودي Adidas", title_en: "Adidas hoodie", category: "إعلانات منتجات", image: "images/hoodie.jpg", thumb: "images/thumbs/hoodie.webp", palette: ["#030303", "#4f443d", "#a58973", "#7d6655", "#2b221b"], size: [1214, 1296], line: "إعلان هودي: المنتج على منصة بإضاءة استوديو.", line_en: "A hoodie ad: the product on a lit podium.", feat: true, fmt: "JPG", kb: 316 },
+  { title: "سماعات AMD Ryzen RZ-09", title_en: "AMD Ryzen RZ-09 earbuds", category: "إعلانات منتجات", image: "images/earbuds.jpg", ig: "18109515731367450", thumb: "images/thumbs/earbuds.webp", palette: ["#000000", "#393332", "#4c1e0a", "#5a5758", "#af5a28"], size: [1078, 1168], line: "إعلان سماعات: المنتج بإضاءة برتقالي مع المواصفات والسعر.", line_en: "An earbuds ad: the product with its specs and price.", fmt: "JPG", kb: 204 },
+  { title: "كريستيانو رونالدو — الهدف ١٠٠٠", title_en: "Cristiano Ronaldo — 1000 goals", category: "تصاميم رياضية", image: "images/ronaldo.jpg", thumb: "images/thumbs/ronaldo.webp", palette: ["#000000", "#423325", "#947850", "#eabf63", "#6a5137"], size: [1122, 1402], line: "تصميم رياضي بأرقام مسيرة اللاعب مع صورته.", line_en: "A sports design built around the player's career numbers.", fmt: "JPG", kb: 456 },
+  { title: "كريستيانو رونالدو — مانشستر يونايتد", title_en: "Cristiano Ronaldo — Manchester United", category: "تصاميم رياضية", image: "images/ronaldo-united.jpg", ig: "17946736190715097", thumb: "images/thumbs/ronaldo-united.webp", palette: ["#50090a", "#722626", "#382a26", "#540e0c", "#77726a"], size: [1000, 1000], line: "تصميم رياضي عن فترة اللاعب مع مانشستر يونايتد.", line_en: "A sports design on the player's Manchester United years.", fmt: "JPG", kb: 185 },
+  { title: "عسل نوار البرسيم — امتنان", title_en: "Clover honey — Imtinan", category: "إعلانات منتجات", image: "images/honey.jpg", thumb: "images/thumbs/honey.webp", palette: ["#181a02", "#822608", "#d7a767", "#50680f", "#9f7630"], size: [1211, 1299], line: "إعلان عسل: البرطمان مع شمع العسل وقايمة الفوايد.", line_en: "A honey ad: the jar with honeycomb and a benefits list.", fmt: "JPG", kb: 377 },
+  { title: "Adidas Adizero Adios Pro 3", title_en: "Adidas Adizero Adios Pro 3", category: "إعلانات منتجات", image: "images/adizero.jpg", ig: "18152655601558879", thumb: "images/thumbs/adizero.webp", palette: ["#030304", "#d7d6db", "#2f2f33", "#69686e", "#acaab1"], size: [1061, 1182], line: "إعلان حذاء جري: المنتج بمواصفاته وسعره.", line_en: "A running shoe ad: the product with specs and price.", fmt: "JPG", kb: 201 },
+  { title: "ديوان البن — قهوة عربي", title_en: "Diwan coffee — Arabic coffee", category: "إعلانات منتجات", image: "images/diwan.jpg", thumb: "images/thumbs/diwan.webp", palette: ["#140a06", "#392919", "#5e4427", "#8f6836", "#dfba74"], size: [1080, 1350], line: "إعلان قهوة عربي: ستايل هادي وألوان دافية.", line_en: "An Arabic coffee ad in a quiet, warm palette.", fmt: "JPG", kb: 76 },
+  { title: "Logitech G", title_en: "Logitech G", category: "إعلانات منتجات", image: "images/logitech.jpg", thumb: "images/thumbs/logitech.webp", palette: ["#05060b", "#062d3b", "#0a536c", "#a5e9fa", "#589db3"], size: [1080, 1350], line: "إعلان ماوس جيمنج: المنتج بإضاءة زرقا مع مميزاته.", line_en: "A gaming mouse ad: the product lit blue, with its features.", fmt: "JPG", kb: 87 },
+  { title: "إعلان شاورما — ليالي الشام", title_en: "Shawarma ad — Layali Al Sham", category: "إعلانات منتجات", image: "images/shawarma.jpg", ig: "17937123401762554", thumb: "images/thumbs/shawarma.webp", palette: ["#722f08", "#b2662a", "#d4b87e", "#9a4614", "#873b0d"], size: [1000, 1000], line: "إعلان شاورما: الطبق في نص التصميم مع رقم المحل.", line_en: "A shawarma ad: the plate in the middle, with the shop's number.", fmt: "JPG", kb: 123 },
+  { title: "إعلان بيج شيبس", title_en: "Big Chips ad", category: "إعلانات منتجات", image: "images/chips.jpg", ig: "18034015322048781", thumb: "images/thumbs/chips.webp", palette: ["#157d5f", "#773829", "#2d9879", "#1e8c6d", "#916749"], size: [1000, 1000], line: "إعلان شيبس: كيس المنتج بألوان العلامة.", line_en: "A chips ad: the bag in the brand's colours.", fmt: "JPG", kb: 146 }
 ];
 
 // قايمة الأسعار (بالجنيه) — عدّل براحتك، ولو عايز تخفيها خليها []
@@ -422,8 +423,11 @@ function makeCard(p, i) {
   img.loading = "lazy";
   const shot = el("span", { className: "shot" });
   shot.append(img);
+  if (p.feat) card.classList.add("feat");
   const info = el("span", { className: "info" });
-  info.append(el("strong", { textContent: p.title }), el("small", { textContent: p.category }));
+  info.append(el("strong", { textContent: lang === "en" && p.title_en ? p.title_en : p.title }), el("small", { textContent: p.category }));
+  const line = lang === "en" ? (p.line_en || "") : (p.line || "");
+  if (line) info.append(el("span", { className: "line", textContent: line }));
   card.append(shot, info);
   card.dataset.full = p.image || img.src;
   card.onclick = () => openViewer(card);
@@ -439,7 +443,7 @@ function makeCard(p, i) {
     card.style.removeProperty("--rx");
     card.style.removeProperty("--ry");
   });
-  $("grid").append(card);
+  (p.feat && $("gridTop") ? $("gridTop") : $("grid")).append(card);
   cards.push(card);
   return card;
 }
@@ -449,6 +453,7 @@ PROJECTS.forEach(makeCard);
 function layoutGrid() {
   const gap = innerWidth <= 860 ? 12 : 18, row = 8;
   cards.forEach(c => {
+    if (c.parentElement.id === "gridTop") { c.style.gridRowEnd = ""; return; }
     const h = c.getBoundingClientRect().height;
     c.style.gridRowEnd = h > 0 ? "span " + Math.ceil((h + gap) / (row + gap)) : "";
   });
@@ -461,8 +466,9 @@ const GALLERY_FIRST = 9;
 let galleryAll = false;
 function applyGalleryLimit() {
   const btn = $("moreWork");
-  cards.forEach((c, i) => { c.hidden = !galleryAll && i >= GALLERY_FIRST; });
-  if (btn) btn.hidden = galleryAll || cards.length <= GALLERY_FIRST;
+  const rest = cards.filter(c => c.parentElement.id !== "gridTop");
+  rest.forEach((c, i) => { c.hidden = !galleryAll && i >= GALLERY_FIRST; });
+  if (btn) btn.hidden = galleryAll || rest.length <= GALLERY_FIRST;
   layoutGrid();
 }
 if ($("moreWork")) $("moreWork").onclick = () => { galleryAll = true; applyGalleryLimit(); };
@@ -771,6 +777,8 @@ function updateCards() {
     c.querySelector("strong").textContent = titleOf(p);
     c.querySelector("small").textContent = catOf(p);
     c.querySelector("img").alt = titleOf(p);
+    const ln = c.querySelector(".line");
+    if (ln) ln.textContent = lang === "en" ? (p.line_en || p.line || "") : (p.line || "");
   });
   [...$("heroArt").children].forEach((b, i) => b.setAttribute("aria-label", T("view_prefix") + titleOf(PROJECTS[i])));
   if ($("viewer").open) show(current);
