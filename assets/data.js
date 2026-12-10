@@ -124,6 +124,8 @@ const I18N = {
   ep_soon: ["قريباً", "Coming soon"],
   ep5_t: ["الحلقة ٥", "Episode 5"],
   ep5_m: ["الحلقة الجاية بتنزّل قريب", "The next episode is on its way"],
+  ep_list: ["الحلقات", "Episodes"],
+  ep_more: ["المزيد", "More"],
   ep_play: ["تشغيل", "Play"],
   ep_pause: ["إيقاف مؤقت", "Pause"],
   ep_back: ["رجوع ١٠ ثواني", "Back 10 seconds"],

@@ -149,7 +149,7 @@
     <div class="epp-head">
       <div class="epp-title"><h3 id="epvTitle"></h3><span class="epp-dur" id="epvDur"></span></div>
       <div class="epp-head-actions">
-        <div class="epp-menu-wrap">
+        <div class="epp-menu-wrap epp-desk">
           <button type="button" class="epp-btn epp-dl" id="epDlBtn" aria-haspopup="true" aria-expanded="false" aria-label="تحميل الحلقة">تحميل</button>
           <div class="epp-menu" id="epDlMenu" hidden></div>
         </div>
@@ -171,16 +171,24 @@
         <button type="button" class="epp-btn epp-skip" id="epFwd" aria-label="تقديم ١٠ ثواني">+10</button>
         <span class="epp-time" id="epTime">0:00 / 0:00</span>
         <span class="epp-spacer"></span>
-        <div class="epp-menu-wrap">
+        <div class="epp-menu-wrap epp-desk">
           <button type="button" class="epp-btn" id="epSpeedBtn" aria-haspopup="true" aria-expanded="false" aria-label="سرعة التشغيل">1×</button>
           <div class="epp-menu" id="epSpeedMenu" hidden></div>
         </div>
-        <div class="epp-menu-wrap">
+        <div class="epp-menu-wrap epp-desk">
           <button type="button" class="epp-btn" id="epQualBtn" aria-haspopup="true" aria-expanded="false" aria-label="الجودة">576p</button>
           <div class="epp-menu" id="epQualMenu" hidden></div>
         </div>
-        <button type="button" class="epp-btn" id="epFs" aria-label="تكبير الشاشة"></button>
+        <button type="button" class="epp-btn epp-desk" id="epFs" aria-label="تكبير الشاشة"></button>
+        <div class="epp-menu-wrap epp-mob">
+          <button type="button" class="epp-btn epp-more-btn" id="epMoreBtn" aria-haspopup="true" aria-expanded="false" aria-label="المزيد">⋯</button>
+          <div class="epp-menu epp-more" id="epMoreMenu" hidden></div>
+        </div>
       </div>
+    </div>
+    <div class="epp-list" id="epList">
+      <div class="epp-list-head"><span data-i18n="ep_list">الحلقات</span><span class="epp-list-count" id="epListCount"></span></div>
+      <div class="epp-list-body" id="epListBody"></div>
     </div>
   </div>
 </dialog>
@@ -350,6 +358,7 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
   var qualBtn = $("epQualBtn"), qualMenu = $("epQualMenu");
   var dlBtn = $("epDlBtn"), dlMenu = $("epDlMenu");
   var fsBtn = $("epFs"), closeBtn = $("epClose"), backBtn = $("epBack"), fwdBtn = $("epFwd");
+  var moreBtn = $("epMoreBtn"), moreMenu = $("epMoreMenu");
   var SPEEDS = [0.75, 1, 1.25, 1.5, 2];
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
@@ -371,7 +380,8 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
   function labelFor(q) { return q === "480" ? T("ep_q480") : q === "360" ? T("ep_q360") : T("ep_q_src"); }
 
   function closeMenus(except) {
-    [[speedMenu, speedBtn], [qualMenu, qualBtn], [dlMenu, dlBtn]].forEach(function (pair) {
+    [[speedMenu, speedBtn], [qualMenu, qualBtn], [dlMenu, dlBtn], [moreMenu, moreBtn]].forEach(function (pair) {
+      if (!pair[0] || !pair[1]) return;
       if (pair[0] !== except) { pair[0].hidden = true; pair[1].setAttribute("aria-expanded", "false"); }
     });
   }
@@ -466,6 +476,89 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
     });
   }
 
+  function buildList(current) {
+    var body = $("epListBody");
+    if (!body) return;
+    body.textContent = "";
+    var cards = document.querySelectorAll(".ep[data-src]");
+    cards.forEach(function (card) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "epp-row-item" + (card === current ? " on" : "");
+      if (card === current) b.setAttribute("aria-current", "true");
+      var n = document.createElement("span");
+      n.className = "n";
+      var num = ((card.querySelector(".ep-num") || {}).textContent || "").match(/\d+/);
+      n.textContent = num ? num[0] : "";
+      var t = document.createElement("span");
+      t.className = "t";
+      t.textContent = (card.querySelector("strong") || {}).textContent || "";
+      var d = document.createElement("span");
+      d.className = "d";
+      d.textContent = (card.querySelector(".ep-dur") || {}).textContent || "";
+      b.appendChild(n); b.appendChild(t); b.appendChild(d);
+      b.addEventListener("click", function () { if (card !== current) open(card); });
+      body.appendChild(b);
+    });
+    var cnt = $("epListCount");
+    if (cnt) cnt.textContent = locDigits(String(cards.length));
+    var on = body.querySelector(".on");
+    if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  }
+
+  function buildMoreMenu() {
+    if (!moreMenu) return;
+    moreMenu.textContent = "";
+    var group = function (key) {
+      var g = document.createElement("div");
+      g.className = "epp-mgroup";
+      g.textContent = T(key);
+      moreMenu.appendChild(g);
+      var wrap = document.createElement("div");
+      wrap.className = "epp-mchips";
+      moreMenu.appendChild(wrap);
+      return wrap;
+    };
+    var sp = group("ep_speed");
+    SPEEDS.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s + "×";
+      if (Math.abs(vid.playbackRate - s) < 0.001) b.className = "on";
+      b.addEventListener("click", function () {
+        vid.playbackRate = s;
+        speedBtn.textContent = s + "×";
+        closeMenus(null);
+      });
+      sp.appendChild(b);
+    });
+    var qs = group("ep_quality");
+    ["src", "480", "360"].forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = labelFor(q);
+      if (q === quality) b.className = "on";
+      b.addEventListener("click", function () { setQuality(q); closeMenus(null); });
+      qs.appendChild(b);
+    });
+    var ds = group("ep_download");
+    [["src", "576p"], ["480", "480p"], ["360", "360p"]].forEach(function (row) {
+      var a = document.createElement("a");
+      a.href = srcFor(row[0]);
+      a.download = (ep.dl || "DESF-episode") + "-" + row[1] + ".mp4";
+      a.textContent = labelFor(row[0]);
+      ds.appendChild(a);
+    });
+    var extra = document.createElement("div");
+    extra.className = "epp-mchips epp-mchips-last";
+    var fs = document.createElement("button");
+    fs.type = "button";
+    fs.textContent = T("ep_fs");
+    fs.addEventListener("click", function () { closeMenus(null); toggleFs(); });
+    extra.appendChild(fs);
+    moreMenu.appendChild(extra);
+  }
+
   function setQuality(q) {
     if (q === quality) return;
     var t = vid.currentTime, wasPlaying = !vid.paused && !vid.ended;
@@ -514,13 +607,15 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
     backBtn.setAttribute("aria-label", T("ep_back"));
     fwdBtn.setAttribute("aria-label", T("ep_fwd"));
     closeBtn.setAttribute("aria-label", T("ep_close"));
+    if (moreBtn) moreBtn.setAttribute("aria-label", T("ep_more"));
     buildSpeedMenu();
     buildQualMenu();
     buildDlMenu();
     lastState = "";
     vid.setAttribute("src", ep.src);
     vid.load();
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
+    buildList(card);
     paint();
     var p = vid.play(); if (p && p.catch) p.catch(function () {});
   }
@@ -544,6 +639,13 @@ try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
   speedBtn.addEventListener("click", function () { buildSpeedMenu(); toggleMenu(speedMenu, speedBtn); });
   qualBtn.addEventListener("click", function () { buildQualMenu(); toggleMenu(qualMenu, qualBtn); });
   dlBtn.addEventListener("click", function () { buildDlMenu(); toggleMenu(dlMenu, dlBtn); });
+  if (moreBtn) moreBtn.addEventListener("click", function () {
+    buildMoreMenu();
+    var dr = dlg.getBoundingClientRect(), br = moreBtn.getBoundingClientRect();
+    var avail = Math.round(dr.bottom - br.bottom - 16);
+    moreMenu.style.maxHeight = Math.max(190, avail) + "px";
+    toggleMenu(moreMenu, moreBtn);
+  });
 
   seek.addEventListener("pointerdown", function (e) {
     dragging = true;
