@@ -139,6 +139,7 @@ const I18N = {
   aria_hadith: ["حديث من صحيح البخاري وصحيح مسلم", "A hadith from Sahih al-Bukhari and Sahih Muslim"],
   hadith_hint: ["اضغط مطولاً لتثبيت الحديث", "Press and hold to keep the hadith"],
   course_card_t: ["الحلقة ١ لـ ٤ متاحين للمشاهدة", "Episodes 1 to 4 are ready to watch"],
+  course_card_soon: ["الحلقة ٥ بتنزّل قريب، والباقي في السكة.", "Episode 5 is coming soon, and the rest are on the way."],
   course_card_m: ["افتح صفحة الكورس تشوف الحلقات جوه الموقع، بتكبير وتحميل.", "Open the course page to watch the episodes on the site, with fullscreen and download."],
   course_card_cta: ["افتح الكورس", "Open the course"],
   course_page_title: ["DESF | FROM ZERO TO DESIGNER — كورس", "DESF | FROM ZERO TO DESIGNER — Course"],

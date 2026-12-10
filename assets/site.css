@@ -477,6 +477,8 @@ button.ep{cursor:pointer}
 .cc-body{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(20px,3vw,34px)}
 .cc-body strong{font-size:clamp(1.05rem,2vw,1.32rem);font-weight:700;line-height:1.6}
 .cc-body small{color:var(--muted);font-size:.88rem;line-height:1.85;max-width:44ch}
+.cc-soon{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.82rem;line-height:1.7}
+.cc-soon::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .cc-cta{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:10px 20px;font-size:.84rem;font-weight:600}
 .cc-cta::after{content:"←";font-size:1rem;line-height:1}
 html[dir="ltr"] .cc-cta::after{content:"→"}
