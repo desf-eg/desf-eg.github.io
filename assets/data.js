@@ -17,6 +17,8 @@ const I18N = {
   nav_about: ["عني", "About"],
   nav_contact: ["تواصل", "Contact"],
   aria_theme: ["تغيير بين الوضع الفاتح والغامق", "Toggle light and dark mode"],
+  aria_menu: ["القائمة", "Menu"],
+  aria_menu_close: ["إغلاق القائمة", "Close menu"],
   aria_loader: ["جاري تحميل الموقع", "Loading the site"],
   loader_skip: ["دوس في أي مكان للتخطي", "Click anywhere to skip"],
   hero_tag: ["DESF", "DESF"],
