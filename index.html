@@ -138,12 +138,14 @@
       <div><span class="eyebrow" data-i18n="work_eyebrow">معرض الأعمال</span><h2 data-i18n="work_h2">تصاميمي</h2></div>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="btn" id="moreWork" type="button" data-i18n="work_more">شوف الباقي</button></div>
   </section>
 
   <section class="wrap block" id="prices">
     <div class="head reveal"><div><span class="eyebrow" data-i18n="prices_eyebrow">الأسعار</span><h2 data-i18n="prices_h2">اختار اللي يناسبك</h2></div></div>
     <div class="plans reveal" id="plans"></div>
-    <p class="note" data-i18n="prices_note">الأسعار تبدأ من الأرقام دي، والسعر النهائي بيتحدد حسب تفاصيل الشغل.</p>
+    <p class="note note-line" data-i18n="prices_line">بوستر / مطبوعات من 350 ج.م، وكل التصاميم فيها تعديلين.</p>
+    <p class="note" data-i18n="prices_pay">الدفع: ٥٠٪ مقدم، والباقي عند التسليم. فودافون كاش أو إنستاباي.</p>
   </section>
 
   <section class="wrap block" id="process">
@@ -179,9 +181,9 @@
   <section class="wrap block" id="faq">
     <div class="head reveal"><div><span class="eyebrow" data-i18n="faq_eyebrow">أسئلة شائعة</span><h2 data-i18n="faq_h2">قبل ما تطلب</h2></div></div>
     <div class="faq reveal">
-      <details><summary data-i18n="faq1_q">أطلب إزاي؟</summary><p data-i18n="faq1_a">اضغط «اطلب دلوقتي» على الباقة اللي عاجباك، وهتفتحلك محادثة واتساب جاهزة، وبنكمل التفاصيل من هناك.</p></details>
-      <details><summary data-i18n="faq2_q">التعديلات مشمولة؟</summary><p data-i18n="faq2_a">أيوه. البوست والإعلان والبوستر فيهم تعديلين.</p></details>
-      <details><summary data-i18n="faq3_q">الباقة بتتسلم إزاي؟</summary><p data-i18n="faq3_a">باقة ١٢ بوست بتتسلم على دفعات، بستايل متناسق بين كل البوستات.</p></details>
+      <details><summary data-i18n="faq1_q">التسليم بياخد قد إيه؟</summary><p data-i18n="faq1_a">البوست أو إعلان المنتج من ٢ لـ ٣ أيام عمل من أول ما توصلني الصور واللوجو. الهوية البصرية بتاخد أسبوع.</p></details>
+      <details><summary data-i18n="faq2_q">الدفع إزاي؟</summary><p data-i18n="faq2_a">٥٠٪ مقدم، والباقي عند التسليم. فودافون كاش أو إنستاباي.</p></details>
+      <details><summary data-i18n="faq3_q">السعر النهائي بيتحدد إمتى؟</summary><p data-i18n="faq3_a">بعد ما أشوف الفكرة والتفاصيل. السعر بيعتمد على التصميم نفسه، والأرقام اللي فوق بداية.</p></details>
     </div>
   </section>
 
@@ -191,15 +193,9 @@
         <span class="eyebrow" data-i18n="contact_eyebrow">تواصل</span>
         <h2 data-i18n="contact_h2">عندك فكرة؟ يلا ننفذها.</h2>
         <p data-i18n="contact_p">ابعتلي رسالة ونتكلم في التفاصيل.</p>
+        <span class="contact-open" data-i18n="contact_open">متاح لشغل جديد</span>
         <div class="actions" id="social"></div>
       </div>
-      <div class="contact-notes-wrap">
-        <h3 class="contact-notes-h" data-i18n="contact_notes_h">اللي محتاج تعرفه</h3>
-        <ul class="contact-notes">
-          <li data-i18n="contact_n1">الطلب بيبدأ من واتساب: ابعت الفكرة والمقاس، وأرد عليك بالتفاصيل.</li>
-        </ul>
-      </div>
-    </div>
   </section>
   </main>
 
@@ -217,16 +213,7 @@
   <div class="foot-grid">
     <div class="foot-brand">
       <span class="foot-name" data-i18n="footer_name">DESF</span>
-      <p data-i18n="footer_tag">مصمم جرافيك — إعلانات منتجات، هوية بصرية، وسوشيال ميديا.</p>
     </div>
-    <nav class="foot-links" aria-labelledby="footNavH">
-      <h3 id="footNavH" data-i18n="footer_nav">الموقع</h3>
-      <a href="#about" data-i18n="nav_about">عني</a>
-      <a href="#work" data-i18n="nav_work">أعمالي</a>
-      <a href="#prices" data-i18n="nav_prices">الأسعار</a>
-      <a href="course.html" data-i18n="nav_course">الكورس</a>
-      <a href="#contact" data-i18n="nav_contact">تواصل</a>
-    </nav>
     <div class="foot-contact">
       <h3 data-i18n="footer_contact">تواصل</h3>
       <div id="footSocial"></div>
@@ -299,23 +286,19 @@ const PROJECTS = [
 
 // قايمة الأسعار (بالجنيه) — عدّل براحتك، ولو عايز تخفيها خليها []
 const PRICES = [
-  { name: "بوست سوشيال ميديا", name_en: "Social media post", price: 250, unit: "للتصميم", unit_en: "per design", features: ["تصميم واحد", "مقاس مناسب للمنصة", "تعديلين"], features_en: ["One design", "Sized for the platform", "Two revisions"] },
-  { name: "إعلان منتج احترافي", name_en: "Professional product ad", price: 400, unit: "للتصميم", unit_en: "per design", features: ["دمج المنتج في مشهد", "عرض المميزات بأيقونات", "تعديلين"], features_en: ["Product blended into a scene", "Features shown with icons", "Two revisions"] },
-  { name: "باقة ١٢ بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack", tags: ["الأكثر توفيراً", "الأكثر طلباً"], tags_en: ["Best value", "Most requested"], was: 1500, badge: "خصم ٢٠٪", badge_en: "20% off", per: "حوالي ١٠٠ جنيه للبوست", per_en: "About 100 EGP per post", features: ["١٢ بوست بستايل متناسق", "تسليم على دفعات", "وفّر ٣٠٠ ج"], features_en: ["12 posts in a consistent style", "Delivery in batches", "Save 300 EGP"] },
-  { name: "هوية بصرية", name_en: "Brand identity", price: 1200, unit: "للمشروع", unit_en: "per project", features: ["لوجو", "ألوان وخطوط", "دليل استخدام مختصر"], features_en: ["Logo", "Colors and type", "Short usage guide"] },
-  { name: "بوستر / مطبوعات", name_en: "Poster / print", price: 350, unit: "للتصميم", unit_en: "per design", features: ["مقاس حسب الطلب", "ملف جاهز للطباعة", "تعديلين"], features_en: ["Custom size", "Print-ready file", "Two revisions"] }
+  { name: "بوست سوشيال ميديا", name_en: "Social media post", price: 250, unit: "للتصميم", unit_en: "per design",
+    features: ["تصميم واحد", "مقاس مناسب للمنصة"], features_en: ["One design", "Sized for the platform"],
+    pack: { name: "باقة ١٢ بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack",
+      was: 1500, badge: "خصم ٢٠٪", badge_en: "20% off", per: "حوالي ١٠٠ جنيه للبوست", per_en: "About 100 EGP per post",
+      tags: ["الأكثر توفيراً", "الأكثر طلباً"], tags_en: ["Best value", "Most requested"],
+      features: ["١٢ بوست بستايل متناسق", "تسليم على دفعات"], features_en: ["12 posts in a consistent style", "Delivery in batches"] } },
+  { name: "إعلان منتج احترافي", name_en: "Professional product ad", price: 400, unit: "للتصميم", unit_en: "per design",
+    features: ["دمج المنتج في مشهد", "عرض المميزات بأيقونات"], features_en: ["Product blended into a scene", "Features shown with icons"] },
+  { name: "هوية بصرية", name_en: "Brand identity", price: 1200, unit: "للمشروع", unit_en: "per project",
+    features: ["لوجو", "ألوان وخطوط", "دليل استخدام مختصر"], features_en: ["Logo", "Colors and type", "Short usage guide"] }
 ];
 
 
-
-// الكلام اللي في الشريط المتحرك
-const MARQUEE = [
-  ["إعلانات منتجات", "Product ads"],
-  ["هوية بصرية", "Brand identity"],
-  ["سوشيال ميديا", "Social media"],
-  ["تصاميم رياضية", "Sports designs"],
-  ["بوسترات", "Posters"]
-];
 
 /* ============================================================ */
 
@@ -419,16 +402,6 @@ function placeholder(i) {
 document.documentElement.classList.add("js");
 
 // الشريط المتحرك
-function buildMarquee() {
-  if (!$("track")) return;
-  $("track").textContent = "";
-  for (let g = 0; g < 2; g++) {
-    const group = el("div", { className: "group" });
-    for (let r = 0; r < 3; r++) MARQUEE.forEach(m => group.append(el("span", { textContent: m[lang === "en" ? 1 : 0] })));
-    $("track").append(group);
-  }
-}
-buildMarquee();
 
 // صورة بنسخة صغيرة، ولو مش موجودة يجرب الأصلية وبعدها شكل مؤقت
 function picture(p, i) {
@@ -481,6 +454,18 @@ function layoutGrid() {
 }
 const watchCard = c => { const im = c.querySelector("img"); if (im) im.addEventListener("load", layoutGrid); };
 cards.forEach(watchCard);
+
+// المعرض: أول ٩ تصاميم، والباقي بزرار واحد
+const GALLERY_FIRST = 9;
+let galleryAll = false;
+function applyGalleryLimit() {
+  const btn = $("moreWork");
+  cards.forEach((c, i) => { c.hidden = !galleryAll && i >= GALLERY_FIRST; });
+  if (btn) btn.hidden = galleryAll || cards.length <= GALLERY_FIRST;
+  layoutGrid();
+}
+if ($("moreWork")) $("moreWork").onclick = () => { galleryAll = true; applyGalleryLimit(); };
+applyGalleryLimit();
 addEventListener("resize", layoutGrid, { passive: true });
 addEventListener("load", layoutGrid);
 
@@ -597,25 +582,42 @@ PROJECTS.slice(0, 1).forEach((p, i) => {
 function buildPlans() {
   $("plans").textContent = "";
   PRICES.forEach(p => {
-    const tags = (lang === "en" ? p.tags_en : p.tags) || [];
-    const tag = tags.length;
-    const plan = el("article", { className: "plan" + (tag ? " featured" : "") });
-    if (tag) { const pills = el("div", { className: "pills" }); tags.forEach(t => pills.append(el("span", { className: "pill", textContent: t }))); plan.append(pills); }
+    const plan = el("article", { className: "plan" + (p.pack ? " featured" : "") });
+    if (p.pack) {
+      const pills = el("div", { className: "pills" });
+      (lang === "en" ? p.pack.tags_en : p.pack.tags).forEach(t => pills.append(el("span", { className: "pill", textContent: t })));
+      plan.append(pills);
+    }
     const price = el("p", { className: "price" });
     price.append(T("from"));
-    if (p.was) price.append(el("s", { textContent: p.was.toLocaleString("en") }));
     price.append(el("strong", { textContent: p.price.toLocaleString("en") }), T("egp"));
-    if (p.badge) price.append(el("span", { className: "disc", textContent: lang === "en" ? p.badge_en : p.badge }));
+    plan.append(el("h3", { textContent: lang === "en" ? p.name_en : p.name }), price, el("small", { textContent: lang === "en" ? p.unit_en : p.unit }));
     const list = el("ul");
     (lang === "en" ? p.features_en : p.features).forEach(f => list.append(el("li", { textContent: f })));
+    plan.append(list);
+    if (p.pack) {
+      const pk = p.pack;
+      const box = el("div", { className: "plan-pack" });
+      const head = el("div", { className: "pp-head" });
+      head.append(el("strong", { className: "pp-h", textContent: lang === "en" ? pk.name_en : pk.name }));
+      if (pk.badge) head.append(el("span", { className: "disc", textContent: lang === "en" ? pk.badge_en : pk.badge }));
+      box.append(head);
+      const pp = el("p", { className: "pp-price" });
+      pp.append(el("span", { textContent: T("from") }));
+      pp.append(el("strong", { textContent: pk.price.toLocaleString("en") }));
+      pp.append(el("span", { textContent: T("egp") }));
+      if (pk.was) pp.append(el("s", { textContent: T("was_lbl") + " " + pk.was.toLocaleString("en") }));
+      box.append(pp, el("small", { textContent: (lang === "en" ? pk.unit_en : pk.unit) + (lang === "en" ? ", " : "، ") + (lang === "en" ? pk.per_en : pk.per) }));
+      const pl = el("ul", { className: "pp-feats" });
+      (lang === "en" ? pk.features_en : pk.features).forEach(f => pl.append(el("li", { textContent: f })));
+      box.append(pl);
+      plan.append(box);
+    }
     const order = el("a", { className: "btn", textContent: T("order_now"), target: "_blank", rel: "noopener" });
     order.href = CONTACT.whatsapp
       ? CONTACT.whatsapp + "?text=" + encodeURIComponent(T("order_msg") + (lang === "en" ? p.name_en : p.name))
       : CONTACT.instagram || "#contact";
-    plan.append(el("h3", { textContent: lang === "en" ? p.name_en : p.name }), price, el("small", { textContent: lang === "en" ? p.unit_en : p.unit }));
-    const per = lang === "en" ? p.per_en : p.per;
-    if (per) plan.append(el("p", { className: "per", textContent: per }));
-    plan.append(list, order);
+    plan.append(order);
     $("plans").append(plan);
   });
   if (!PRICES.length) {
@@ -791,7 +793,6 @@ function applyLang(l, save) {
   document.querySelectorAll("[data-i18n-aria]").forEach(n => { if (I18N[n.dataset.i18nAria]) n.setAttribute("aria-label", T(n.dataset.i18nAria)); });
   $("lang").textContent = en ? "عربي" : "EN";
   $("lang").setAttribute("aria-label", en ? "التبديل إلى العربية" : "Switch to English");
-  buildMarquee();
   updateCards();
   buildPlans();
   buildAboutFacts();
@@ -839,7 +840,7 @@ function syncAddPosts(data) {
   });
   if (added) {
     updateCards();
-    layoutGrid();
+    applyGalleryLimit();
   }
   return added;
 }

@@ -1,11 +1,11 @@
 (function () {
   var D = document, R = D.documentElement;
   var PAIRS = [
-    { b: "images/ba/25-vinegar-before.jpg", a: "images/ba/31-vinegar-final.jpg", ar: "خل التفاح — M.Busto", en: "Apple cider vinegar — M.Busto" },
-    { b: "images/ba/23-coconut-before.jpg", a: "images/ba/33-coconut-final.jpg", ar: "زيت جوز الهند — الحواج", en: "Coconut oil — El Hawag" },
-    { b: "images/ba/21-adidas-before.jpg", a: "images/ba/29-adidas-final.jpg", ar: "حذاء أديداس Adizero Adios Pro 3", en: "Adidas Adizero Adios Pro 3",
+    { b: "images/ba/25-vinegar-before-540.webp", as: "images/ba/31-vinegar-final-540.webp", a: "images/ba/31-vinegar-final-800.webp", ar: "خل التفاح — M.Busto", en: "Apple cider vinegar — M.Busto" },
+    { b: "images/ba/23-coconut-before-540.webp", as: "images/ba/33-coconut-final-540.webp", a: "images/ba/33-coconut-final-800.webp", ar: "زيت جوز الهند — الحواج", en: "Coconut oil — El Hawag" },
+    { b: "images/ba/21-adidas-before-540.webp", as: "images/ba/29-adidas-final-540.webp", a: "images/ba/29-adidas-final-800.webp", ar: "حذاء أديداس Adizero Adios Pro 3", en: "Adidas Adizero Adios Pro 3",
       noteAr: "تصميم مفاهيمي من عندي، مش إعلان رسمي من أديداس.", noteEn: "My own concept design, not an official Adidas ad." },
-    { b: "images/ba/27-rolex-before.jpg", a: "images/ba/32-rolex-final.jpg", ar: "ساعة رولكس", en: "Rolex watch",
+    { b: "images/ba/27-rolex-before-540.webp", as: "images/ba/32-rolex-final-540.webp", a: "images/ba/32-rolex-final-800.webp", ar: "ساعة رولكس", en: "Rolex watch",
       noteAr: "تصميم مفاهيمي من عندي، مش إعلان رسمي من رولكس.", noteEn: "My own concept design, not an official Rolex ad." }
   ];
   var TXT = {
@@ -117,10 +117,11 @@
       var n = D.createElement("h3"); n.textContent = l === "en" ? p.en : p.ar; top.appendChild(n);
       c.appendChild(top);
       var pr = D.createElement("div"); pr.className = "ba-pair";
-      [[p.b, t.before], [p.a, t.after]].forEach(function (x) {
+      [[p.b, t.before, null], [p.a, t.after, p.as]].forEach(function (x) {
         var f = D.createElement("figure"), w = D.createElement("div"), i = D.createElement("img");
         w.className = "ba-img";
         i.src = x[0]; i.loading = "lazy"; i.alt = (l === "en" ? p.en : p.ar) + " - " + x[1];
+        if (x[2]) { i.srcset = x[2] + " 540w, " + x[0] + " 800w"; i.sizes = "(max-width:900px) 45vw, 266px"; }
         var cap = D.createElement("figcaption"); cap.textContent = x[1];
         w.appendChild(i); f.appendChild(w);
         if (x[1] === t.after) { w.tabIndex = 0; w.setAttribute("role", "button"); w.setAttribute("aria-label", (l === "en" ? p.en : p.ar)); w.addEventListener("click", function () { openLb(p); }); w.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openLb(p); } }); } f.appendChild(cap); pr.appendChild(f);
