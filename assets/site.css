@@ -549,3 +549,24 @@ html[dir="ltr"] .cc-cta::after{content:"→"}
 @media (max-width:600px){
   .hero h1{font-size:clamp(2.7rem,9.4vw,3.5rem);line-height:1.26;max-width:13ch;text-wrap:balance}
 }
+
+/* شاشات ضيقة جداً (250–360px): ناف بار وخطوط على قد الشاشة */
+@media (max-width:360px){
+  .wrap{width:min(1180px,100% - 24px)}
+  header nav{height:62px;gap:8px}
+  .links{gap:4px;font-size:.62rem}
+  .lang{height:28px;padding:0 6px;font-size:.64rem}
+  .theme{width:28px;height:28px}
+  .logo .lmark{width:20px;height:20px;margin-inline-end:0}
+  .hero{padding:92px 0 52px}
+  .hero .wrap{gap:24px}
+  .hero h1{font-size:clamp(1.8rem,10.5vw,2.7rem);line-height:1.32;max-width:none}
+  .hero .lead{font-size:.95rem;margin:16px 0 24px;max-width:none}
+  .hero-art{max-width:100%;justify-self:stretch}
+  .actions{gap:9px}
+  .btn{padding:12px 18px;font-size:.86rem}
+  .sec-head h2, .head h2{font-size:clamp(1.5rem,7.4vw,2rem)}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .steps li{padding:18px 16px}
+  .hero-art::before{inset:10% 0 -8% 0}
+}
