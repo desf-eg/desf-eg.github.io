@@ -602,10 +602,13 @@ $("vImg").draggable = false;
 PROJECTS.slice(0, 1).forEach((p, i) => {
   const b = el("button", { type: "button", className: "hero-shot" });
   b.setAttribute("aria-label", T("view_prefix") + titleOf(p));
-  const hi = el("img", { alt: p.title });
+  const hi = el("img", { alt: p.title, loading: "eager", decoding: "async" });
   if (p.size) { hi.width = p.size[0]; hi.height = p.size[1]; }
-  hi.onerror = () => { if (p.thumb) hi.src = p.thumb; };
-  hi.src = p.image || p.thumb;
+  hi.setAttribute("fetchpriority", "high");
+  hi.sizes = "(max-width:900px) 92vw, 520px";
+  hi.srcset = "images/hero-msi-720.webp 720w, images/hero-msi-1040.webp 1040w";
+  hi.onerror = () => { hi.removeAttribute("srcset"); hi.src = p.image || p.thumb; };
+  hi.src = "images/hero-msi-1040.webp";
   b.append(hi);
   b.onclick = () => {
     $("filters").children[0].click();
