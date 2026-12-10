@@ -12,41 +12,7 @@
     ar: { desc: "تصميم إعلاني نهائي بعد تعديل الصورة الأصلية.", pal: "ألوان التصميم", close: "إغلاق", eye: "قبل وبعد", h2: "من الصورة العادية للتصميم", before: "قبل", after: "بعد", alt: "تصميم" },
     en: { desc: "Final ad design, made from the original photo.", pal: "Design colors", close: "Close", eye: "Before & after", h2: "From plain photo to final design", before: "Before", after: "After", alt: "Design" }
   };
-  var css = D.createElement("style");
-  css.textContent =
-    ".ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}" +
-    ".ba-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}" +
-    ".ba-card .ba-pair figure+figure .ba-img{cursor:zoom-in}" +
-    ".ba-lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s}" +
-    ".ba-lb.on{opacity:1;pointer-events:auto}" +
-    ".ba-lb-box{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:14px 14px 20px;transform:scale(.94);transition:transform .3s var(--ease)}" +
-    ".ba-lb.on .ba-lb-box{transform:none}" +
-    ".ba-lb-box img{width:100%;max-height:50vh;object-fit:contain;display:block;border-radius:14px;background:color-mix(in srgb,var(--text) 6%,var(--surface))}" +
-    ".ba-lb-x{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2;line-height:1}" +
-    ".ba-lb-info{padding:14px 6px 0;display:flex;flex-direction:column;gap:8px}" +
-    ".ba-lb-info h4{margin:0;font-size:1.15rem}.ba-lb-info p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}" +
-    ".ba-lb-info small{font-size:.76rem;color:var(--muted);font-weight:600}" +
-    ".ba-sw{display:flex;gap:12px;flex-wrap:wrap}.ba-sw span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.68rem;color:var(--muted);direction:ltr}" +
-    ".ba-sw i{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:block}" +
-    ".ba-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 18px 44px rgba(0,0,0,.28)}" +
-    ".ba-top{display:flex;align-items:center;justify-content:space-between;gap:10px}" +
-    ".ba-card h3{font-size:1.02rem;font-weight:700;margin:0}" +
-    ".ba-tag{font-size:.68rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}" +
-    ".ba-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
-    ".ba-pair figure{margin:0;display:flex;flex-direction:column;gap:8px}" +
-    ".ba-img{border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:color-mix(in srgb,var(--text) 6%,var(--surface))}" +
-    ".ba-pair img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s var(--ease)}" +
-    ".ba-card:hover .ba-pair img{transform:scale(1.03)}" +
-    ".ba-pair figcaption{text-align:center;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--muted)}" +
-    ".ba-pair figure+figure figcaption{color:var(--accent)}" +
-    ".ba-pair figure+figure .ba-img{box-shadow:0 0 0 1.5px var(--accent)}" +
-    ".ba-arrow{position:absolute;top:calc(50% - 22px);left:50%;translate:-50% -50%;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:1.05rem;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:2}" +
-    "html[dir=rtl] .ba-arrow span{display:inline-block;transform:scaleX(-1)}" +
-    ".ba-note{font-size:.76rem;color:var(--muted);line-height:1.6;margin:0;padding-top:10px;border-top:1px dashed var(--line)}" +
-    ".hadith{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}" +
-    ".hadith-hint{font-size:.7rem;color:var(--muted);opacity:.7}" +
-    "@media(max-width:900px){.ba-grid{grid-template-columns:1fr}}";
-  D.head.appendChild(css);
+  // ستايل قسم قبل/بعد بقى في assets/site.css
 
   var lb = null;
   function palette(img, cb) {

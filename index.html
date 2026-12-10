@@ -23,8 +23,7 @@
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "بوست سوشيال ميديا"}, "price": "250", "priceCurrency": "EGP"},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "إعلان منتج احترافي"}, "price": "400", "priceCurrency": "EGP"},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "باقة ١٢ بوست"}, "price": "1200", "priceCurrency": "EGP"},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "هوية بصرية"}, "price": "1200", "priceCurrency": "EGP"},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "بوستر / مطبوعات"}, "price": "350", "priceCurrency": "EGP"}
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "هوية بصرية"}, "price": "1200", "priceCurrency": "EGP"}
   ]
 }
 </script>
@@ -193,7 +192,6 @@
         <div class="actions" id="social"></div>
       </div>
   </section>
-  </main>
 
   <section class="wrap block course" id="course">
     <div class="reveal course-head">
@@ -222,9 +220,10 @@
       <p class="hadith-text" id="hText" dir="rtl"></p>
       <cite class="hadith-src" id="hSrc"></cite>
     </div>
-    <small class="hadith-hint" data-i18n="hadith_hint">اضغط مطولاً لتثبيت الحديث</small>
+    <button class="hadith-hint" id="hadithPause" type="button" aria-pressed="false" data-i18n="hadith_hint">اضغط مطولاً لتثبيت الحديث</button>
   </div>
 </section>
+</main>
 
 <footer class="wrap">
   <div class="foot-grid">
@@ -391,14 +390,23 @@ function startHadith(){
   renderHadith();
   startHadith();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHadith); else setTimeout(measureHadith, 900);
-  let touchResume = 0;
-  const pause = () => { hadithPaused = true; };
-  const resume = () => { hadithPaused = false; };
+  // التثبيت: ضغط مطوّل باللمس/الماوس، أو زرار بيفضل مثبّت لحد ما تدوس تاني (وبيشتغل بالكيبورد)
+  let locked = false;
+  const pause = () => { if (!locked) hadithPaused = true; };
+  const resume = () => { if (!locked) hadithPaused = false; };
   sec.addEventListener("pointerdown", pause);
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => sec.addEventListener(ev, resume));
   sec.addEventListener("contextmenu", e => e.preventDefault());
   sec.addEventListener("focusin", pause);
   sec.addEventListener("focusout", resume);
+  const btn = $("hadithPause");
+  if (btn) btn.addEventListener("click", () => {
+    locked = !locked;
+    hadithPaused = locked;
+    btn.setAttribute("aria-pressed", locked ? "true" : "false");
+    btn.dataset.i18n = locked ? "hadith_resume" : "hadith_hint";
+    btn.textContent = T(locked ? "hadith_resume" : "hadith_hint");
+  });
 })();
 
 const CAT_EN = { "إعلانات منتجات": "Product ads", "تصاميم رياضية": "Sports designs" };
@@ -429,7 +437,11 @@ document.documentElement.classList.add("js");
 function picture(p, i) {
   const img = el("img", { alt: p.title });
   const options = [p.thumb, p.image, placeholder(i)].filter(Boolean);
-  img.onerror = () => options.length && (img.src = options.shift());
+  img.onerror = () => { img.removeAttribute("srcset"); options.length && (img.src = options.shift()); };
+  if (p.thumb) {
+    img.srcset = p.thumb.replace(/\.webp$/, "-360.webp") + " 360w, " + p.thumb + " 720w";
+    img.sizes = p.feat ? "(max-width:860px) 92vw, 560px" : "(max-width:860px) 45vw, 380px";
+  }
   img.src = options.shift();
   return img;
 }
@@ -445,7 +457,7 @@ function makeCard(p, i) {
   shot.append(img);
   if (p.feat) card.classList.add("feat");
   const info = el("span", { className: "info" });
-  info.append(el("strong", { textContent: lang === "en" && p.title_en ? p.title_en : p.title }), el("small", { textContent: p.category }));
+  info.append(el("strong", { textContent: lang === "en" && p.title_en ? p.title_en : p.title }));
   const line = lang === "en" ? (p.line_en || "") : (p.line || "");
   if (line) info.append(el("span", { className: "line", textContent: line }));
   card.append(shot, info);
@@ -697,8 +709,7 @@ function buildSocial() {
   $("social").textContent = "";
   const labels = { instagram: T("c_instagram"), whatsapp: T("c_whatsapp"), behance: "Behance", email: T("c_email") };
   Object.entries(CONTACT)
-    .filter(([, value]) => value)
-    .sort(([a], [b]) => (a === "whatsapp" ? -1 : b === "whatsapp" ? 1 : 0))
+    .filter(([key, value]) => value && (key === "whatsapp" || key === "email"))   // زرار واحد في كارت التواصل: واتساب
     .forEach(([key, value]) => {
       const a = el("a", { className: "btn" + (key === "whatsapp" ? " primary-cta" : ""), textContent: labels[key] + " ↗" });
       a.href = key === "email" ? "mailto:" + value : value;
@@ -756,12 +767,12 @@ $("theme").onclick = () => {
 // شاشة التحميل: الموقع بيفتح لما الأنيميشن يخلص والصور تحمّل
 (() => {
   const root = document.documentElement;
-  const MIN = calm ? 600 : 3600;   // أقل مدة للتحميل (بالمللي ثانية)
-  const MAX = 8000;                // لو النت بطيء مش هيستنى أكتر من كده
+  const MIN = calm ? 250 : 1000;   // أقل مدة للتحميل (بالمللي ثانية)
+  const MAX = 4000;                // لو النت بطيء مش هيستنى أكتر من كده
   if (!root.classList.contains("loading")) return $("loader").remove();
   let skipped = false;
   $("loader").addEventListener("click", () => skipped = true);
-  const sources = PROJECTS.map(p => p.thumb || p.image).filter(Boolean);
+  const sources = [PROJECTS[0] && (PROJECTS[0].thumb || PROJECTS[0].image)].filter(Boolean);   // صورة الواجهة بس، مش كل صور المعرض
   let done = 0;
   sources.forEach(src => {
     const img = new Image();
@@ -784,7 +795,7 @@ $("theme").onclick = () => {
         loader.addEventListener("animationend", e => { if (e.target === loader) loader.remove(); });
       } else loader.remove();
       root.classList.remove("loading");
-    }, skipped ? 0 : 250);
+    }, skipped ? 0 : 120);
   })();
 })();
 
@@ -795,7 +806,6 @@ function updateCards() {
   cards.forEach((c, i) => {
     const p = PROJECTS[i];
     c.querySelector("strong").textContent = titleOf(p);
-    c.querySelector("small").textContent = catOf(p);
     c.querySelector("img").alt = titleOf(p);
     const ln = c.querySelector(".line");
     if (ln) ln.textContent = lang === "en" ? (p.line_en || p.line || "") : (p.line || "");

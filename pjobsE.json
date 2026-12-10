@@ -1,6 +1,0 @@
-[
- {"name":"p1-playing-ar","fast":true,"steps":["play:"],"el":"#epPlayer"},
- {"name":"p7-mobile","width":390,"height":844,"dsf":2,"fast":true,"steps":["play:"],"el":"#epPlayer"},
- {"name":"p7c-mobile-menu","width":390,"height":844,"dsf":2,"fast":true,"steps":["play:","click:#epDlBtn"],"el":"#epPlayer"},
- {"name":"p6-en","lang":"en","fast":true,"steps":["play:","click:#epSpeedBtn"],"el":"#epPlayer"}
-]
