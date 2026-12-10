@@ -577,5 +577,5 @@ html[dir="ltr"] .cc-cta::after{content:"→"}
   .steps{grid-template-columns:1fr;gap:12px}
   .steps li{padding:18px 16px}
   .hero-art::before{inset:10% 0 -8% 0}
-  .info .line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .info .line{display:none}
 }
