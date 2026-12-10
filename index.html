@@ -238,6 +238,11 @@
   </div>
   <div class="foot-base">
     <span>© <span id="year"></span> <span data-i18n="footer_name">DESF</span></span>
+    <span class="foot-visits" id="visits" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 12S5.6 5.8 12 5.8 21.8 12 21.8 12 18.4 18.2 12 18.2 2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>
+      <b id="visitsCount">0</b>
+      <span data-i18n="stat_visits">زيارة للموقع</span>
+    </span>
     <a href="#top" data-i18n="footer_top">ارجع لفوق ↑</a>
   </div>
 </footer>
@@ -900,6 +905,39 @@ if (menuBtn) {
   document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("resize", () => { if (innerWidth > 860) setMenu(false); }, { passive: true });
 }
+// عداد الزيارات: 640 إجمالي زيارات الموقع القديم (رقم سيف)، وبيتزاد عليها زيارات الموقع الجديد الحقيقية
+// زيارة واحدة لكل جلسة، والتجربة على جهازك مش بتتحسب
+const VISITS = { start: 640, namespace: "saifdesigns-so00ofa", key: "portfolio-visits-v2" };
+async function countVisit() {
+  const live = location.protocol.startsWith("http") && !["localhost", "127.0.0.1"].includes(location.hostname);
+  let counted = false;
+  try { counted = sessionStorage.getItem("counted"); } catch {}
+  const action = live && !counted ? "hit" : "get";
+  try {
+    const res = await fetch(`https://abacus.jasoncameron.dev/${action}/${VISITS.namespace}/${VISITS.key}`, { cache: "no-store" });
+    let value = null;
+    if (res.ok) value = (await res.json()).value;
+    else if (!(action === "get" && res.status === 404)) return;
+    if (!Number.isFinite(value)) return;
+    if (action === "hit") try { sessionStorage.setItem("counted", "1"); } catch {}
+    const total = VISITS.start + value;
+    const node = $("visitsCount"), box = $("visits");
+    if (!node || !box) return;
+    node.dataset.target = String(total);
+    node.textContent = "0";
+    box.hidden = false;
+    playVisits();
+  } catch {}   // لو الخدمة مش متاحة العداد بيفضل مخفي (مفيش أرقام مزوّقة)
+}
+function playVisits() {
+  const node = $("visitsCount");
+  if (!node) return;
+  const target = Number(node.dataset.target);
+  if (!Number.isFinite(target)) return;
+  node.textContent = target.toLocaleString("en");   // الرقم النهائي على طول، من غير عد تنازلي من الصفر
+}
+countVisit();
+
 $("lang").onclick = () => applyLang(lang === "ar" ? "en" : "ar", true);
 try { if (localStorage.getItem("lang") === "en") applyLang("en"); } catch {}
 </script>
