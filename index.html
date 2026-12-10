@@ -111,9 +111,12 @@
   </section>
 
   <section class="wrap block about" id="about">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="about_eyebrow">عني</span>
-      <h2 data-i18n="about_h2">أنا سيف، ببدأ من الفكرة قبل الشكل.</h2>
+    <div class="about-grid reveal">
+      <div class="about-lead">
+        <span class="eyebrow" data-i18n="about_eyebrow">عني</span>
+        <h2 data-i18n="about_h2">أنا سيف، ببدأ من الفكرة قبل الشكل.</h2>
+      </div>
+      <div class="about-body">
       <p data-i18n="about_p">مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب.</p>
       <div class="sig">
         <span class="sig-mark" aria-hidden="true" data-i18n="sig_mark">س</span>
@@ -122,23 +125,17 @@
           <small data-i18n="sig_role">مصمم جرافيك — إعلانات منتجات، هوية بصرية وسوشيال ميديا</small>
         </div>
       </div>
-      <ul class="about-facts" id="aboutFacts"></ul>
       <div class="about-cta">
-        <a class="btn primary" href="#work" data-i18n="about_cta_work">شوف الشغل</a>
-        <a class="btn" id="aboutWa" target="_blank" rel="noopener" data-i18n="about_cta_order">اطلب تصميم على واتساب</a>
+        <a class="btn primary" id="aboutWa" target="_blank" rel="noopener" data-i18n="about_cta_order">اطلب تصميم على واتساب</a>
+        <a class="hero-link" href="#work" data-i18n="about_cta_work">شوف الشغل</a>
+      </div>
       </div>
     </div>
-    <ul class="services reveal">
-      <li><em>01</em><div><h3 data-i18n="svc1_h">الهوية البصرية</h3><p data-i18n="svc1_p">لوجو وألوان وخطوط تعبّر عن البراند.</p></div></li>
-      <li><em>02</em><div><h3 data-i18n="svc2_h">تصاميم السوشيال ميديا</h3><p data-i18n="svc2_p">بوستات وستوريز بشكل متناسق.</p></div></li>
-      <li><em>03</em><div><h3 data-i18n="svc3_h">إعلانات المنتجات</h3><p data-i18n="svc3_p">تصاميم تبرز المنتج ومميزاته وتلفت النظر.</p></div></li>
-    </ul>
   </section>
 
   <section class="wrap block" id="work">
     <div class="head reveal">
       <div><span class="eyebrow" data-i18n="work_eyebrow">معرض الأعمال</span><h2 data-i18n="work_h2">تصاميمي</h2></div>
-      <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -487,27 +484,6 @@ cards.forEach(watchCard);
 addEventListener("resize", layoutGrid, { passive: true });
 addEventListener("load", layoutGrid);
 
-// الفلاتر
-let cats = [...new Set(PROJECTS.map(p => p.category))];
-function buildFilters() {
-  $("filters").textContent = "";
-  [T("all"), ...cats.map(c => lang === "en" ? (CAT_EN[c] || c) : c)].forEach((name, i) => {
-    const b = el("button", { textContent: name, type: "button" });
-    b.setAttribute("aria-pressed", i === 0);
-    b.onclick = () => {
-      [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", x === b));
-      cards.forEach(c => {
-        c.hidden = i !== 0 && c.dataset.category !== cats[i - 1];
-        c.classList.remove("reveal", "in", "pop");
-        if (!c.hidden) { void c.offsetWidth; c.classList.add("pop"); }
-      });
-      layoutGrid();
-    };
-    $("filters").append(b);
-  });
-}
-buildFilters();
-
 // عرض الصورة بحجم كبير
 let current = 0;
 const visible = () => cards.filter(c => !c.hidden);
@@ -611,7 +587,6 @@ PROJECTS.slice(0, 1).forEach((p, i) => {
   hi.src = "images/hero-msi-1040.webp";
   b.append(hi);
   b.onclick = () => {
-    $("filters").children[0].click();
     openViewer(cards[i]);
   };
   $("heroArt").append(b);
@@ -681,15 +656,6 @@ $("viewer").addEventListener("keydown", e => {
 
 // أرقام قسم «عني» — كلها محسوبة من بيانات الموقع نفسها
 function buildAboutFacts() {
-  const box = $("aboutFacts");
-  if (!box) return;
-  box.textContent = "";
-  const facts = [["fact1_h", "fact1_p"], ["fact2_h", "fact2_p"], ["fact3_h", "fact3_p"]];
-  facts.forEach(([h, p]) => {
-    const li = el("li");
-    li.append(el("strong", { textContent: T(h) }), el("span", { textContent: T(p) }));
-    box.append(li);
-  });
   const wa = $("aboutWa");
   if (wa) wa.href = CONTACT.whatsapp
     ? CONTACT.whatsapp + "?text=" + encodeURIComponent(T("about_msg"))
@@ -826,7 +792,6 @@ function applyLang(l, save) {
   $("lang").textContent = en ? "عربي" : "EN";
   $("lang").setAttribute("aria-label", en ? "التبديل إلى العربية" : "Switch to English");
   buildMarquee();
-  buildFilters();
   updateCards();
   buildPlans();
   buildAboutFacts();
@@ -873,10 +838,6 @@ function syncAddPosts(data) {
     added++;
   });
   if (added) {
-    const prev = new Set(cats);
-    cats = [...new Set(PROJECTS.map(p => p.category))];
-    if (cats.some(c => !prev.has(c))) buildFilters();
-    else { const pressed = [...$("filters").children].findIndex(b => b.getAttribute("aria-pressed") === "true"); if (pressed > 0) $("filters").children[pressed].click(); }
     updateCards();
     layoutGrid();
   }
