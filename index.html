@@ -96,7 +96,6 @@
       <a href="#contact" class="hide" data-i18n="nav_contact">تواصل</a>
       <span class="nav-tools">
         <button class="lang" id="lang" aria-label="Switch to English">EN</button>
-        <button class="theme" id="theme" data-i18n-aria="aria_theme" aria-label="تغيير بين الوضع الفاتح والغامق"></button>
       </span>
     </div>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="aria_menu" aria-label="القائمة"><span></span><span></span><span></span></button>
@@ -113,6 +112,7 @@
         <span class="word" style="--i:1"><span data-i18n="h1_1">بسيطة،</span></span>
         <span class="word hl" style="--i:2"><span data-i18n="h1_2">تأثيرها</span></span>
         <span class="word hl" style="--i:3"><span data-i18n="h1_3">كبير.</span></span>
+        <span class="hero-chip" aria-hidden="true"><img src="images/thumbs/msi-360.webp" alt="" width="360" height="386" decoding="async"></span>
       </h1>
       <p class="lead fade" style="--d:.7s" data-i18n="hero_lead">بحوّل الأفكار لشكل بصري نضيف ومريح للعين، من غير زحمة.</p>
       <div class="actions fade" style="--d:.9s">
@@ -127,7 +127,7 @@
   <section class="wrap block about" id="about">
     <div class="about-grid reveal">
       <div class="about-lead">
-        <span class="eyebrow" data-i18n="about_eyebrow">عني</span>
+        
         <h2 data-i18n="about_h2">أنا سيف، ببدأ من الفكرة قبل الشكل.</h2>
       </div>
       <div class="about-body">
@@ -149,11 +149,27 @@
 
   <section class="wrap block" id="work">
     <div class="head reveal">
-      <div><span class="eyebrow" data-i18n="work_eyebrow">معرض الأعمال</span><h2 data-i18n="work_h2">تصاميمي</h2></div>
+      <div><h2 data-i18n="work_h2">تصاميمي</h2></div>
     </div>
     <div class="grid-top" id="gridTop"></div>
     <div class="grid" id="grid"></div>
-    <div class="more-wrap"><button class="btn" id="moreWork" type="button" data-i18n="work_more">شوف الباقي</button></div>
+  </section>
+
+  <section class="wrap block pick" id="pick">
+    <div class="pick-grid reveal">
+      <figure class="pick-art">
+        <img src="images/thumbs/msi.webp" alt="" width="1212" height="1298" loading="lazy" decoding="async">
+        <figcaption data-i18n="pick_caption">تجميعة MSI Gaming PC</figcaption>
+      </figure>
+      <div class="pick-copy">
+        <h2 data-i18n="pick_h2">شغل مختار</h2>
+        <ol class="pick-beats">
+          <li><b data-i18n="pick_b1">المطلوب</b><p data-i18n="pick_p1">إعلان لتجميعة MSI Gaming PC، والمواصفات لازم تتقرا في ثانية.</p></li>
+          <li><b data-i18n="pick_b2">اللي عملته</b><p data-i18n="pick_p2">كل المواصفات في كارت واحد على الشمال، بأيقونة لكل قطعة، والتجميعة على اليمين بإضاءتها.</p></li>
+          <li><b data-i18n="pick_b3">القرار</b><p data-i18n="pick_p3">نفس الأحمر ماشي في الكارت وفي إضاءة التجميعة وفي الخلفية، فالعين بتنقل من المواصفات للجهاز على لون واحد.</p></li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="wrap block" id="prices">
@@ -164,7 +180,7 @@
   </section>
 
   <section class="wrap block" id="process">
-    <div class="head reveal"><div><span class="eyebrow" data-i18n="proc_eyebrow">خطوات الشغل</span><h2 data-i18n="proc_h2">بنشتغل إزاي؟</h2></div></div>
+    <div class="head reveal"><div><h2 data-i18n="proc_h2">بنشتغل إزاي؟</h2></div></div>
     <ol class="steps reveal">
       <li><h3 data-i18n="step1_h">الفكرة</h3><p data-i18n="step1_p">نتكلم عن المنتج والجمهور والهدف من التصميم.</p></li>
       <li><h3 data-i18n="step2_h">أول تصور</h3><p data-i18n="step2_p">بجهز شكل مبدئي تشوفه وتقول رأيك.</p></li>
@@ -185,7 +201,7 @@
   <section class="wrap contact reveal" id="contact">
     <div class="contact-grid">
       <div>
-        <span class="eyebrow" data-i18n="contact_eyebrow">تواصل</span>
+        
         <h2 data-i18n="contact_h2">عندك فكرة؟ يلا ننفذها.</h2>
         <p data-i18n="contact_p">ابعتلي رسالة ونتكلم في التفاصيل.</p>
         <span class="contact-open" data-i18n="contact_open">متاح لشغل جديد</span>
@@ -491,20 +507,8 @@ function layoutGrid() {
 const watchCard = c => { const im = c.querySelector("img"); if (im) im.addEventListener("load", layoutGrid); };
 cards.forEach(watchCard);
 
-// المعرض: أول ٩ تصاميم، والباقي بزرار واحد
-const GALLERY_FIRST = 9;
-let galleryAll = false;
-function applyGalleryLimit() {
-  const btn = $("moreWork");
-  const rest = cards.filter(c => c.parentElement.id !== "gridTop");
-  // لو فضل تصميم واحد بس ورا الزرار، نعرضه ونخفي الزرار بدل زرار بيكشف حاجة واحدة
-  const limit = rest.length <= GALLERY_FIRST + 1 ? rest.length : GALLERY_FIRST;
-  rest.forEach((c, i) => { c.hidden = !galleryAll && i >= limit; });
-  if (btn) btn.hidden = galleryAll || rest.length <= limit;
-  layoutGrid();
-}
-if ($("moreWork")) $("moreWork").onclick = () => { galleryAll = true; applyGalleryLimit(); };
-applyGalleryLimit();
+// المعرض: كل التصاميم ظاهرة من الأول
+layoutGrid();
 addEventListener("resize", layoutGrid, { passive: true });
 addEventListener("load", layoutGrid);
 
@@ -736,11 +740,15 @@ buildFootSocial();
 // ظهور العناصر مع السكرول
 const items = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("in");
-    io.unobserve(e.target);
-  }), { threshold: .08 });
+  const io = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+      .forEach((e, i) => {
+        e.target.style.transitionDelay = Math.min(i * 45, 270) + "ms";
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+  }, { threshold: .08 });
   items.forEach(x => io.observe(x));
 } else items.forEach(x => x.classList.add("in"));
 
@@ -754,15 +762,6 @@ addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 
-
-// الوضع الفاتح / الغامق
-const setTheme = t => document.documentElement.dataset.theme = t;
-try { const saved = localStorage.getItem("theme"); if (saved) setTheme(saved); } catch {}
-$("theme").onclick = () => {
-  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(t);
-  try { localStorage.setItem("theme", t); } catch {}
-};
 
 // شاشة التحميل: الموقع بيفتح لما الأنيميشن يخلص والصور تحمّل
 (() => {
@@ -879,7 +878,7 @@ function syncAddPosts(data) {
   });
   if (added) {
     updateCards();
-    applyGalleryLimit();
+    layoutGrid();
   }
   return added;
 }
