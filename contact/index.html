@@ -9,19 +9,29 @@
 <link rel="alternate" hreflang="ar" href="https://desf-eg.github.io/contact/">
 <link rel="alternate" hreflang="x-default" href="https://desf-eg.github.io/contact/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DESF | ابدأ مشروعك">
-<meta property="og:description" content="فورم قصير: نوع التصميم، الميعاد، والميزانية. والرد على الرقم اللي تكتبه.">
-<meta property="og:image" content="https://desf-eg.github.io/images/og-cover.jpg">
+<meta property="og:site_name" content="DESF">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://desf-eg.github.io/contact/">
+<meta property="og:title" content="DESF | ابدأ مشروعك مع سيف بدوي">
+<meta property="og:description" content="ابعت تفاصيل مشروعك لسيف بدوي: نوع التصميم، الميعاد، والميزانية، وهرد عليك على الرقم اللي تكتبه.">
+<meta property="og:image" content="https://desf-eg.github.io/images/og/contact.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DESF · ابدأ مشروعك">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DESF | ابدأ مشروعك مع سيف بدوي">
+<meta name="twitter:description" content="ابعت تفاصيل مشروعك لسيف بدوي: نوع التصميم، الميعاد، والميزانية، وهرد عليك على الرقم اللي تكتبه.">
+<meta name="twitter:image" content="https://desf-eg.github.io/images/og/contact.jpg">
+<meta name="twitter:image:alt" content="DESF · ابدأ مشروعك">
 <meta name="theme-color" content="#F4F2ED">
 <script>try{var q=new URLSearchParams(location.search).get("theme"),t=q||localStorage.getItem("theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<link rel="icon" href="/favicon.png">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/plex-ar-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/v3.css">
 </head>
 <body>
@@ -54,14 +64,7 @@
 
   <section class="band">
     <div class="shell brief-grid">
-      <form class="brief" id="briefForm" action="https://api.web3forms.com/submit" method="POST">
-        <!-- الحاجة الوحيدة اللي محتاجة تتظبط: value بتاعة access_key تحت.
-             حط فيها الـ Access Key من Web3Forms وهو اللي بيحدد الإيميل اللي الطلبات بتروح عليه.
-             لو فاضية، الفورم بيحوّل الطلب على واتساب. -->
-        <input type="hidden" name="access_key" value="">
-        <input type="hidden" name="redirect" value="https://desf-eg.github.io/contact/thanks/">
-        <input type="hidden" name="from_name" value="DESF website">
-        <input type="hidden" name="subject" value="طلب تصميم جديد من الموقع">
+      <form class="brief" id="briefForm" method="POST" novalidate>
         <div class="f2">
           <div class="field">
             <label for="f-name" data-en="Your name">اسمك</label>
@@ -140,6 +143,7 @@
         </ol>
         <a class="tlink brief-side-link" href="/prices/" data-en="All the prices on one page">الأسعار كلها في صفحة واحدة</a>
 
+        <p class="brief-note" id="mailLine" hidden style="margin-bottom:18px"><a id="mailLink" href="#" class="tlink" data-en="Or email me directly">أو ابعتلي على الإيميل</a></p>
         <div class="brief-alt">
           <p data-en="In a hurry, or just want to ask something?">مستعجل، أو عايز تسأل على حاجة بس؟</p>
           <div class="row-act">

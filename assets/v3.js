@@ -42,9 +42,14 @@
     form_wa_h: ["الطلب جاهز على واتساب.", "Your brief is ready on WhatsApp."],
     form_wa_p: ["دوس على الزر ده وهيتحول على واتساب بالتفاصيل اللي كتبتها.", "Tap the button and WhatsApp opens with what you wrote."],
     form_err_h: ["الطلب مبعتش.", "The brief didn't go through."],
-    form_err_p: ["حصلت مشكلة في الإرسال. ابعت نفس الكلام على واتساب من الزر ده.", "Something went wrong sending it. Send the same details on WhatsApp with the button below."],
-    form_wa: ["كمّل على واتساب", "Continue on WhatsApp"],
+    form_err_p: ["حصلت مشكلة في الإرسال من هنا. الكلام اللي كتبته لسه موجود — دوس على الإيميل ده وهيتبعت زي ما هو.", "Something went wrong sending it from here. What you wrote is still here: tap the address and it goes out as it is."],
+    form_err_mail: ["ابعت على الإيميل", "Send it by email"],
+    form_sending: ["بيتبعت…", "Sending…"],
+    form_send: ["ابعت الطلب", "Send the brief"],
     form_again: ["ارجع للفورم", "Back to the form"],
+    share: ["شير الصفحة", "Share this page"],
+    share_copy: ["انسخ اللينك", "Copy the link"],
+    share_done: ["اللينك اتنسخ", "Link copied"],
     work_count: ["كل الأعمال (١١)", "All work (11)"]
   };
 
@@ -111,35 +116,13 @@
 
   function el(tag, cls) { var n = D.createElement(tag); if (cls) n.className = cls; return n; }
 
-  /* ---------- shelf ---------- */
-  var PICK = ["تجميعة MSI Gaming PC", "هودي Adidas", "سماعات AMD Ryzen RZ-09"];
+  /* ---------- shelf (the cards are in the HTML; this only fills the counts) ---------- */
   function renderShelf() {
-    var box = $(".shelf"); if (!box || typeof PROJECTS === "undefined") return;
-    box.innerHTML = "";
-    var list = PICK.map(function (t) {
-      return PROJECTS.filter(function (p) { return p.title === t; })[0];
-    }).filter(Boolean);
-    if (list.length < 3) list = PROJECTS.slice(0, 3);
-    list.forEach(function (p) {
-      var fig = el("figure");
-      var a = el("a"); a.href = "/work/";
-      var img = el("img");
-      img.src = p.thumb || p.image;
-      img.alt = lang === "en" ? (p.title_en || p.title) : p.title;
-      img.loading = "lazy"; img.decoding = "async";
-      if (p.size) { img.width = p.size[0]; img.height = p.size[1]; }
-      a.appendChild(img);
-      var cap = el("figcaption");
-      var t1 = el("span"); t1.textContent = lang === "en" ? (p.title_en || p.title) : p.title;
-      var t2 = el("span"); t2.textContent = lang === "en" ? (p.category_en || p.category) : p.category;
-      cap.appendChild(t1); cap.appendChild(t2);
-      fig.appendChild(a); fig.appendChild(cap);
-      box.appendChild(fig);
-    });
+    if (typeof PROJECTS === "undefined") return;
     var wc = $("#workCount");
-    if (wc) wc.textContent = lang === "en" ? "All work (" + PROJECTS.length + ")" : "كل الأعمال (" + PROJECTS.length + ")";
+    if (wc) wc.textContent = lang === "en" ? "All work (" + PROJECTS.length + ")" : "كل الأعمال (" + toAr(PROJECTS.length) + ")";
     var hm = $("#heroMeta");
-    if (hm) hm.textContent = lang === "en" ? PROJECTS.length + " designs · from EGP 250" : PROJECTS.length + " تصميم · يبدأ من 250 ج.م";
+    if (hm) hm.textContent = lang === "en" ? PROJECTS.length + " designs · from EGP 250" : toAr(PROJECTS.length) + " تصميم · يبدأ من ٢٥٠ ج.م";
   }
   function toAr(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 
@@ -236,10 +219,11 @@
 
 
   /* ---------- brief form (contact page) ----------
-     The destination is one hidden input: name="access_key" on #briefForm.
-     Empty key -> the brief is handed to WhatsApp instead, so a filled form is
-     never lost. With a key the form posts straight to Web3Forms (no CORS, no
-     server) and lands in the owner's inbox, then redirects to /contact/thanks/. */
+     The endpoint is built in the browser from character codes, so the address
+     is not sitting in the HTML for scrapers. A submission posts straight to
+     FormSubmit (no account, no key), which forwards it to Saif's inbox.
+     There is NO WhatsApp hand-off: if the POST fails the client gets a clear
+     message and a mailto with the same brief already filled in. */
   var BRIEF_FIELDS = [
     ["name", "الاسم", "Name"],
     ["contact", "رقم واتساب أو إيميل", "WhatsApp or email"],
@@ -250,9 +234,13 @@
     ["budget", "الميزانية", "Budget"],
     ["link", "لينك البراند أو الصفحة", "Brand link"]
   ];
+  var MAIL = String.fromCharCode(115,101,105,102,98,97,100,97,119,121,53,56,64,103,109,97,105,108,46,99,111,109);
+  var ENDPOINT = "https://formsubmit.co/ajax/" + MAIL;
+
   function initBrief() {
     var form = $("#briefForm"); if (!form) return;
     var out = $("#briefMsg"), btn = form.querySelector("button[type=submit]");
+    form.setAttribute("action", ENDPOINT);
     function get(n) { var f = form.elements[n]; return f && typeof f.value === "string" ? f.value.trim() : ""; }
     function lines() {
       return BRIEF_FIELDS.map(function (f) {
@@ -260,42 +248,88 @@
         return (lang === "en" ? f[2] : f[1]) + ": " + v;
       }).filter(Boolean).join("\n");
     }
-    function waLink() {
-      var head = lang === "en" ? "Design brief from the site" : "طلب تصميم من الموقع";
-      return CONTACT.whatsapp + "?text=" + encodeURIComponent(head + "\n" + lines());
-    }
-    function card(kind) {
+    function fail() {
       out.innerHTML = "";
-      var box = el("div", kind === "err" ? "err-card" : "ok-card");
+      var box = el("div", "err-card form-err");
       var h = el("h3"), p = el("p");
-      h.textContent = T(kind === "ok" ? "form_ok_h" : kind === "wa" ? "form_wa_h" : "form_err_h");
-      p.textContent = T(kind === "ok" ? "form_ok_p" : kind === "wa" ? "form_wa_p" : "form_err_p");
+      h.textContent = T("form_err_h");
+      p.textContent = T("form_err_p");
       box.appendChild(h); box.appendChild(p);
       var row = el("div", "row-act");
-      var a = el("a", "btn"); a.href = waLink(); a.target = "_blank"; a.rel = "noopener";
-      a.textContent = T("form_wa"); row.appendChild(a);
+      var a = el("a", "btn");
+      a.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(lang === "en" ? "Design brief from the site" : "طلب تصميم من الموقع") + "&body=" + encodeURIComponent(lines());
+      a.textContent = T("form_err_mail") + " · " + MAIL;
+      row.appendChild(a);
       var back = el("button", "tlink"); back.type = "button"; back.textContent = T("form_again");
       back.addEventListener("click", function () { out.innerHTML = ""; form.hidden = false; form.scrollIntoView({ block: "start", behavior: "smooth" }); });
       row.appendChild(back);
       box.appendChild(row);
       out.appendChild(box);
       out.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (btn) { btn.disabled = false; btn.textContent = T("form_send"); }
+      form.removeAttribute("aria-busy");
     }
     form.addEventListener("submit", function (e) {
-      if (form.elements.botcheck && form.elements.botcheck.checked) { e.preventDefault(); return; }
-      var key = get("access_key");
-      if (key) {
-        // real submit: Web3Forms receives it and redirects to /contact/thanks/
-        if (btn) { btn.disabled = true; form.setAttribute("aria-busy", "true"); }
-        return;
-      }
       e.preventDefault();
-      var url = waLink();
-      try { window.open(url, "_blank", "noopener"); } catch (err) {}
-      card("wa");
+      if (form.elements.botcheck && form.elements.botcheck.checked) return;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var payload = {
+        _subject: lang === "en" ? "New design brief from the site" : "طلب تصميم جديد من الموقع",
+        _template: "table",
+        _captcha: "false"
+      };
+      BRIEF_FIELDS.forEach(function (f) { payload[f[0]] = get(f[0]); });
+      if (btn) { btn.disabled = true; btn.textContent = T("form_sending"); }
+      form.setAttribute("aria-busy", "true");
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (j && String(j.success) === "true") { location.href = "/contact/thanks/"; return; }
+        throw new Error("not accepted");
+      }).catch(fail);
     });
   }
 
+
+  /* ---------- contact page extras: the email line and a prefilled product ---------- */
+  function initMail() {
+    var line = $("#mailLine"), link = $("#mailLink");
+    if (link) { link.href = "mailto:" + MAIL; link.textContent = (lang === "en" ? "Or email me directly: " : "أو ابعتلي على الإيميل: ") + MAIL; }
+    if (line) line.hidden = false;
+    var work = new URLSearchParams(location.search).get("work");
+    var f = $("#f-product");
+    if (work && f && !f.value) {
+      var p = (typeof PROJECTS !== "undefined") ? PROJECTS.filter(function (x) { return true; }) : [];
+      f.value = work.replace(/-/g, " ");
+    }
+  }
+
+  /* ---------- share (no analytics, nothing tracked) ---------- */
+  function initShare() {
+    var btns = D.querySelectorAll("[data-share]");
+    if (!btns.length) return;
+    var toast = el("div", "toast"); toast.setAttribute("role", "status"); D.body.appendChild(toast);
+    var tt;
+    function say(msg) {
+      toast.textContent = msg; toast.classList.add("on");
+      clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("on"); }, 2200);
+    }
+    [].forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var url = b.getAttribute("data-share") || location.href;
+        var title = b.getAttribute("data-share-title") || D.title;
+        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { say(T("share_done")); }, function () { say(url); });
+        } else { say(url); }
+      });
+    });
+  }
 
   /* ---------- pay buttons (prices page) ----------
      Each button appears only when PAY_LINKS has a URL for it, so nothing on the
@@ -311,6 +345,7 @@
 
   /* ---------- visits ---------- */
   function countVisit() {
+    var run = function () {
     var live = location.protocol.indexOf("http") === 0 && ["localhost", "127.0.0.1"].indexOf(location.hostname) === -1;
     var counted = false;
     try { counted = sessionStorage.getItem("counted"); } catch (e) {}
@@ -326,6 +361,8 @@
         b.hidden = false;
       })
       .catch(function () {});
+    };
+    if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 2500 }); else setTimeout(run, 1800);
   }
 
   /* ---------- boot ---------- */
@@ -365,5 +402,5 @@
   var tt = $("#themeT");
   if (tt) tt.addEventListener("click", function () { setTheme(R.getAttribute("data-theme") === "light" ? "dark" : "light", true); });
 
-  initFilters(); initPalette(); initBrief(); initPay(); countVisit();
+  initFilters(); initPalette(); initBrief(); initMail(); initPay(); initShare(); countVisit();
 })();
