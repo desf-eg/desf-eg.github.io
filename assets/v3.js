@@ -37,14 +37,14 @@
     visits_lab: ["زيارات", "visits"],
     theme_lab: ["الوضع", "Theme"],
     egp: ["ج.م", "EGP"],
-    form_ok_h: ["وصلني طلبك.", "Got your brief."],
-    form_ok_p: ["هرد عليك على الرقم اللي كتبته في أقرب وقت.", "I'll reply on the number you left as soon as I can."],
-    form_wa_h: ["الطلب جاهز على واتساب.", "Your brief is ready on WhatsApp."],
-    form_wa_p: ["دوس على الزر ده وهيتحول على واتساب بالتفاصيل اللي كتبتها.", "Tap the button and WhatsApp opens with what you wrote."],
     form_err_h: ["الطلب مبعتش.", "The brief didn't go through."],
     form_err_p: ["حصلت مشكلة في الإرسال من هنا. الكلام اللي كتبته لسه موجود — دوس على الإيميل ده وهيتبعت زي ما هو.", "Something went wrong sending it from here. What you wrote is still here: tap the address and it goes out as it is."],
     form_err_mail: ["ابعت على الإيميل", "Send it by email"],
     form_sending: ["بيتبعت…", "Sending…"],
+    form_ok_h: ["الطلب جاهز في الإيميل.", "Your brief is ready in your email."],
+    form_ok_p: ["فتحتلك رسالة على {mail} وفيها كل اللي كتبته. دوس إرسال وخلاص.", "An email to {mail} is open with everything you wrote. Press send."],
+    form_open_mail: ["افتح الإيميل", "Open the email"],
+    form_copy: ["انسخ الطلب", "Copy the brief"],
     form_send: ["ابعت الطلب", "Send the brief"],
     form_again: ["ارجع للفورم", "Back to the form"],
     share: ["شير الصفحة", "Share this page"],
@@ -235,12 +235,15 @@
     ["link", "لينك البراند أو الصفحة", "Brand link"]
   ];
   var MAIL = String.fromCharCode(115,101,105,102,98,97,100,97,119,121,53,56,64,103,109,97,105,108,46,99,111,109);
-  var ENDPOINT = "https://formsubmit.co/ajax/" + MAIL;
+  /* One line decides where a brief goes. Empty: the brief is composed in the
+     client's own mail app, addressed to MAIL, and they press send. With a real
+     endpoint (a Web3Forms key or similar) the POST is tried first and the mail
+     app is only the fallback. Either way there is no WhatsApp hand-off. */
+  var SUBMIT_URL = "";
 
   function initBrief() {
     var form = $("#briefForm"); if (!form) return;
     var out = $("#briefMsg"), btn = form.querySelector("button[type=submit]");
-    form.setAttribute("action", ENDPOINT);
     function get(n) { var f = form.elements[n]; return f && typeof f.value === "string" ? f.value.trim() : ""; }
     function lines() {
       return BRIEF_FIELDS.map(function (f) {
@@ -248,53 +251,67 @@
         return (lang === "en" ? f[2] : f[1]) + ": " + v;
       }).filter(Boolean).join("\n");
     }
-    function fail() {
+    function subject() { return lang === "en" ? "Design brief from the site" : "طلب تصميم من الموقع"; }
+    function mailto() {
+      var body = lines();
+      var head = subject() + "\n\n";
+      var url = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(head + body);
+      if (url.length > 1900) {
+        body = body.slice(0, 700) + "\n…";
+        url = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(head + body);
+      }
+      return url;
+    }
+    function card(kind) {
       out.innerHTML = "";
-      var box = el("div", "err-card form-err");
+      var box = el("div", kind === "ok" ? "ok-card" : "err-card form-err");
       var h = el("h3"), p = el("p");
-      h.textContent = T("form_err_h");
-      p.textContent = T("form_err_p");
+      h.textContent = T(kind === "ok" ? "form_ok_h" : "form_err_h");
+      p.textContent = T(kind === "ok" ? "form_ok_p" : "form_err_p").replace("{mail}", MAIL);
       box.appendChild(h); box.appendChild(p);
       var row = el("div", "row-act");
-      var a = el("a", "btn");
-      a.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(lang === "en" ? "Design brief from the site" : "طلب تصميم من الموقع") + "&body=" + encodeURIComponent(lines());
-      a.textContent = T("form_err_mail") + " · " + MAIL;
+      var a = el("a", "btn"); a.href = mailto();
+      a.textContent = (kind === "ok" ? T("form_open_mail") : T("form_err_mail")) + " · " + MAIL;
       row.appendChild(a);
-      var back = el("button", "tlink"); back.type = "button"; back.textContent = T("form_again");
-      back.addEventListener("click", function () { out.innerHTML = ""; form.hidden = false; form.scrollIntoView({ block: "start", behavior: "smooth" }); });
-      row.appendChild(back);
+      var copy = el("button", "tlink"); copy.type = "button"; copy.textContent = T("form_copy");
+      copy.addEventListener("click", function () {
+        var txt = subject() + "\n\n" + lines();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+        copy.textContent = T("share_done");
+      });
+      row.appendChild(copy);
       box.appendChild(row);
       out.appendChild(box);
       out.scrollIntoView({ block: "center", behavior: "smooth" });
-      if (btn) { btn.disabled = false; btn.textContent = T("form_send"); }
-      form.removeAttribute("aria-busy");
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (form.elements.botcheck && form.elements.botcheck.checked) return;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      var payload = {
-        _subject: lang === "en" ? "New design brief from the site" : "طلب تصميم جديد من الموقع",
-        _template: "table",
-        _captcha: "false"
+      var go = function () {
+        try { window.location.href = mailto(); } catch (err) {}
+        card("ok");
       };
+      if (!SUBMIT_URL) { go(); return; }
+      var payload = { _subject: subject(), _template: "table", _captcha: "false" };
       BRIEF_FIELDS.forEach(function (f) { payload[f[0]] = get(f[0]); });
       if (btn) { btn.disabled = true; btn.textContent = T("form_sending"); }
       form.setAttribute("aria-busy", "true");
-      fetch(ENDPOINT, {
+      fetch(SUBMIT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
-      }).then(function (r) {
-        if (!r.ok) throw new Error("http " + r.status);
-        return r.json();
-      }).then(function (j) {
-        if (j && String(j.success) === "true") { location.href = "/contact/thanks/"; return; }
-        throw new Error("not accepted");
-      }).catch(fail);
+      }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function (j) {
+          if (j && String(j.success) === "true") { location.href = "/contact/thanks/"; return; }
+          throw new Error("not accepted");
+        }).catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = T("form_send"); }
+          form.removeAttribute("aria-busy");
+          go();
+        });
     });
   }
-
 
   /* ---------- contact page extras: the email line and a prefilled product ---------- */
   function initMail() {
