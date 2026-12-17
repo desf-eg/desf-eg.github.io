@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DESF | تواصل</title>
-<meta name="description" content="تواصل مع سيف بدوي على واتساب لطلب تصميم.">
+<title>DESF | ابدأ مشروعك مع سيف بدوي</title>
+<meta name="description" content="ابعت تفاصيل مشروعك لسيف بدوي: نوع التصميم، الميعاد، والميزانية، وهرد عليك على الرقم اللي تكتبه.">
 <link rel="canonical" href="https://desf-eg.github.io/contact/">
 <link rel="alternate" hreflang="ar" href="https://desf-eg.github.io/contact/">
+<link rel="alternate" hreflang="x-default" href="https://desf-eg.github.io/contact/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DESF | تواصل">
-<meta property="og:description" content="تواصل مع سيف بدوي على واتساب لطلب تصميم.">
-<meta property="og:image" content="https://desf-eg.github.io/images/msi.jpg">
+<meta property="og:title" content="DESF | ابدأ مشروعك">
+<meta property="og:description" content="فورم قصير: نوع التصميم، الميعاد، والميزانية. والرد على الرقم اللي تكتبه.">
+<meta property="og:image" content="https://desf-eg.github.io/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F2ED">
+<script>try{var q=new URLSearchParams(location.search).get("theme"),t=q||localStorage.getItem("theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/v3.css">
 </head>
 <body>
@@ -42,38 +47,109 @@
   <section class="phero">
     <div class="shell">
       <p class="eyebrow" data-en="Available for new work">متاح لشغل جديد</p>
-      <h1 data-en="Tell me about the product.">قولي على المنتج.</h1>
-      <p class="lead" data-en="WhatsApp is the fastest way. Send the product name, what the design is for, and any photos you already have.">الواتساب أسرع طريقة. ابعت اسم المنتج، التصميم ليه، وأي صور عندك.</p>
+      <h1 data-en="Tell me about the project.">قولي على المشروع.</h1>
+      <p class="lead" data-en="One short form: what you need, when you need it, and your budget. I reply on the number you leave.">فورم قصير: عايز إيه، محتاجه امتى، وميزانيتك. وأنا برد عليك على الرقم اللي هتكتبه.</p>
     </div>
   </section>
+
   <section class="band">
-    <div class="shell two-col">
-      <div>
-        <h2 class="sec-h" data-en="WhatsApp">واتساب</h2>
-        <p class="body-p" data-en="The number is on the button. Write in Arabic or English, whichever is easier.">الرقم على الزر. اكتب عربي أو إنجليزي، اللي يريحك.</p>
-        <div class="row-act">
-          <a class="btn" href="https://wa.me/201200819703" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a>
-          <a class="tlink" href="https://instagram.com/so00ofa" target="_blank" rel="noopener" data-en="Instagram">إنستجرام</a>
+    <div class="shell brief-grid">
+      <form class="brief" id="briefForm" action="https://api.web3forms.com/submit" method="POST">
+        <!-- الحاجة الوحيدة اللي محتاجة تتظبط: value بتاعة access_key تحت.
+             حط فيها الـ Access Key من Web3Forms وهو اللي بيحدد الإيميل اللي الطلبات بتروح عليه.
+             لو فاضية، الفورم بيحوّل الطلب على واتساب. -->
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="redirect" value="https://desf-eg.github.io/contact/thanks/">
+        <input type="hidden" name="from_name" value="DESF website">
+        <input type="hidden" name="subject" value="طلب تصميم جديد من الموقع">
+        <div class="f2">
+          <div class="field">
+            <label for="f-name" data-en="Your name">اسمك</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required data-en-ph="Saif Badawi" placeholder="سيف بدوي">
+          </div>
+          <div class="field">
+            <label for="f-contact" data-en="WhatsApp or email">رقم واتساب أو إيميل</label>
+            <input id="f-contact" name="contact" type="text" autocomplete="tel" required data-en-ph="01xxxxxxxxx or name@mail.com" placeholder="01xxxxxxxxx أو name@mail.com">
+          </div>
         </div>
-      </div>
-      <div>
-        <h2 class="sec-h" data-en="In the first message">في أول رسالة</h2>
-        <ul class="ticks">
-          <li data-en="The product or shop name.">اسم المنتج أو المحل.</li>
-          <li data-en="What the design is for: a post, a product ad, or an identity.">التصميم ليه: بوست، إعلان منتج، ولا هوية.</li>
-          <li data-en="Any photos or logos you already have.">أي صور أو لوجوهات عندك.</li>
-          <li data-en="When you need it.">محتاجه امتى.</li>
-        </ul>
-      </div>
+
+        <div class="field">
+          <label for="f-service" data-en="What do you need?">نوع الشغل</label>
+          <select id="f-service" name="service" required>
+            <option value="" selected disabled data-en="Choose one">اختار</option>
+            <option value="بوست سوشيال ميديا" data-en="Social media post">بوست سوشيال ميديا</option>
+            <option value="إعلان منتج" data-en="Product ad">إعلان منتج</option>
+            <option value="هوية بصرية" data-en="Brand identity">هوية بصرية</option>
+            <option value="بوستر أو مطبوعات" data-en="Poster or print">بوستر أو مطبوعات</option>
+            <option value="باقة ١٢ بوست" data-en="12-post pack">باقة ١٢ بوست</option>
+            <option value="حاجة تانية" data-en="Something else">حاجة تانية</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-product" data-en="The product or the shop">المنتج أو المحل</label>
+          <input id="f-product" name="product" type="text" required data-en-ph="For example: clover honey" placeholder="مثال: عسل نوار البرسيم">
+        </div>
+
+        <div class="field">
+          <label for="f-details" data-en="The details">التفاصيل</label>
+          <textarea id="f-details" name="details" required data-en-ph="What the design is for, who it is aimed at, and what photos or logos you already have." placeholder="التصميم ليه، بيستهدف مين، وفيه إيه صور أو لوجو عندك."></textarea>
+        </div>
+
+        <div class="f2">
+          <div class="field">
+            <label for="f-deadline" data-en="When do you need it?">محتاجه امتى</label>
+            <select id="f-deadline" name="deadline" required>
+              <option value="" selected disabled data-en="Choose one">اختار</option>
+              <option value="في أقرب وقت (يومين)" data-en="As soon as possible (2 days)">في أقرب وقت (يومين)</option>
+              <option value="خلال أسبوع" data-en="Within a week">خلال أسبوع</option>
+              <option value="خلال شهر" data-en="Within a month">خلال شهر</option>
+              <option value="مش مستعجل" data-en="Not urgent">مش مستعجل</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-budget" data-en="Budget range">الميزانية <span class="opt" data-en="(optional)">(اختياري)</span></label>
+            <select id="f-budget" name="budget">
+              <option value="" selected data-en="Not sure yet">لسه مش محددة</option>
+              <option value="لحد ٤٠٠ ج.م" data-en="Up to EGP 400">لحد ٤٠٠ ج.م</option>
+              <option value="من ٤٠٠ لـ ١٢٠٠ ج.م" data-en="EGP 400 to 1200">من ٤٠٠ لـ ١٢٠٠ ج.م</option>
+              <option value="أكتر من ١٢٠٠ ج.م" data-en="More than EGP 1200">أكتر من ١٢٠٠ ج.م</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-link" data-en="Link to the brand or page">لينك البراند أو الصفحة <span class="opt" data-en="(optional)">(اختياري)</span></label>
+          <input id="f-link" name="link" type="url" inputmode="url" data-en-ph="https://instagram.com/your-shop" placeholder="https://instagram.com/your-shop">
+        </div>
+
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+        <div class="brief-foot">
+          <button class="btn" type="submit" data-en="Send the brief">ابعت الطلب</button>
+          <p class="brief-note" data-en="What you write comes straight to me and is not published anywhere.">اللي هتكتبه بيوصلني على طول، ومش بيتنشر في أي مكان.</p>
+        </div>
+      </form>
+
+      <aside class="brief-side">
+        <h2 class="sec-h" data-en="What happens next">اللي بيحصل بعد كده</h2>
+        <ol class="steps">
+          <li><b data-en="You send the brief">تبعت الطلب</b><p data-en="I read it and reply on the number you left.">أنا بقرأه وبَرد عليك على الرقم اللي كتبته.</p></li>
+          <li><b data-en="We agree the price and the date">نتفق على السعر والميعاد</b><p data-en="The price is confirmed before any work starts.">السعر بيتأكد قبل ما أي شغل يبدأ.</p></li>
+          <li><b data-en="Then we start">وبعدها نبدأ</b><p data-en="50% up front, the rest on delivery.">50% مقدم، والباقي عند التسليم.</p></li>
+        </ol>
+        <a class="tlink brief-side-link" href="/prices/" data-en="All the prices on one page">الأسعار كلها في صفحة واحدة</a>
+
+        <div class="brief-alt">
+          <p data-en="In a hurry, or just want to ask something?">مستعجل، أو عايز تسأل على حاجة بس؟</p>
+          <div class="row-act">
+            <a class="btn" href="https://wa.me/201200819703" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a>
+            <a class="tlink" href="https://instagram.com/so00ofa" target="_blank" rel="noopener" data-en="Instagram">إنستجرام</a>
+          </div>
+        </div>
+      </aside>
     </div>
-  </section>
-  <section class="band contact">
-    <div class="shell">
-      <h2 class="contact-h" data-en="Prices are on their own page, so you know the number before you write.">الأسعار في صفحة لوحدها، عشان تعرف الرقم قبل ما تكتب.</h2>
-      <div class="contact-act">
-        <a class="tlink" href="/prices/" data-en="See the prices">شوف الأسعار</a>
-      </div>
-    </div>
+    <div class="shell"><div class="brief-msg" id="briefMsg" aria-live="polite"></div></div>
   </section>
 </main>
 <footer>

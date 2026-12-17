@@ -13,6 +13,8 @@
     cta_order: ["اطلب تصميم", "Order a design"],
     cta_wa: ["اطلب تصميم على واتساب", "Order on WhatsApp"],
     cta_work: ["شوف الأعمال", "See the work"],
+    cta_brief: ["ابعت الطلب في دقيقة", "Send a brief in a minute"],
+    cta_wa_short: ["واتساب", "WhatsApp"],
     cta_ig: ["شوف الجديد على إنستجرام", "See the latest on Instagram"],
     nav_work: ["أعمالي", "Work"],
     nav_prices: ["الأسعار", "Prices"],
@@ -30,11 +32,19 @@
                  "I work on product ads, brand identity and social media design. Files arrive ready to post or print."],
     about_more: ["اقرا أكتر", "Read more"],
     contact_h: ["عندك فكرة؟ خلّينا نبدأ.", "Got an idea? Let's start."],
-    hadith_hint: ["اضغط مطولاً لتثبيت الحديث", "Hold to pin the hadith"],
+    hadith_hint: ["اضغط لتثبيت الحديث", "Tap to pin the hadith"],
     hadith_resume: ["الحديث مثبّت، اضغط للتشغيل", "Pinned, tap to resume"],
     visits_lab: ["زيارات", "visits"],
     theme_lab: ["الوضع", "Theme"],
     egp: ["ج.م", "EGP"],
+    form_ok_h: ["وصلني طلبك.", "Got your brief."],
+    form_ok_p: ["هرد عليك على الرقم اللي كتبته في أقرب وقت.", "I'll reply on the number you left as soon as I can."],
+    form_wa_h: ["الطلب جاهز على واتساب.", "Your brief is ready on WhatsApp."],
+    form_wa_p: ["دوس على الزر ده وهيتحول على واتساب بالتفاصيل اللي كتبتها.", "Tap the button and WhatsApp opens with what you wrote."],
+    form_err_h: ["الطلب مبعتش.", "The brief didn't go through."],
+    form_err_p: ["حصلت مشكلة في الإرسال. ابعت نفس الكلام على واتساب من الزر ده.", "Something went wrong sending it. Send the same details on WhatsApp with the button below."],
+    form_wa: ["كمّل على واتساب", "Continue on WhatsApp"],
+    form_again: ["ارجع للفورم", "Back to the form"],
     work_count: ["كل الأعمال (١١)", "All work (11)"]
   };
 
@@ -52,6 +62,14 @@
       if (!n.hasAttribute("data-ar")) n.setAttribute("data-ar", n.textContent);
       n.textContent = lang === "en" ? n.getAttribute("data-en") : n.getAttribute("data-ar");
     });
+    D.querySelectorAll("[data-en-ph]").forEach(function (n) {
+      if (!n.hasAttribute("data-ph")) n.setAttribute("data-ph", n.getAttribute("placeholder") || "");
+      n.setAttribute("placeholder", lang === "en" ? n.getAttribute("data-en-ph") : n.getAttribute("data-ph"));
+    });
+    D.querySelectorAll("[data-en-aria]").forEach(function (n) {
+      if (!n.hasAttribute("data-aria")) n.setAttribute("data-aria", n.getAttribute("aria-label") || "");
+      n.setAttribute("aria-label", lang === "en" ? n.getAttribute("data-en-aria") : n.getAttribute("data-aria"));
+    });
     var et = R.getAttribute("data-en-title");
     if (et) { if (!R.dataset.arTitle) R.dataset.arTitle = D.title; D.title = lang === "en" ? et : R.dataset.arTitle; }
     var ol = $("#orderLink");
@@ -64,9 +82,18 @@
   function initFilters() {
     var box = $("#filters"); if (!box) return;
     var items = [].slice.call(D.querySelectorAll(".witem"));
+    var chips = [].slice.call(box.querySelectorAll(".chip"));
+    function mark(active) {
+      chips.forEach(function (c) {
+        var on = c === active;
+        c.classList.toggle("on", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    mark(chips[0] || null);
     box.addEventListener("click", function (e) {
       var b = e.target.closest(".chip"); if (!b) return;
-      [].slice.call(box.querySelectorAll(".chip")).forEach(function (c) { c.classList.toggle("on", c === b); });
+      mark(b);
       var f = b.getAttribute("data-f");
       items.forEach(function (it) { it.hidden = !(f === "all" || it.getAttribute("data-cat") === f); });
     });
@@ -200,6 +227,86 @@
     var msg = lang === "en" ? "Hi Saif, I'd like a design." : "أهلاً سيف، عايز تصميم.";
     [hw, cw].forEach(function (a) { if (a) a.href = CONTACT.whatsapp + "?text=" + encodeURIComponent(msg); });
     try { localStorage.setItem("lang", lang); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      if (lang === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+      history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+    } catch (e) {}
+  }
+
+
+  /* ---------- brief form (contact page) ----------
+     The destination is one hidden input: name="access_key" on #briefForm.
+     Empty key -> the brief is handed to WhatsApp instead, so a filled form is
+     never lost. With a key the form posts straight to Web3Forms (no CORS, no
+     server) and lands in the owner's inbox, then redirects to /contact/thanks/. */
+  var BRIEF_FIELDS = [
+    ["name", "الاسم", "Name"],
+    ["contact", "رقم واتساب أو إيميل", "WhatsApp or email"],
+    ["service", "نوع الشغل", "What it is"],
+    ["product", "المنتج أو المحل", "Product or shop"],
+    ["details", "التفاصيل", "Details"],
+    ["deadline", "محتاجه امتى", "Needed by"],
+    ["budget", "الميزانية", "Budget"],
+    ["link", "لينك البراند أو الصفحة", "Brand link"]
+  ];
+  function initBrief() {
+    var form = $("#briefForm"); if (!form) return;
+    var out = $("#briefMsg"), btn = form.querySelector("button[type=submit]");
+    function get(n) { var f = form.elements[n]; return f && typeof f.value === "string" ? f.value.trim() : ""; }
+    function lines() {
+      return BRIEF_FIELDS.map(function (f) {
+        var v = get(f[0]); if (!v) return "";
+        return (lang === "en" ? f[2] : f[1]) + ": " + v;
+      }).filter(Boolean).join("\n");
+    }
+    function waLink() {
+      var head = lang === "en" ? "Design brief from the site" : "طلب تصميم من الموقع";
+      return CONTACT.whatsapp + "?text=" + encodeURIComponent(head + "\n" + lines());
+    }
+    function card(kind) {
+      out.innerHTML = "";
+      var box = el("div", kind === "err" ? "err-card" : "ok-card");
+      var h = el("h3"), p = el("p");
+      h.textContent = T(kind === "ok" ? "form_ok_h" : kind === "wa" ? "form_wa_h" : "form_err_h");
+      p.textContent = T(kind === "ok" ? "form_ok_p" : kind === "wa" ? "form_wa_p" : "form_err_p");
+      box.appendChild(h); box.appendChild(p);
+      var row = el("div", "row-act");
+      var a = el("a", "btn"); a.href = waLink(); a.target = "_blank"; a.rel = "noopener";
+      a.textContent = T("form_wa"); row.appendChild(a);
+      var back = el("button", "tlink"); back.type = "button"; back.textContent = T("form_again");
+      back.addEventListener("click", function () { out.innerHTML = ""; form.hidden = false; form.scrollIntoView({ block: "start", behavior: "smooth" }); });
+      row.appendChild(back);
+      box.appendChild(row);
+      out.appendChild(box);
+      out.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    form.addEventListener("submit", function (e) {
+      if (form.elements.botcheck && form.elements.botcheck.checked) { e.preventDefault(); return; }
+      var key = get("access_key");
+      if (key) {
+        // real submit: Web3Forms receives it and redirects to /contact/thanks/
+        if (btn) { btn.disabled = true; form.setAttribute("aria-busy", "true"); }
+        return;
+      }
+      e.preventDefault();
+      var url = waLink();
+      try { window.open(url, "_blank", "noopener"); } catch (err) {}
+      card("wa");
+    });
+  }
+
+
+  /* ---------- pay buttons (prices page) ----------
+     Each button appears only when PAY_LINKS has a URL for it, so nothing on the
+     site points at a payment page that does not exist yet. */
+  function initPay() {
+    if (typeof PAY_LINKS === "undefined") return;
+    D.querySelectorAll("[data-pay]").forEach(function (a) {
+      var url = (PAY_LINKS[a.getAttribute("data-pay")] || "").trim();
+      if (!url) return;
+      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+    });
   }
 
   /* ---------- visits ---------- */
@@ -229,6 +336,8 @@
 
   var start = "ar";
   try { if (localStorage.getItem("lang") === "en") start = "en"; } catch (e) {}
+  var qLang = qs.get("lang");
+  if (qLang === "en" || qLang === "ar") start = qLang;
   applyLang(start);
 
   var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
@@ -256,5 +365,5 @@
   var tt = $("#themeT");
   if (tt) tt.addEventListener("click", function () { setTheme(R.getAttribute("data-theme") === "light" ? "dark" : "light", true); });
 
-  initFilters(); initPalette(); countVisit();
+  initFilters(); initPalette(); initBrief(); initPay(); countVisit();
 })();
