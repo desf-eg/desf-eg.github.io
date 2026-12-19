@@ -253,10 +253,6 @@ PACKAGES = [
          ar_time="٢-٣ أيام عمل", en_time="2–3 working days", wide=True),
 ]
 
-MARQUEE = [("إعلانات منتجات", "Product ads"), ("هوية بصرية", "Brand identity"),
-           ("سوشيال ميديا", "Social media"), ("بوسترات ومطبوعات", "Posters and print"),
-           ("كورس DESF", "DESF course")]
-
 INCLUDED = [
     ("تعديلين على كل تصميم، جوه نفس الفكرة اللي اتفقنا عليها.",
      "Two rounds on every design, inside the idea we agreed on."),

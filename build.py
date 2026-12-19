@@ -3,7 +3,7 @@
 content bands, and the share button. Run from the repo root."""
 import re, os, json, glob
 from content import (DESIGN_DETAIL, SERVICES, FAQ, COURSE, PROCESS,
-                     PACKAGES, MARQUEE, INCLUDED, PAYTERMS)
+                     PACKAGES, INCLUDED, PAYTERMS)
 
 BASE = "https://desf-eg.github.io"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -134,17 +134,6 @@ def work_page(d):
     open(d["path"], "w", encoding="utf-8").write(s)
     return d
 
-
-def marquee_section():
-    def one():
-        out = []
-        for i, (ar, en) in enumerate(MARQUEE):
-            cls = "mq-i alt" if i % 2 else "mq-i"
-            out.append(f'<span class="{cls}" data-en="{esc(en)}">{ar}</span>')
-        return "".join(out)
-    return ('  <div class="marquee" aria-hidden="true">\n    <div class="marquee-track">\n'
-            f'      <div class="mq-set">{one()}</div>\n      <div class="mq-set">{one()}</div>\n'
-            '    </div>\n  </div>\n')
 
 CLOCK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'
          '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>')
@@ -312,7 +301,7 @@ def build_home():
     </div>
   </section>
 
-''' + marquee_section() + svc_section() + '''
+''' + svc_section() + '''
   <section class="band" id="prices">
     <div class="shell">
       <div class="band-h">
@@ -389,7 +378,6 @@ def build_prices():
 {facts_strip()}
     </div>
   </section>
-{marquee_section()}
   <section class="band" id="packages">
     <div class="shell">
       <div class="band-h">
