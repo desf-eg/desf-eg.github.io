@@ -189,9 +189,9 @@ def pkg_custom():
 
 def facts_strip():
     return """      <div class="facts">
-        <span class="fact"><b data-en="4">٤</b><span data-en="packages">باقات</span></span>
         <span class="fact"><b>250</b><span data-en="EGP and up">ج.م وطالع</span></span>
         <span class="fact"><b data-en="2–3">٢-٣</b><span data-en="days to deliver">أيام للتسليم</span></span>
+        <span class="fact"><b data-en="2 revisions">تعديلين</b><span data-en="on every design">على كل تصميم</span></span>
       </div>"""
 
 
