@@ -81,26 +81,52 @@ def parse_work(slug):
     img = re.search(r'<img src="(/images/[^"]+)"', s).group(1)
     return dict(slug=slug, path=p, title=title, desc=desc, name_ar=name_ar, name_en=name_en, img=img)
 
+def tidy(s):
+    """Collapse duplicated blocks the earlier in-place builds left behind."""
+    out = []
+    for ln in s.split("\n"):
+        if out and ln.strip() and ln == out[-1]:
+            continue
+        out.append(ln)
+    s = "\n".join(out)
+    s = re.sub(r'<picture>\s*(?:<source[^>]*>\s*)+<picture>', '<picture>', s)
+    s = re.sub(r'</picture>\s*</picture>', '</picture>', s)
+    seen = set()
+    for b in re.findall(r'  <section class="band">\n    <div class="shell detail">.*?\n  </section>\n', s, re.S):
+        if b in seen:
+            s = s.replace(b, "", 1)
+        seen.add(b)
+    return s
+
+
 def work_page(d):
     slug = d["slug"]
     detail = DESIGN_DETAIL[slug]
     s = open(d["path"], encoding="utf-8").read()
     base = os.path.basename(d["img"]).rsplit(".", 1)[0]
     # 1. responsive hero image
-    old_img = re.search(r'<img src="' + re.escape(d["img"]) + r'"[^>]*>', s).group(0)
-    w, h = re.search(r'width="(\d+)" height="(\d+)"', old_img).groups()
+    if ('/images/w/' + base + '-640.webp') in s:
+        old_img = None
+    else:
+        old_img = re.search(r'<img src="' + re.escape(d["img"]) + r'"[^>]*>', s).group(0)
+    if old_img:
+        w, h = re.search(r'width="(\d+)" height="(\d+)"', old_img).groups()
+    else:
+        w = h = "0"
     new_img = (f'<picture>\n'
                f'          <source type="image/webp" srcset="/images/w/{base}-640.webp 640w, /images/w/{base}-1000.webp 1000w" sizes="(max-width:860px) 100vw, 62vw">\n'
                f'          <img src="{d["img"]}" alt="{d["name_ar"]}" width="{w}" height="{h}" fetchpriority="high" decoding="async">\n'
                f'        </picture>')
-    s = s.replace(old_img, new_img)
+    if old_img:
+        s = s.replace(old_img, new_img)
     # 2. share button under the order CTA
     share = ('        <button type="button" class="share" data-share="' + BASE + '/work/' + slug + '/" '
              'data-share-title="' + esc(d["name_ar"]) + '">'
              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
              '<path d="M12 16V4M12 4 7 9M12 4l5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>'
              '<span data-en="Share this page">شير الصفحة</span></button>')
-    s = s.replace("      </aside>", share + "\n      </aside>")
+    if 'class="share"' not in s:
+        s = s.replace("      </aside>", share + "\n      </aside>")
     # 3. detail band before the beats band
     def li(items):
         return "".join(f"<li>{x}</li>" for x in items)
@@ -122,7 +148,8 @@ def work_page(d):
     # fix the ticks with english
     ticks = "".join(f'<li data-en="{esc(e)}">{a}</li>' for a, e in zip(detail["list_ar"], detail["list_en"]))
     band = re.sub(r'<ul class="ticks">.*?</ul>', f'<ul class="ticks">{ticks}</ul>', band, flags=re.S)
-    s = s.replace('  <section class="band band-tight">', band + '  <section class="band band-tight">')
+    if 'اللي في التصميم' not in s:
+        s = s.replace('  <section class="band band-tight">', band + '  <section class="band band-tight">')
     # 4. CTA to the form, WhatsApp kept as a quiet second line
     m = re.search(r'<a class="btn piece-cta" id="orderLink".*?</a>', s, re.S)
     if m:
@@ -131,6 +158,7 @@ def work_page(d):
         s = s.replace(m.group(0),
             '<a class="btn piece-cta" href="/contact/?work=' + slug + '" data-en="Order one like this">اطلب تصميم زي ده</a>\n'
             '        <a class="tlink" style="display:inline-block;margin-top:12px" href="' + wa_href + '" target="_blank" rel="noopener" data-en="or on WhatsApp">أو على واتساب</a>')
+    s = tidy(s)
     open(d["path"], "w", encoding="utf-8").write(s)
     return d
 
@@ -442,9 +470,11 @@ def build_about():
                   '          <li data-en="A link to the shop or the page.">لينك المحل أو الصفحة.</li>\n'
                   '        </ul>\n'
                   '        <h2 class="sec-h" style="margin-top:26px" data-en="The course">الكورس</h2>')
-    s = s.replace('<a class="tlink" href="/course.html" data-en="See the episodes">شوف الحلقات</a>',
-                  '<a class="tlink" href="/course.html" data-en="See the episodes">شوف الحلقات</a>'
-                  ' · <a class="tlink" href="/prices/#faq" data-en="Common questions">أسئلة شائعة</a>')
+    one = ('<a class="tlink" href="/course.html" data-en="See the episodes">شوف الحلقات</a>'
+           ' · <a class="tlink" href="/prices/#faq" data-en="Common questions">أسئلة شائعة</a>')
+    s = re.sub(r'<a class="tlink" href="/course\.html"[^>]*>شوف الحلقات</a>'
+               r'(?:\s*·\s*<a class="tlink" href="/prices/#faq"[^>]*>أسئلة شائعة</a>)+',
+               one, s)
     s = s.replace('class="btn" href="https://wa.me/201200819703" target="_blank" rel="noopener" data-en="Order on WhatsApp"',
                   'class="btn" href="/contact/" data-en="Send the brief"')
     s = s.replace('اطلب تصميم على واتساب</a>', 'ابعت الطلب</a>')

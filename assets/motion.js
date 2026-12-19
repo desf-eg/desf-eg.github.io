@@ -67,9 +67,10 @@
     });
   });
 
-  /* the hero image on a piece page wipes in */
-  [].forEach.call(D.querySelectorAll(".piece-art img"), function (n) {
-    n.classList.add("rv-img");
+  /* the hero image on a piece page fades in */
+  [].forEach.call(D.querySelectorAll(".piece-art"), function (n) {
+    if (n.classList.contains("rv")) return;
+    n.classList.add("rv");
     targets.push(n);
   });
 
