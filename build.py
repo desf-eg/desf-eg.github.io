@@ -207,7 +207,7 @@ def pkg_custom():
 def facts_strip():
     return """      <div class="facts">
         <span class="fact"><b>250</b><span data-en="EGP and up">ج.م وطالع</span></span>
-        <span class="fact"><b data-en="2–3">٢-٣</b><span data-en="days to deliver">أيام للتسليم</span></span>
+        <span class="fact"><b data-en="2">٢</b><span data-en="days to deliver">يومين للتسليم</span></span>
         <span class="fact"><b data-en="2 revisions">تعديلين</b><span data-en="on every design">على كل تصميم</span></span>
       </div>"""
 
@@ -266,7 +266,7 @@ def process_section(steps=None, hid="process"):
             '          <li data-en="Any text that has to appear: the price, the address, the phone number.">أي نص لازم يظهر: السعر، العنوان، رقم التليفون.</li>\n'
             '          <li data-en="A link to the shop or the page, so I can see how you talk now.">لينك المحل أو الصفحة، عشان أشوف أسلوبك الحالي.</li>\n'
             '        </ul>\n'
-            '        <p class="body-p" data-en="Delivery: a post or an ad in 2 to 3 working days, a brand identity in one week.">التسليم: بوست أو إعلان في ٢ لـ ٣ أيام عمل، والهوية البصرية في أسبوع.</p>\n'
+            '        <p class="body-p" data-en="Delivery: two days for a post, an ad or a brand identity.">التسليم: بوست أو إعلان أو هوية بصرية في يومين.</p>\n'
             '      </div>\n    </div>\n  </section>\n')
 
 def faq_section():

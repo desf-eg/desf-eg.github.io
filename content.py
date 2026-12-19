@@ -160,8 +160,8 @@ SERVICES = [
 
 FAQ = [
     ("التصميم بياخد وقت قد إيه؟", "How long does a design take?",
-     "بوست أو إعلان: من يومين لـ ٣ أيام عمل من وقت ما تستلم الصور واللوجو. هوية بصرية: أسبوع.",
-     "A post or an ad: two to three working days from the moment I have your photos and logo. Brand identity: one week."),
+     "بوست أو إعلان أو هوية بصرية: يومين من وقت ما تستلم الصور واللوجو.",
+     "A post, an ad or a brand identity: two days from the moment I have your photos and logo."),
     ("بدفع إزاي؟", "How do I pay?",
      "٥٠٪ مقدم والباقي عند التسليم، فودافون كاش أو إنستاباي.",
      "50% up front and the rest on delivery, by Vodafone Cash or InstaPay."),
@@ -208,8 +208,8 @@ PROCESS = [
      "تعديلين على التصميم، لحد ما يوصل للشكل اللي في دماغك.",
      "Two rounds on the design, until it lands where you want it."),
     ("التسليم", "Delivery",
-     "ملفات جاهزة للنشر أو للطباعة. بوست أو إعلان: ٢ لـ ٣ أيام. هوية: أسبوع.",
-     "Files ready to post or print. A post or an ad: two to three days. Identity: one week."),
+     "ملفات جاهزة للنشر أو للطباعة. بوست أو إعلان: يومين. هوية: يومين.",
+     "Files ready to post or print. A post or an ad: two days. Identity: two days."),
 ]
 
 # ---------------------------------------------------------------- packages (prices page)
@@ -220,14 +220,14 @@ PACKAGES = [
          price="250", from_ar="", from_en="", unit_ar="للتصميم", unit_en="per design",
          ar_list=["تصميم واحد", "مقاس مناسب للمنصة", "تعديلين", "ملف جاهز للنشر"],
          en_list=["One design", "Sized for the platform", "Two revisions", "File ready to post"],
-         ar_time="٢-٣ أيام عمل", en_time="2–3 working days", pay="post"),
+         ar_time="يومين", en_time="Two days", pay="post"),
     dict(key="productAd", ar="إعلان منتج احترافي", en="Professional product ad",
          ar_what="المنتج في مشهد، مع المواصفات والسعر في نفس التصميم، عشان الإعلان يتقرا في ثانية.",
          en_what="The product in a scene with its specs and price in the same frame, so it reads in a second.",
          price="400", from_ar="", from_en="", unit_ar="للتصميم", unit_en="per design",
          ar_list=["المنتج مدموج في مشهد", "المواصفات بأيقونات", "السعر جوه التصميم", "تعديلين"],
          en_list=["Product blended into a scene", "Specs shown with icons", "The price inside the design", "Two revisions"],
-         ar_time="٢-٣ أيام عمل", en_time="2–3 working days", pay="productAd"),
+         ar_time="يومين", en_time="Two days", pay="productAd"),
     dict(key="pack12", ar="باقة ١٢ بوست", en="12-post pack",
          ar_what="١٢ تصميم بستايل واحد، تتسلم على دفعات، وحوالي ١٠٠ ج.م للبوست.",
          en_what="Twelve designs in one style, delivered in batches, at about 100 EGP a post.",
@@ -243,14 +243,14 @@ PACKAGES = [
          price="1200", from_ar="", from_en="", unit_ar="للمشروع", unit_en="per project",
          ar_list=["لوجو", "ألوان وخطوط", "دليل استخدام مختصر", "ملفات مفتوحة وجاهزة للطباعة"],
          en_list=["Logo", "Colours and type", "A short usage guide", "Open files, ready to print"],
-         ar_time="أسبوع", en_time="One week", pay="identity", wide=True),
+         ar_time="يومين", en_time="Two days", pay="identity", wide=True),
     dict(key="print", ar="بوستر ومطبوعات", en="Posters and print",
          ar_what="بوستر أو مطبوع بمقاسك، بملف بيتسلّم بالـ bleed عشان يطلع مظبوط من المطبعة.",
          en_what="A poster or print piece at your size, delivered with bleed so it comes out of the press correctly.",
          price="350", from_ar="من", from_en="from", unit_ar="", unit_en="",
          ar_list=["بالمقاس اللي تحتاجه", "ملف بالـ bleed", "جاهز للمطبعة"],
          en_list=["Whatever size you need", "A file with bleed", "Ready for the press"],
-         ar_time="٢-٣ أيام عمل", en_time="2–3 working days", wide=True),
+         ar_time="يومين", en_time="Two days", wide=True),
 ]
 
 INCLUDED = [
@@ -265,8 +265,8 @@ INCLUDED = [
 ]
 
 PAYTERMS = [
-    ("التسليم: ٢-٣ أيام عمل للبوست والإعلان، وأسبوع للهوية البصرية.",
-     "Delivery: 2–3 working days for a post or an ad, one week for a brand identity."),
+    ("التسليم: يومين للبوست والإعلان وللهوية البصرية.",
+     "Delivery: two days for a post, an ad or a brand identity."),
     ("فودافون كاش أو إنستاباي.",
      "Vodafone Cash or InstaPay."),
     ("الأسعار بالجنيه المصري، وبتتأكد قبل بداية الشغل.",
