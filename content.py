@@ -211,3 +211,71 @@ PROCESS = [
      "ملفات جاهزة للنشر أو للطباعة. بوست أو إعلان: ٢ لـ ٣ أيام. هوية: أسبوع.",
      "Files ready to post or print. A post or an ad: two to three days. Identity: one week."),
 ]
+
+# ---------------------------------------------------------------- packages (prices page)
+PACKAGES = [
+    dict(key="post", ar="بوست سوشيال ميديا", en="Social media post",
+         ar_what="تصميم واحد بمقاس المنصة اللي هتنشر عليها، جاهز للنشر على طول.",
+         en_what="One design at the size of the platform you post on, ready to publish.",
+         price="250", from_ar="", from_en="", unit_ar="للتصميم", unit_en="per design",
+         ar_list=["تصميم واحد", "مقاس مناسب للمنصة", "تعديلين", "ملف جاهز للنشر"],
+         en_list=["One design", "Sized for the platform", "Two revisions", "File ready to post"],
+         ar_time="٢-٣ أيام عمل", en_time="2–3 working days", pay="post"),
+    dict(key="productAd", ar="إعلان منتج احترافي", en="Professional product ad",
+         ar_what="المنتج في مشهد، مع المواصفات والسعر في نفس التصميم، عشان الإعلان يتقرا في ثانية.",
+         en_what="The product in a scene with its specs and price in the same frame, so it reads in a second.",
+         price="400", from_ar="", from_en="", unit_ar="للتصميم", unit_en="per design",
+         ar_list=["المنتج مدموج في مشهد", "المواصفات بأيقونات", "السعر جوه التصميم", "تعديلين"],
+         en_list=["Product blended into a scene", "Specs shown with icons", "The price inside the design", "Two revisions"],
+         ar_time="٢-٣ أيام عمل", en_time="2–3 working days", pay="productAd"),
+    dict(key="pack12", ar="باقة ١٢ بوست", en="12-post pack",
+         ar_what="١٢ تصميم بستايل واحد، تتسلم على دفعات، وحوالي ١٠٠ ج.م للبوست.",
+         en_what="Twelve designs in one style, delivered in batches, at about 100 EGP a post.",
+         price="1200", was="1500", from_ar="", from_en="", unit_ar="للباقة", unit_en="per pack",
+         ar_list=["١٢ بوست بستايل متناسق", "تسليم على دفعات", "تعديلين على كل بوست", "ملفات جاهزة للنشر"],
+         en_list=["12 posts in one consistent style", "Delivered in batches", "Two revisions on every post", "Files ready to post"],
+         ar_time="حسب الجدول اللي نتفق عليه", en_time="On the schedule we agree", pay="pack12",
+         feat=True,
+         badges=[dict(ar="الأكثر طلباً", en="Most requested", ghost=False),
+                 dict(ar="توفير ٣٠٠ ج.م", en="Save 300 EGP", ghost=True)]),
+    dict(key="identity", ar="هوية بصرية", en="Brand identity",
+         ar_what="لوجو وألوان وخطوط ودليل استخدام مختصر، عشان أي حاجة تطلع من البراند تبقى شكل واحد.",
+         en_what="A logo, colours, type and a short usage guide, so everything from the brand looks like one brand.",
+         price="1200", from_ar="", from_en="", unit_ar="للمشروع", unit_en="per project",
+         ar_list=["لوجو", "ألوان وخطوط", "دليل استخدام مختصر", "ملفات مفتوحة وجاهزة للطباعة"],
+         en_list=["Logo", "Colours and type", "A short usage guide", "Open files, ready to print"],
+         ar_time="أسبوع", en_time="One week", pay="identity", wide=True),
+    dict(key="print", ar="بوستر ومطبوعات", en="Posters and print",
+         ar_what="بوستر أو مطبوع بمقاسك، بملف بيتسلّم بالـ bleed عشان يطلع مظبوط من المطبعة.",
+         en_what="A poster or print piece at your size, delivered with bleed so it comes out of the press correctly.",
+         price="350", from_ar="من", from_en="from", unit_ar="", unit_en="",
+         ar_list=["بالمقاس اللي تحتاجه", "ملف بالـ bleed", "جاهز للمطبعة"],
+         en_list=["Whatever size you need", "A file with bleed", "Ready for the press"],
+         ar_time="٢-٣ أيام عمل", en_time="2–3 working days", wide=True),
+]
+
+MARQUEE = [("إعلانات منتجات", "Product ads"), ("هوية بصرية", "Brand identity"),
+           ("سوشيال ميديا", "Social media"), ("بوسترات ومطبوعات", "Posters and print"),
+           ("كورس DESF", "DESF course")]
+
+INCLUDED = [
+    ("تعديلين على كل تصميم، جوه نفس الفكرة اللي اتفقنا عليها.",
+     "Two rounds on every design, inside the idea we agreed on."),
+    ("ملفات جاهزة للنشر، أو جاهزة للطباعة بالـ bleed.",
+     "Files ready to post, or ready to print with bleed."),
+    ("السعر بيتأكد بعد ما أشوف التفاصيل، وقبل ما أي شغل يبدأ.",
+     "The price is confirmed once I see the details, before any work starts."),
+    ("الدفع ٥٠٪ مقدم والباقي عند التسليم.",
+     "50% up front, the rest on delivery."),
+]
+
+PAYTERMS = [
+    ("التسليم: ٢-٣ أيام عمل للبوست والإعلان، وأسبوع للهوية البصرية.",
+     "Delivery: 2–3 working days for a post or an ad, one week for a brand identity."),
+    ("فودافون كاش أو إنستاباي.",
+     "Vodafone Cash or InstaPay."),
+    ("الأسعار بالجنيه المصري، وبتتأكد قبل بداية الشغل.",
+     "Prices are in Egyptian pounds and confirmed before work starts."),
+    ("الباقة اللي مش موجودة هنا؟ ابعتلي وأنا أعملك عرض سعر.",
+     "Need something that isn't here? Send me a note and I'll price it."),
+]

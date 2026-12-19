@@ -126,27 +126,36 @@
   }
   function toAr(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 
-  /* ---------- prices ---------- */
+  /* ---------- prices (home: four compact package cards) ---------- */
   function renderPrices() {
     var box = $("#pricesList"); if (!box || typeof PRICES === "undefined") return;
+    box.className = "pkgs-mini";
     box.innerHTML = "";
+    var items = [];
     PRICES.forEach(function (p) {
-      var row = el("div", "prow");
-      var name = el("span", "name"); name.textContent = lang === "en" ? (p.name_en || p.name) : p.name;
-      var dots = el("span", "dots");
-      var val = el("span", "val"); val.textContent = p.price + " " + T("egp");
-      row.appendChild(name); row.appendChild(dots); row.appendChild(val);
-      box.appendChild(row);
-      if (p.pack) {
-        var pr = el("div", "prow");
-        var pn = el("span", "name"); pn.textContent = lang === "en" ? (p.pack.name_en || p.pack.name) : p.pack.name;
-        var pd = el("span", "dots");
-        var pv = el("span", "val");
-        pv.textContent = p.pack.price + " " + T("egp");
-        if (p.pack.was) { var w = el("span", "was"); w.textContent = p.pack.was; pv.appendChild(w); }
-        pr.appendChild(pn); pr.appendChild(pd); pr.appendChild(pv);
-        box.appendChild(pr);
+      items.push({ name: p.name, name_en: p.name_en, price: p.price, unit: p.unit, unit_en: p.unit_en, badge: null });
+      if (p.pack) items.push({ name: p.pack.name, name_en: p.pack.name_en, price: p.pack.price, was: p.pack.was,
+        unit: p.pack.unit, unit_en: p.pack.unit_en, badge: (p.pack.tags && p.pack.tags[0]) || null,
+        badge_en: (p.pack.tags_en && p.pack.tags_en[0]) || null, feat: true });
+    });
+    items.forEach(function (it) {
+      var card = el("a", "pkgmini" + (it.feat ? " is-feat" : ""));
+      card.href = "/prices/";
+      if (it.badge) {
+        var b = el("span", "pm-badge");
+        b.textContent = lang === "en" ? (it.badge_en || it.badge) : it.badge;
+        card.appendChild(b);
       }
+      var name = el("span", "pm-name"); name.textContent = lang === "en" ? (it.name_en || it.name) : it.name;
+      var price = el("span", "pm-price");
+      price.appendChild(D.createTextNode(it.price + " "));
+      var cur = el("small"); cur.textContent = T("egp");
+      price.appendChild(cur);
+      if (it.was) { var wp = el("span", "pm-waspre"); wp.textContent = lang === "en" ? "was" : "بدل"; price.appendChild(wp); var w = el("span", "pm-was"); w.textContent = it.was; price.appendChild(w); }
+      var unit = el("span", "pm-unit");
+      unit.textContent = lang === "en" ? (it.unit_en || "") : (it.unit || "");
+      card.appendChild(name); card.appendChild(price); card.appendChild(unit);
+      box.appendChild(card);
     });
   }
 

@@ -2,7 +2,8 @@
 """Rebuild the DESF pages: one head (fonts, share cards, canonical), the new
 content bands, and the share button. Run from the repo root."""
 import re, os, json, glob
-from content import DESIGN_DETAIL, SERVICES, FAQ, COURSE, PROCESS
+from content import (DESIGN_DETAIL, SERVICES, FAQ, COURSE, PROCESS,
+                     PACKAGES, MARQUEE, INCLUDED, PAYTERMS)
 
 BASE = "https://desf-eg.github.io"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -133,6 +134,92 @@ def work_page(d):
     open(d["path"], "w", encoding="utf-8").write(s)
     return d
 
+
+def marquee_section():
+    def one():
+        out = []
+        for i, (ar, en) in enumerate(MARQUEE):
+            cls = "mq-i alt" if i % 2 else "mq-i"
+            out.append(f'<span class="{cls}" data-en="{esc(en)}">{ar}</span>')
+        return "".join(out)
+    return ('  <div class="marquee" aria-hidden="true">\n    <div class="marquee-track">\n'
+            f'      <div class="mq-set">{one()}</div>\n      <div class="mq-set">{one()}</div>\n'
+            '    </div>\n  </div>\n')
+
+CLOCK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'
+         '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>')
+
+def pkg_card(p):
+    cls = "pkg"
+    if p.get("feat"): cls += " is-feat"
+    if p.get("wide"): cls += " wide"
+    badges = ""
+    if p.get("badges"):
+        badges = '<div class="pkg-badges">' + "".join(
+            f'<span class="pkg-badge{" ghost" if b["ghost"] else ""}" data-en="{esc(b["en"])}">{b["ar"]}</span>'
+            for b in p["badges"]) + "</div>"
+    pre = f'<span class="pre" data-en="{esc(p["from_en"])}">{p["from_ar"]}</span>' if p.get("from_ar") else ""
+    was = f'<span class="was-pre" data-en="was">بدل</span> <span class="was">{p["was"]}</span>' if p.get("was") else ""
+    unit = (f'<span class="per" data-en="{esc(p["unit_en"])}">{p["unit_ar"]}</span>'
+            if p.get("unit_ar") else "")
+    ticks = "".join(f'<li data-en="{esc(e)}">{a}</li>' for a, e in zip(p["ar_list"], p["en_list"]))
+    pay = (f'<a class="pay" data-pay="{p["pay"]}" hidden data-en="Pay now">ادفع دلوقتي</a>'
+           if p.get("pay") else "")
+    return f"""      <article class="{cls}">
+        {badges}
+        <h3 data-en="{esc(p['en'])}">{p['ar']}</h3>
+        <p class="pkg-what" data-en="{esc(p['en_what'])}">{p['ar_what']}</p>
+        <p class="pkg-price">{pre}<span class="num">{p['price']}</span>{was} <span class="cur" data-en="EGP">ج.م</span>{unit}</p>
+        <ul class="ticks">{ticks}</ul>
+        <p class="pkg-time">{CLOCK}<span data-en="{esc(p['en_time'])}">{p['ar_time']}</span></p>
+        <div class="pkg-act">
+          <a class="btn ghost sm" href="/contact/?work={p['key']}" data-en="Order this">اطلب الباقة</a>
+          {pay}
+        </div>
+      </article>"""
+
+def pkg_custom():
+    return """      <article class="pkg pkg-custom">
+        <div>
+          <h3 data-en="Something made to fit">حاجة على مقاسك</h3>
+          <p class="pkg-what" data-en="A series of designs, a whole campaign, or ongoing work every month. Tell me what you need and I'll send a price.">سلسلة تصاميم، حملة كاملة، أو شغل مستمر كل شهر. قولي محتاج إيه وأنا أبعتلك السعر.</p>
+        </div>
+        <a class="btn ghost sm" href="/contact/" data-en="Ask for a price">اطلب عرض سعر</a>
+      </article>"""
+
+def facts_strip():
+    return """      <div class="facts">
+        <span class="fact"><b data-en="4">٤</b><span data-en="packages">باقات</span></span>
+        <span class="fact"><b>250</b><span data-en="EGP and up">ج.م وطالع</span></span>
+        <span class="fact"><b data-en="2–3">٢-٣</b><span data-en="days to deliver">أيام للتسليم</span></span>
+      </div>"""
+
+
+PROOF = [("msi-gaming-pc", "msi", "تجميعة MSI Gaming PC", "MSI Gaming PC build"),
+         ("adidas-hoodie", "hoodie", "هودي Adidas", "Adidas hoodie"),
+         ("shawarma-ad", "shawarma", "إعلان شاورما", "Shawarma ad")]
+
+def proof_section():
+    figs = []
+    for slug, img, ar, en in PROOF:
+        figs.append(
+            '        <figure class="pitem">\n'
+            f'          <a href="/work/{slug}/">\n'
+            f'            <img src="/images/w/{img}-640.webp" alt="{ar}" width="640" height="640" loading="lazy" decoding="async">\n'
+            f'            <figcaption><span data-en="{esc(en)}">{ar}</span><span class="pgo" aria-hidden="true">&#8599;</span></figcaption>\n'
+            '          </a>\n'
+            '        </figure>')
+    return ('  <section class="band band-tight" id="proof">\n    <div class="shell">\n'
+            '      <div class="band-h">\n        <div class="bh-t">\n'
+            '          <h2 data-en="From the work">من الشغل</h2>\n'
+            '          <p class="band-sub" data-en="A few of the designs the packages above turn into.">شوية من التصاميم اللي الباقات اللي فوق بتطلع زيها.</p>\n'
+            '        </div>\n'
+            '        <a class="tlink" href="/work/" data-en="See all the work">شوف كل الأعمال</a>\n      </div>\n'
+            '      <div class="proof">\n' + "\n".join(figs) + '\n      </div>\n    </div>\n  </section>\n')
+
+def two_ticks(items):
+    return "".join(f'<li data-en="{esc(en)}">{ar}</li>' for ar, en in items)
+
 # ---------------------------------------------------------------- sections
 def svc_section():
     arts = []
@@ -225,11 +312,14 @@ def build_home():
     </div>
   </section>
 
-''' + svc_section() + '''
+''' + marquee_section() + svc_section() + '''
   <section class="band" id="prices">
     <div class="shell">
       <div class="band-h">
-        <h2 data-en="Prices">الأسعار</h2>
+        <div class="bh-t">
+          <h2 data-en="Prices">الأسعار</h2>
+          <p class="band-sub" data-en="Clear packages, everything written before we start.">باقات واضحة، وكل حاجة مكتوبة قبل ما نبدأ.</p>
+        </div>
         <a class="tlink" href="/prices/" data-en="All the details">كل التفاصيل</a>
       </div>
       <div class="prices" id="pricesList"></div>
@@ -287,12 +377,61 @@ def build_home():
 def build_prices():
     p = "prices/index.html"
     s = open(p, encoding="utf-8").read()
-    anchor = '  <section class="band">\n    <div class="shell two-col">'
-    s = s.replace(anchor, svc_section() + anchor, 1)
-    s = s.replace('  <section class="band contact">', faq_section() + '  <section class="band contact">', 1)
-    s = s.replace('class="btn" href="https://wa.me/201200819703" target="_blank" rel="noopener" data-en="Order on WhatsApp"',
-                  'class="btn" href="/contact/" data-en="Send the brief"')
-    s = s.replace('اطلب تصميم على واتساب</a>', 'ابعت الطلب</a>')
+    main_start = s.index('<main id="main">')
+    main_end = s.index('</main>') + len('</main>')
+    cards = "\n".join(pkg_card(x) for x in PACKAGES)
+    main = f'''<main id="main">
+  <section class="phero phero-prices">
+    <div class="shell">
+      <p class="eyebrow" data-en="Prices, payment and revisions">الأسعار والدفع والتعديلات</p>
+      <h1 data-en="Prices">الأسعار</h1>
+      <p class="lead" data-en="Clear packages, and everything written down before we start, so nothing comes up halfway.">باقات واضحة، وكل حاجة مكتوبة قبل ما نبدأ، عشان مفيش حاجة تطلع في النص.</p>
+{facts_strip()}
+    </div>
+  </section>
+{marquee_section()}
+  <section class="band" id="packages">
+    <div class="shell">
+      <div class="band-h">
+        <div class="bh-t">
+          <h2 data-en="Packages">الباقات</h2>
+          <p class="band-sub" data-en="Pick what fits, or send a note and I'll put a package together.">اختار اللي يناسبك، أو ابعتلي وأنا أظبطلك باقة.</p>
+        </div>
+      </div>
+      <div class="pkgs">
+{cards}
+{pkg_custom()}
+      </div>
+    </div>
+  </section>
+{proof_section()}
+  <section class="band band-tight" id="terms">
+    <div class="shell two-col">
+      <div>
+        <h2 class="sec-h" data-en="In every package">في كل باقة</h2>
+        <ul class="ticks">{two_ticks(INCLUDED)}</ul>
+      </div>
+      <div>
+        <h2 class="sec-h" data-en="Payment and delivery">الدفع والتسليم</h2>
+        <ul class="ticks">{two_ticks(PAYTERMS)}</ul>
+      </div>
+    </div>
+  </section>
+{faq_section()}
+  <section class="band contact">
+    <div class="shell">
+      <h2 class="contact-h" data-en="Tell me what you need and I'll confirm the price before anything starts.">قولي محتاج إيه وأنا أأكد السعر قبل ما نبدأ.</h2>
+      <div class="contact-act">
+        <a class="btn" href="/contact/" data-en="Send the brief">ابعت الطلب</a>
+        <a class="tlink" href="/work/" data-en="See the work first">شوف الأعمال الأول</a>
+      </div>
+    </div>
+  </section>
+</main>'''
+    s = s[:main_start] + main + s[main_end:]
+    s = s.replace('<script src="/assets/data.js"></script>', '<script src="/assets/data.js" defer></script>')
+    s = s.replace('<script src="/assets/data-projects.js"></script>', '<script src="/assets/data-projects.js" defer></script>')
+    s = s.replace('<script src="/assets/v3.js"></script>', '<script src="/assets/v3.js" defer></script>')
     open(p, "w", encoding="utf-8").write(s)
 
 def build_about():
@@ -408,6 +547,14 @@ def main():
                 f'sizes="(max-width:700px) 46vw, 30vw" src="/images/w/{name}-640.webp"')
     s = re.sub(r'src="/images/thumbs/([a-z0-9-]+)\.webp"', thumb, s)
     open("work/index.html", "w", encoding="utf-8").write(s)
+    # 4. the motion layer on every page
+    for f in ["index.html", "work/index.html", "prices/index.html", "about/index.html",
+              "contact/index.html", "contact/thanks/index.html", "course.html", "404.html"] + works:
+        t = open(f, encoding="utf-8").read()
+        if "/assets/motion.js" in t:
+            continue
+        t = t.replace("</body>", '<script src="/assets/motion.js" defer></script>\n</body>')
+        open(f, "w", encoding="utf-8").write(t)
     print("built", len(works), "work pages")
 
 if __name__ == "__main__":
