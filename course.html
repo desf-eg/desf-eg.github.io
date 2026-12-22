@@ -12,63 +12,61 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preload" href="/assets/fonts/plex-ar-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-semibold.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DESF">
-<meta property="og:url" content="https://desf-eg.github.io/course.html">
-<meta property="og:title" content="الكورس · DESF">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DESF">
+<meta property="og:url" content="https://desf-eg.github.io/course.html"><meta property="og:title" content="الكورس · DESF">
 <meta property="og:description" content="كورس DESF من الصفر للمصمم: حلقات قصيرة في أساسيات التصميم.">
-<meta property="og:image" content="https://desf-eg.github.io/images/og/course.jpg">
+<meta property="og:image" content="https://desf-eg.github.io/images/og/home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="الكورس · DESF">
 <meta name="twitter:description" content="كورس DESF من الصفر للمصمم: حلقات قصيرة في أساسيات التصميم.">
-<meta name="twitter:image" content="https://desf-eg.github.io/images/og/course.jpg">
+<meta name="twitter:image" content="https://desf-eg.github.io/images/og/home.jpg">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/v4.css">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("splash")==="1")document.documentElement.setAttribute("data-splash","skip")}catch(e){}</script>
 <link rel="stylesheet" href="/assets/course.css">
-<script src="/assets/v4.js" defer></script>
+<link rel="stylesheet" href="/assets/v5.css">
+<script src="/assets/v5.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="mast"><div class="shell mast-in">
+<header class="hd" id="hd"><div class="shell hd-in">
   <a class="brand" href="/">DESF</a>
   <nav class="nav" id="nav"><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course" aria-current="page">الكورس</a></nav>
-  <div class="mast-act">
+  <div class="hd-act">
+    <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي" data-en-title="Dark mode">
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
     <button class="lang" id="langBtn" type="button" aria-label="English">EN</button>
-    <a class="order-link" href="/order/" data-en="Start an order">اطلب تصميم</a>
+    <a class="btn btn--brand hd-cta" href="/order/" data-en="Start an order">اطلب تصميم</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
   </div>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
 </div></header>
+<div class="mob-cta"><a class="btn btn--brand" href="/order/" data-en="Start an order">اطلب تصميم</a></div>
 <main id="main">
-<section class="shell phead">
-<p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span>/</span><span data-en="Course">الكورس</span></p>
-<h1 data-en="FROM ZERO TO DESIGNER">FROM ZERO TO DESIGNER</h1>
-<p class="lead" data-en="A graphic design series from zero: each episode breaks down one design rule on a real design, and ends with a challenge in the comments.">سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.</p>
+<section class="shell ph">
+  <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="Course">الكورس</span></p>
+  <h1 class="rv" data-en="FROM ZERO TO DESIGNER">FROM ZERO TO DESIGNER</h1>
+  <p class="lead rv" style="--i:1" data-en="A graphic design series from zero: each episode breaks down one design rule on a real design, and ends with a challenge in the comments.">سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.</p>
 </section>
-<section class="shell sec" style="padding-top:0">
-<div class="sec-head"><span class="sec-idx num">01</span><h2 class="sec-title" data-en="Episodes">الحلقات</h2>
-<p class="sec-note" data-en="Four episodes so far, each under three minutes.">أربع حلقات لحد دلوقتي، كل واحدة أقل من تلات دقايق.</p></div>
-<ul class="ep-list"><li class="ep-row"><button class="ep" type="button" data-src="videos/ep01.mp4" data-q480="videos/ep01-480.mp4" data-q360="videos/ep01-360.mp4" data-poster="images/course/ep01.jpg" data-t="ep1_t" data-dl="DESF-EP01.mp4" aria-label="شغّل الحلقة">
-<span class="ep-num num">01</span>
-<span class="ep-shot"><img src="images/course/ep01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
-<span class="ep-title" data-en="Episode 1 — Why does one image make you buy?">الحلقة ١ — ليه صورة واحدة بتخليك تشتري؟</span>
-<span class="ep-dur num" data-en="1:43">١:٤٣</span>
-</button></li><li class="ep-row"><button class="ep" type="button" data-src="videos/ep02.mp4" data-q480="videos/ep02-480.mp4" data-q360="videos/ep02-360.mp4" data-poster="images/course/ep02-poster.jpg" data-t="ep2_t" data-dl="DESF-EP02.mp4" aria-label="شغّل الحلقة">
-<span class="ep-num num">02</span>
-<span class="ep-shot"><img src="images/course/ep02-poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
-<span class="ep-title" data-en="Episode 2 — Elements of design">الحلقة ٢ — عناصر التصميم</span>
-<span class="ep-dur num" data-en="1:59">١:٥٩</span>
-</button></li><li class="ep-row"><button class="ep" type="button" data-src="videos/ep03.mp4" data-q480="videos/ep03-480.mp4" data-q360="videos/ep03-360.mp4" data-poster="images/course/ep03-poster.jpg" data-t="ep3_t" data-dl="DESF-EP03.mp4" aria-label="شغّل الحلقة">
-<span class="ep-num num">03</span>
-<span class="ep-shot"><img src="images/course/ep03-poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
-<span class="ep-title" data-en="Episode 3 — Contrast">الحلقة ٣ — التباين</span>
-<span class="ep-dur num" data-en="2:15">٢:١٥</span>
-</button></li><li class="ep-row"><button class="ep" type="button" data-src="videos/ep04.mp4" data-q480="videos/ep04-480.mp4" data-q360="videos/ep04-360.mp4" data-poster="images/course/ep04-poster.jpg" data-t="ep4_t" data-dl="DESF-EP04.mp4" aria-label="شغّل الحلقة">
-<span class="ep-num num">04</span>
-<span class="ep-shot"><img src="images/course/ep04-poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
-<span class="ep-title" data-en="Episode 4 — Alignment">الحلقة ٤ — محاذاة</span>
-<span class="ep-dur num" data-en="2:15">٢:١٥</span>
-</button></li><li class="ep-row ep-soon"><div class="ep"><span class="ep-num num">05</span><span class="ep-shot"></span><span class="ep-title" data-en="Coming soon">قريباً</span><span class="ep-dur"></span></div></li></ul>
+<section class="shell sec" style="padding-top:clamp(1rem,2vw,1.6rem)">
+  <div class="sec-hd rv"><div><h2 data-en="Episodes">الحلقات</h2><p data-en="Four episodes so far, each under three minutes.">أربع حلقات لحد دلوقتي، كل واحدة أقل من تلات دقايق.</p></div></div>
+  <ul class="ep-grid"><li class="ep-card rv"><button class="ep" type="button" data-src="videos/ep01.mp4" data-q480="videos/ep01-480.mp4" data-q360="videos/ep01-360.mp4" data-poster="images/course/ep01.jpg" data-t="ep1_t" data-dl="DESF-EP01.mp4" aria-label="شغّل الحلقة">
+  <span class="ep-shot"><img src="images/course/ep01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
+  <span class="ep-body"><span class="ep-t"><span class="ep-num num">01</span><strong data-en="Episode 1 — Why does one image make you buy?">الحلقة ١ — ليه صورة واحدة بتخليك تشتري؟</strong></span><span class="ep-dur num" data-en="1:43">١:٤٣</span></span>
+</button></li><li class="ep-card rv"><button class="ep" type="button" data-src="videos/ep02.mp4" data-q480="videos/ep02-480.mp4" data-q360="videos/ep02-360.mp4" data-poster="images/course/ep02-poster.jpg" data-t="ep2_t" data-dl="DESF-EP02.mp4" aria-label="شغّل الحلقة">
+  <span class="ep-shot"><img src="images/course/ep02-poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
+  <span class="ep-body"><span class="ep-t"><span class="ep-num num">02</span><strong data-en="Episode 2 — Elements of design">الحلقة ٢ — عناصر التصميم</strong></span><span class="ep-dur num" data-en="1:59">١:٥٩</span></span>
+</button></li><li class="ep-card rv"><button class="ep" type="button" data-src="videos/ep03.mp4" data-q480="videos/ep03-480.mp4" data-q360="videos/ep03-360.mp4" data-poster="images/course/ep03-poster.jpg" data-t="ep3_t" data-dl="DESF-EP03.mp4" aria-label="شغّل الحلقة">
+  <span class="ep-shot"><img src="images/course/ep03-poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
+  <span class="ep-body"><span class="ep-t"><span class="ep-num num">03</span><strong data-en="Episode 3 — Contrast">الحلقة ٣ — التباين</strong></span><span class="ep-dur num" data-en="2:15">٢:١٥</span></span>
+</button></li><li class="ep-card rv"><button class="ep" type="button" data-src="videos/ep04.mp4" data-q480="videos/ep04-480.mp4" data-q360="videos/ep04-360.mp4" data-poster="images/course/ep04-poster.jpg" data-t="ep4_t" data-dl="DESF-EP04.mp4" aria-label="شغّل الحلقة">
+  <span class="ep-shot"><img src="images/course/ep04-poster.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
+  <span class="ep-body"><span class="ep-t"><span class="ep-num num">04</span><strong data-en="Episode 4 — Alignment">الحلقة ٤ — محاذاة</strong></span><span class="ep-dur num" data-en="2:15">٢:١٥</span></span>
+</button></li><li class="ep-card ep-soon rv"><div class="ep">
+  <span class="ep-shot"></span>
+  <span class="ep-body"><span class="ep-t"><span class="ep-num num">05</span><strong data-en="Coming soon">قريباً</strong></span><span class="ep-dur"></span></span>
+</div></li></ul>
 </section>
 </main>
 <dialog id="epPlayer" aria-label="مشغّل الحلقة">
@@ -120,13 +118,10 @@
   </div>
 </dialog>
 
-<footer class="foot">
-  <div class="shell foot-in">
-    <span class="brand" style="font-size:.8rem">DESF</span>
-    <span class="foot-links"><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a><a href="/order/" data-en="Order">اطلب تصميم</a></span>
-  </div>
-  <div class="shell colophon">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div>
-</footer>
+<footer class="ft"><div class="shell ft-in">
+  <span class="brand" style="font-size:.85rem">DESF</span>
+  <nav><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a><a href="/order/" data-en="Order">اطلب تصميم</a></nav>
+</div><div class="shell ft-note">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div></footer>
 <script src="/assets/data.js"></script>
 <script>
 var lang = (document.documentElement.lang === "en") ? "en" : "ar";

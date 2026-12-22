@@ -22,22 +22,33 @@
 <meta name="twitter:description" content="إعلانات منتجات وهوية بصرية لمحلات وبراندات صغيرة. تصميم يتقرا في ثانية، وتسليم في يومين.">
 <meta name="twitter:image" content="https://desf-eg.github.io/images/og/home.jpg">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("splash")==="1")document.documentElement.setAttribute("data-splash","skip")}catch(e){}</script>
 <link rel="stylesheet" href="/assets/v5.css">
 <script src="/assets/v5.js" defer></script>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-in">
+  <div class="splash-logo"><span class="sl" style="--i:0">D</span><span class="sl" style="--i:1">E</span><span class="sl" style="--i:2">S</span><span class="sl" style="--i:3">F</span></div>
+  <div class="splash-bar"><i></i></div>
+</div></div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="hd" id="hd"><div class="shell hd-in">
   <a class="brand" href="/">DESF</a>
   <nav class="nav" id="nav"><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a></nav>
   <div class="hd-act">
+    <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي" data-en-title="Dark mode">
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
     <button class="lang" id="langBtn" type="button" aria-label="English">EN</button>
-    <a class="btn btn--brand" href="/order/" data-en="Start an order">اطلب تصميم</a>
+    <a class="btn btn--brand hd-cta" href="/order/" data-en="Start an order">اطلب تصميم</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
   </div>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
 </div></header>
+<div class="mob-cta"><a class="btn btn--brand" href="/order/" data-en="Start an order">اطلب تصميم</a></div>
 <main id="main">
 <section class="shell hero">
+  <div class="hero-copy">
   <div class="hero-top rv"><span class="pill"><i></i><span data-en="Available for work">متاح لشغل جديد</span></span></div>
   <h1 class="rv" style="--i:1" data-en="An ad that reads in a second.">إعلان يتقرا في ثانية.</h1>
   <p class="hero-lead rv" style="--i:2" data-en="I am Saif Badawi. I design product ads and brand identities for small shops and young brands: one clear idea, no clutter, files ready to post.">أنا سيف بدوي. بصمّم إعلانات منتجات وهوية بصرية لمحلات وبراندات صغيرة: فكرة واضحة، بدون زحمة، وملفات جاهزة للنشر.</p>
@@ -46,9 +57,15 @@
     <a class="btn btn--ghost" href="/work/" data-en="See the work">شوف الأعمال</a>
   </div>
   <div class="hero-note rv" style="--i:4">
-    <span data-en="Delivery in two days">التسليم يومين</span>
-    <span data-en="Two revisions on every design">تعديلين على كل تصميم</span>
-    <span data-en="Prices from 250 EGP">الأسعار من ٢٥٠ ج.م</span>
+    <span data-en="Product ads and brand identity">إعلانات منتجات وهوية بصرية</span>
+    <span data-en="Prices from 250 EGP">من 250 ج.م</span>
+    <span data-en="Delivery in two days">تسليم يومين</span>
+    <span data-en="I reply within a day">رد في يوم</span>
+  </div>
+  </div>
+  <div class="hero-media rv" style="--i:2" aria-hidden="true">
+    <img class="hm-back" src="/images/w/hoodie-640.webp" alt="" loading="eager">
+    <img class="hm-front" src="/images/w/msi-640.webp" alt="" loading="eager">
   </div>
 </section>
 
@@ -153,33 +170,29 @@
   <ul class="pcard-ul"><li data-en="Whatever size you need">بالمقاس اللي تحتاجه</li><li data-en="A file with bleed">ملف بالـ bleed</li><li data-en="Ready for the press">جاهز للمطبعة</li></ul>
   <a class="btn btn--brand btn--block" href="/order/?pack=print" data-en="Order this package">اطلب الباقة</a>
   <span class="pcard-note" data-en="Two days">التسليم: يومين</span>
-</article></div>
+</article><a class="card custom-card rv" href="/order/?custom=1">
+  <h3 data-en="None of the packages?">مش عايز حاجة من الباقات؟</h3>
+  <p data-en="Write what you have in mind in your own words, and it reaches me with the order.">اكتب اللي في دماغك بكلامك انت، ويوصلني مع الطلب.</p>
+  <span class="btn btn--ghost" data-en="Write it">اكتبه</span>
+</a></div>
 </section>
 
 <section class="shell sec">
   <div class="sec-hd rv">
-    <div><h2 data-en="How it goes">الشغل بيمشي إزاي</h2><p data-en="From your first message to the files in your hand.">من أول رسالة لحد الملفات في إيدك.</p></div>
+    <div><h2 data-en="After you order">بعد ما تبعت الطلب</h2><p data-en="Three steps, and you know the price and the date before anything starts.">تلات خطوات، وبتعرف السعر والمعاد قبل ما أي شغل يبدأ.</p></div>
   </div>
-  <div class="grid grid--steps"><article class="card scard rv" style="--i:0">
+  <div class="grid grid--work"><article class="card scard rv" style="--i:0">
   <b class="num">01</b>
-  <h3 data-en="You send the brief">تبعت الطلب</h3>
-  <p data-en="Your name, the kind of work, the product, the date and the budget. It comes straight to my inbox.">اسمك، نوع الشغل، المنتج، الميعاد، والميزانية. اللي هتكتبه بيوصلني على الإيميل على طول.</p>
+  <h3 data-en="Send the order">تبعت الطلب</h3>
+  <p data-en="Name, phone, address and what you need. It reaches my inbox straight away.">الاسم والتليفون والعنوان واللي محتاجه. الطلب بيوصلني على الإيميل على طول.</p>
 </article><article class="card scard rv" style="--i:1">
   <b class="num">02</b>
-  <h3 data-en="I reply and fix the price">أرد وأأكد السعر</h3>
-  <p data-en="Once I have the details I confirm the price and the date before anything starts, with 50% up front.">بعد ما أشوف التفاصيل بأكد السعر والميعاد قبل ما أي شغل يبدأ، والدفع ٥٠٪ مقدم.</p>
+  <h3 data-en="I reply within a day">أرد عليك في يوم</h3>
+  <p data-en="We fix the price and the date, and the work starts after 50% up front.">بنأكد السعر والميعاد، والشغل بيبدأ بعد ٥٠٪ مقدم.</p>
 </article><article class="card scard rv" style="--i:2">
   <b class="num">03</b>
-  <h3 data-en="First draft">أول تصور</h3>
-  <p data-en="I put the first version together and send it over for you to look at.">بجهز الشكل الأول وتبعتهولك تشوفه وتقول رأيك.</p>
-</article><article class="card scard rv" style="--i:3">
-  <b class="num">04</b>
-  <h3 data-en="Revisions">التعديلات</h3>
-  <p data-en="Two rounds on the design, until it lands where you want it.">تعديلين على التصميم، لحد ما يوصل للشكل اللي في دماغك.</p>
-</article><article class="card scard rv" style="--i:4">
-  <b class="num">05</b>
-  <h3 data-en="Delivery">التسليم</h3>
-  <p data-en="Files ready to post or print. A post or an ad: two days. Identity: two days.">ملفات جاهزة للنشر أو للطباعة. بوست أو إعلان: يومين. هوية: يومين.</p>
+  <h3 data-en="Delivered in two days">التسليم في يومين</h3>
+  <p data-en="Files ready to post or to print, with two revisions on every design.">ملفات جاهزة للنشر أو للطباعة، ومعاها تعديلين على كل تصميم.</p>
 </article></div>
 </section>
 

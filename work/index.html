@@ -12,10 +12,8 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preload" href="/assets/fonts/plex-ar-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-semibold.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DESF">
-<meta property="og:url" content="https://desf-eg.github.iowork/index.html">
-<meta property="og:title" content="الأعمال · DESF">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DESF">
+<meta property="og:url" content="https://desf-eg.github.iowork/index.html"><meta property="og:title" content="الأعمال · DESF">
 <meta property="og:description" content="تصاميم سيف بدوي: إعلانات منتجات، هوية بصرية، وتصاميم رياضية، كل تصميم بصفحته.">
 <meta property="og:image" content="https://desf-eg.github.io/images/og/home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -24,107 +22,139 @@
 <meta name="twitter:description" content="تصاميم سيف بدوي: إعلانات منتجات، هوية بصرية، وتصاميم رياضية، كل تصميم بصفحته.">
 <meta name="twitter:image" content="https://desf-eg.github.io/images/og/home.jpg">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/v4.css">
-<script src="/assets/v4.js" defer></script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("splash")==="1")document.documentElement.setAttribute("data-splash","skip")}catch(e){}</script>
+<link rel="stylesheet" href="/assets/v5.css">
+<script src="/assets/v5.js" defer></script>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-in">
+  <div class="splash-logo"><span class="sl" style="--i:0">D</span><span class="sl" style="--i:1">E</span><span class="sl" style="--i:2">S</span><span class="sl" style="--i:3">F</span></div>
+  <div class="splash-bar"><i></i></div>
+</div></div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="mast"><div class="shell mast-in">
+<header class="hd" id="hd"><div class="shell hd-in">
   <a class="brand" href="/">DESF</a>
   <nav class="nav" id="nav"><a href="/work/" data-en="Work" aria-current="page">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a></nav>
-  <div class="mast-act">
+  <div class="hd-act">
+    <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي" data-en-title="Dark mode">
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
     <button class="lang" id="langBtn" type="button" aria-label="English">EN</button>
-    <a class="order-link" href="/order/" data-en="Start an order">اطلب تصميم</a>
+    <a class="btn btn--brand hd-cta" href="/order/" data-en="Start an order">اطلب تصميم</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
   </div>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
 </div></header>
+<div class="mob-cta"><a class="btn btn--brand" href="/order/" data-en="Start an order">اطلب تصميم</a></div>
 <main id="main">
-<section class="shell phead">
-<p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span>/</span><span data-en="Work">أعمالي</span></p>
-<h1 data-en="Work">الأعمال</h1>
-<p class="lead" data-en="Eleven designs, each with its own page: what the design does and why every element is there.">أحد عشر تصميم، وكل واحد بصفحته: التصميم بيعمل إيه وليه كل عنصر موجود.</p>
+<section class="shell ph">
+  <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="Work">أعمالي</span></p>
+  <h1 class="rv" data-en="Work">الأعمال</h1>
+  <p class="lead rv" style="--i:1" data-en="Eleven designs, each with its own page: what the design does and why every element is there.">أحد عشر تصميم، وكل واحد بصفحته: التصميم بيعمل إيه وليه كل عنصر موجود.</p>
 </section>
-<section class="shell sec" style="padding-top:0">
-<div class="rows"><a class="wrow" href="/work/msi-gaming-pc/">
-<span class="wrow-i num">01</span>
-<span><span class="wrow-t" data-en="MSI Gaming PC build">تجميعة MSI Gaming PC</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="A gaming build ad: specs and price in the same layout.">إعلان منتج لتجميعة جيمنج: المواصفات والسعر في نفس التصميم.</span>
-<span class="wrow-th"><img src="/images/w/msi-640.webp" alt="تجميعة MSI Gaming PC" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/apple-cider-vinegar/">
-<span class="wrow-i num">02</span>
-<span><span class="wrow-t" data-en="Apple cider vinegar">خل التفاح</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="An apple cider vinegar ad: the bottle with the fruit around it.">إعلان خل تفاح: المنتج مع التفاح والخامات الطبيعية حواليه.</span>
-<span class="wrow-th"><img src="/images/w/vinegar-640.webp" alt="خل التفاح" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/coconut-oil/">
-<span class="wrow-i num">03</span>
-<span><span class="wrow-t" data-en="Coconut oil">زيت جوز الهند</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="A coconut oil ad: the product with its ingredients and benefits.">إعلان زيت جوز هند: المنتج مع المكونات وقايمة الفوايد.</span>
-<span class="wrow-th"><img src="/images/w/coconut-640.webp" alt="زيت جوز الهند" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/adidas-hoodie/">
-<span class="wrow-i num">04</span>
-<span><span class="wrow-t" data-en="Adidas hoodie">هودي Adidas</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="A hoodie ad: the product on a lit podium.">إعلان هودي: المنتج على منصة بإضاءة استوديو.</span>
-<span class="wrow-th"><img src="/images/w/hoodie-640.webp" alt="هودي Adidas" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/amd-ryzen-earbuds/">
-<span class="wrow-i num">05</span>
-<span><span class="wrow-t" data-en="AMD Ryzen RZ-09 earbuds">سماعات AMD Ryzen RZ-09</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="An earbuds ad: the product with its specs and price.">إعلان سماعات: المنتج بإضاءة برتقالي مع المواصفات والسعر.</span>
-<span class="wrow-th"><img src="/images/w/earbuds-640.webp" alt="سماعات AMD Ryzen RZ-09" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/ronaldo-1000-goals/">
-<span class="wrow-i num">06</span>
-<span><span class="wrow-t" data-en="Cristiano Ronaldo — 1000 goals">كريستيانو رونالدو — الهدف ١٠٠٠</span><span class="wrow-c" data-en="Sports designs">تصاميم رياضية</span></span>
-<span class="wrow-d" data-en="A sports design built around the player&#x27;s career numbers.">تصميم رياضي بأرقام مسيرة اللاعب مع صورته.</span>
-<span class="wrow-th"><img src="/images/w/ronaldo-640.webp" alt="كريستيانو رونالدو — الهدف ١٠٠٠" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/ronaldo-manchester-united/">
-<span class="wrow-i num">07</span>
-<span><span class="wrow-t" data-en="Cristiano Ronaldo — Manchester United">كريستيانو رونالدو — مانشستر يونايتد</span><span class="wrow-c" data-en="Sports designs">تصاميم رياضية</span></span>
-<span class="wrow-d" data-en="A sports design on the player&#x27;s Manchester United years.">تصميم رياضي عن فترة اللاعب مع مانشستر يونايتد.</span>
-<span class="wrow-th"><img src="/images/w/ronaldo-united-640.webp" alt="كريستيانو رونالدو — مانشستر يونايتد" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/clover-honey/">
-<span class="wrow-i num">08</span>
-<span><span class="wrow-t" data-en="Clover honey">عسل نوار البرسيم</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="A honey ad: the jar with honeycomb and a benefits list.">إعلان عسل: البرطمان مع شمع العسل وقايمة الفوايد.</span>
-<span class="wrow-th"><img src="/images/w/honey-640.webp" alt="عسل نوار البرسيم" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/adizero-adios-pro-3/">
-<span class="wrow-i num">09</span>
-<span><span class="wrow-t" data-en="Adidas Adizero Adios Pro 3">Adidas Adizero Adios Pro 3</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="A running shoe ad: the product with specs and price.">إعلان حذاء جري: المنتج بمواصفاته وسعره.</span>
-<span class="wrow-th"><img src="/images/w/adizero-640.webp" alt="Adidas Adizero Adios Pro 3" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/shawarma-ad/">
-<span class="wrow-i num">10</span>
-<span><span class="wrow-t" data-en="Shawarma ad">إعلان شاورما</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="A shawarma ad: the plate in the middle, with the shop&#x27;s number.">إعلان شاورما: الطبق في نص التصميم مع رقم المحل.</span>
-<span class="wrow-th"><img src="/images/w/shawarma-640.webp" alt="إعلان شاورما" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
-</a><a class="wrow" href="/work/big-chips-ad/">
-<span class="wrow-i num">11</span>
-<span><span class="wrow-t" data-en="Big Chips ad">إعلان بيج شيبس</span><span class="wrow-c" data-en="Product ads">إعلانات منتجات</span></span>
-<span class="wrow-d" data-en="A chips ad: the bag in the brand&#x27;s colours.">إعلان شيبس: كيس المنتج بألوان العلامة.</span>
-<span class="wrow-th"><img src="/images/w/chips-640.webp" alt="إعلان بيج شيبس" width="640" height="640" loading="lazy" decoding="async"></span>
-<span class="wrow-go" aria-hidden="true">↗</span>
+<section class="shell sec" style="padding-top:clamp(1rem,2vw,1.6rem)">
+  <div class="grid grid--work"><a class="card wcard rv" style="--i:0" href="/work/msi-gaming-pc/">
+  <span class="wcard-media" style="background:#131216">
+    <img src="/images/w/msi-640.webp" alt="تجميعة MSI Gaming PC" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="MSI Gaming PC build">تجميعة MSI Gaming PC</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:1" href="/work/apple-cider-vinegar/">
+  <span class="wcard-media" style="background:#81722c">
+    <img src="/images/w/vinegar-640.webp" alt="خل التفاح" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Apple cider vinegar">خل التفاح</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:2" href="/work/coconut-oil/">
+  <span class="wcard-media" style="background:#1b6dba">
+    <img src="/images/w/coconut-640.webp" alt="زيت جوز الهند" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Coconut oil">زيت جوز الهند</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:3" href="/work/adidas-hoodie/">
+  <span class="wcard-media" style="background:#030303">
+    <img src="/images/w/hoodie-640.webp" alt="هودي Adidas" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Adidas hoodie">هودي Adidas</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:4" href="/work/amd-ryzen-earbuds/">
+  <span class="wcard-media" style="background:#000000">
+    <img src="/images/w/earbuds-640.webp" alt="سماعات AMD Ryzen RZ-09" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="AMD Ryzen RZ-09 earbuds">سماعات AMD Ryzen RZ-09</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:5" href="/work/ronaldo-1000-goals/">
+  <span class="wcard-media" style="background:#000000">
+    <img src="/images/w/ronaldo-640.webp" alt="كريستيانو رونالدو — الهدف ١٠٠٠" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Cristiano Ronaldo — 1000 goals">كريستيانو رونالدو — الهدف ١٠٠٠</span><span class="wcard-c" data-en="Sports designs">تصاميم رياضية</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:6" href="/work/ronaldo-manchester-united/">
+  <span class="wcard-media" style="background:#50090a">
+    <img src="/images/w/ronaldo-united-640.webp" alt="كريستيانو رونالدو — مانشستر يونايتد" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Cristiano Ronaldo — Manchester United">كريستيانو رونالدو — مانشستر يونايتد</span><span class="wcard-c" data-en="Sports designs">تصاميم رياضية</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:7" href="/work/clover-honey/">
+  <span class="wcard-media" style="background:#181a02">
+    <img src="/images/w/honey-640.webp" alt="عسل نوار البرسيم" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Clover honey">عسل نوار البرسيم</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:8" href="/work/adizero-adios-pro-3/">
+  <span class="wcard-media" style="background:#030304">
+    <img src="/images/w/adizero-640.webp" alt="Adidas Adizero Adios Pro 3" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Adidas Adizero Adios Pro 3">Adidas Adizero Adios Pro 3</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:9" href="/work/shawarma-ad/">
+  <span class="wcard-media" style="background:#722f08">
+    <img src="/images/w/shawarma-640.webp" alt="إعلان شاورما" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Shawarma ad">إعلان شاورما</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
+</a><a class="card wcard rv" style="--i:10" href="/work/big-chips-ad/">
+  <span class="wcard-media" style="background:#157d5f">
+    <img src="/images/w/chips-640.webp" alt="إعلان بيج شيبس" width="640" height="640" loading="lazy" decoding="async">
+  </span>
+  <span class="wcard-body">
+    <span><span class="wcard-t" data-en="Big Chips ad">إعلان بيج شيبس</span><span class="wcard-c" data-en="Product ads">إعلانات منتجات</span></span>
+    <span class="wcard-go" aria-hidden="true">↗</span>
+  </span>
 </a></div>
 </section>
-<section class="shell closing">
-<h2 data-en="Have an idea? Send the order and I reply within a day.">عندك فكرة؟ ابعت الطلب، وأنا برد عليك في يوم.</h2>
-<div class="closing-act"><a class="btn btn--brand" href="/order/" data-en="Start an order">اطلب تصميم</a>
-<a class="lnk" href="/prices/" data-en="See the prices">شوف الأسعار</a></div>
-</section>
-</main>
-<footer class="foot">
-  <div class="shell foot-in">
-    <span class="brand" style="font-size:.8rem">DESF</span>
-    <span class="foot-links"><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a><a href="/order/" data-en="Order">اطلب تصميم</a></span>
+<section class="shell"><div class="closing rv">
+  <h2 data-en="Have an idea? Send the order and I reply within a day.">عندك فكرة؟ ابعت الطلب، وأنا برد عليك في يوم.</h2>
+  <p data-en="Name, phone, address and what you need. It comes straight to my inbox.">الاسم والتليفون والعنوان واللي محتاجه. الطلب بيوصلني على الإيميل على طول.</p>
+  <div class="closing-act">
+    <a class="btn btn--brand" href="/order/" data-en="Order a design">اطلب تصميم</a>
+    <a class="btn btn--ghost" href="/prices/" data-en="See the prices">شوف الأسعار</a>
   </div>
-  <div class="shell colophon">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div>
-</footer>
+</div></section>
+</main>
+<footer class="ft"><div class="shell ft-in">
+  <span class="brand" style="font-size:.85rem">DESF</span>
+  <nav><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a><a href="/order/" data-en="Order">اطلب تصميم</a></nav>
+</div><div class="shell ft-note">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div></footer>
 </body>
 </html>
