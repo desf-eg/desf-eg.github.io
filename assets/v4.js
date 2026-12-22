@@ -54,6 +54,17 @@
   ];
   var form = D.getElementById("orderForm");
   if (form) {
+    /* a package card can send the client here with the package already chosen */
+    try {
+      var want = new URLSearchParams(location.search).get("pack");
+      var sel = form.elements["pack"];
+      if (want && sel) {
+        var names = { post: "بوست سوشيال ميديا", productAd: "إعلان منتج احترافي", pack12: "باقة ١٢ بوست",
+                      identity: "هوية بصرية", print: "بوستر ومطبوعات" };
+        var target = names[want];
+        if (target) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === target) { sel.selectedIndex = i; break; } } }
+      }
+    } catch (e) {}
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }

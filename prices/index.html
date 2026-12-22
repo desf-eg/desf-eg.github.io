@@ -12,10 +12,8 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preload" href="/assets/fonts/plex-ar-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-semibold.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DESF">
-<meta property="og:url" content="https://desf-eg.github.ioprices/index.html">
-<meta property="og:title" content="الأسعار · DESF">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DESF">
+<meta property="og:url" content="https://desf-eg.github.ioprices/index.html"><meta property="og:title" content="الأسعار · DESF">
 <meta property="og:description" content="أسعار التصميم: بوست ٢٥٠، إعلان منتج ٤٠٠، باقة ١٢ بوست ١٢٠٠، هوية بصرية ١٢٠٠، بوستر من ٣٥٠. التسليم يومين.">
 <meta property="og:image" content="https://desf-eg.github.io/images/og/home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -24,78 +22,92 @@
 <meta name="twitter:description" content="أسعار التصميم: بوست ٢٥٠، إعلان منتج ٤٠٠، باقة ١٢ بوست ١٢٠٠، هوية بصرية ١٢٠٠، بوستر من ٣٥٠. التسليم يومين.">
 <meta name="twitter:image" content="https://desf-eg.github.io/images/og/home.jpg">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/v4.css">
-<script src="/assets/v4.js" defer></script>
+<link rel="stylesheet" href="/assets/v5.css">
+<script src="/assets/v5.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="mast"><div class="shell mast-in">
+<header class="hd" id="hd"><div class="shell hd-in">
   <a class="brand" href="/">DESF</a>
   <nav class="nav" id="nav"><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing" aria-current="page">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a></nav>
-  <div class="mast-act">
+  <div class="hd-act">
     <button class="lang" id="langBtn" type="button" aria-label="English">EN</button>
-    <a class="order-link" href="/order/" data-en="Start an order">اطلب تصميم</a>
+    <a class="btn btn--brand" href="/order/" data-en="Start an order">اطلب تصميم</a>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
 </div></header>
 <main id="main">
-<section class="shell phead">
-<p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span>/</span><span data-en="Pricing">الأسعار</span></p>
-<h1 data-en="Prices">الأسعار</h1>
-<p class="lead" data-en="Clear packages, and everything written down before we start.">باقات واضحة، وكل حاجة مكتوبة قبل ما نبدأ.</p>
+<section class="shell ph">
+  <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="Prices">الأسعار</span></p>
+  <h1 class="rv" data-en="Prices">الأسعار</h1>
+  <p class="lead rv" style="--i:1" data-en="Clear packages, and everything written down before we start. Pick one and order it in a minute.">باقات واضحة، وكل حاجة مكتوبة قبل ما نبدأ. اختار باقة واطلبها في دقيقة.</p>
+</section>
+<section class="shell sec" style="padding-top:clamp(1rem,2vw,1.6rem)">
+  <div class="grid grid--price"><article class="card pcard is-feat rv" style="--i:0">
+  <span class="pcard-tag" data-en="Best for regular posting">أنسب لمحل بينشر باستمرار</span>
+  <h3 data-en="12-post pack">باقة ١٢ بوست</h3>
+  <p class="pcard-price"><b class="num">1200</b> <span data-en="EGP">ج.م</span> <span data-en="per pack">للباقة</span></p>
+  <ul class="pcard-ul"><li data-en="12 posts in one consistent style">١٢ بوست بستايل متناسق</li><li data-en="Delivered in batches">تسليم على دفعات</li><li data-en="Two revisions on every post">تعديلين على كل بوست</li><li data-en="Files ready to post">ملفات جاهزة للنشر</li></ul>
+  <a class="btn btn--brand btn--block" href="/order/?pack=pack12" data-en="Order this package">اطلب الباقة</a>
+  <span class="pcard-note" data-en="On the schedule we agree">التسليم: حسب الجدول اللي نتفق عليه</span>
+</article><article class="card pcard rv" style="--i:1">
+  
+  <h3 data-en="Social media post">بوست سوشيال ميديا</h3>
+  <p class="pcard-price"><b class="num">250</b> <span data-en="EGP">ج.م</span> <span data-en="per design">للتصميم</span></p>
+  <ul class="pcard-ul"><li data-en="One design">تصميم واحد</li><li data-en="Sized for the platform">مقاس مناسب للمنصة</li><li data-en="Two revisions">تعديلين</li><li data-en="File ready to post">ملف جاهز للنشر</li></ul>
+  <a class="btn btn--brand btn--block" href="/order/?pack=post" data-en="Order this package">اطلب الباقة</a>
+  <span class="pcard-note" data-en="Two days">التسليم: يومين</span>
+</article><article class="card pcard rv" style="--i:2">
+  
+  <h3 data-en="Professional product ad">إعلان منتج احترافي</h3>
+  <p class="pcard-price"><b class="num">400</b> <span data-en="EGP">ج.م</span> <span data-en="per design">للتصميم</span></p>
+  <ul class="pcard-ul"><li data-en="Product blended into a scene">المنتج مدموج في مشهد</li><li data-en="Specs shown with icons">المواصفات بأيقونات</li><li data-en="The price inside the design">السعر جوه التصميم</li><li data-en="Two revisions">تعديلين</li></ul>
+  <a class="btn btn--brand btn--block" href="/order/?pack=productAd" data-en="Order this package">اطلب الباقة</a>
+  <span class="pcard-note" data-en="Two days">التسليم: يومين</span>
+</article><article class="card pcard rv" style="--i:3">
+  
+  <h3 data-en="Brand identity">هوية بصرية</h3>
+  <p class="pcard-price"><b class="num">1200</b> <span data-en="EGP">ج.م</span> <span data-en="per project">للمشروع</span></p>
+  <ul class="pcard-ul"><li data-en="Logo">لوجو</li><li data-en="Colours and type">ألوان وخطوط</li><li data-en="A short usage guide">دليل استخدام مختصر</li><li data-en="Open files, ready to print">ملفات مفتوحة وجاهزة للطباعة</li></ul>
+  <a class="btn btn--brand btn--block" href="/order/?pack=identity" data-en="Order this package">اطلب الباقة</a>
+  <span class="pcard-note" data-en="Two days">التسليم: يومين</span>
+</article><article class="card pcard rv" style="--i:4">
+  
+  <h3 data-en="Posters and print">بوستر ومطبوعات</h3>
+  <p class="pcard-price"><span data-en="from">من</span> <b class="num">350</b> <span data-en="EGP">ج.م</span> </p>
+  <ul class="pcard-ul"><li data-en="Whatever size you need">بالمقاس اللي تحتاجه</li><li data-en="A file with bleed">ملف بالـ bleed</li><li data-en="Ready for the press">جاهز للمطبعة</li></ul>
+  <a class="btn btn--brand btn--block" href="/order/?pack=print" data-en="Order this package">اطلب الباقة</a>
+  <span class="pcard-note" data-en="Two days">التسليم: يومين</span>
+</article></div>
 </section>
 <section class="shell sec">
-<div class="sec-head"><span class="sec-idx num">01</span><h2 class="sec-title" data-en="Packages">الباقات</h2>
-<p class="sec-note" data-en="Five packages. Anything else is priced on the details.">خمس باقات. أي حاجة تانية بتتسعّر على التفاصيل.</p></div>
-<div class="ptable"><div class="prow">
-<span class="prow-n"><span data-en="Social media post">بوست سوشيال ميديا</span></span>
-<span class="prow-d"><span data-en="One design at the size of the platform you post on, ready to publish.">تصميم واحد بمقاس المنصة اللي هتنشر عليها، جاهز للنشر على طول.</span></span>
-<span class="prow-t" data-en="Two days">يومين</span>
-<span class="prow-p num">250 <small data-en="EGP">ج.م</small> <small data-en="per design">للتصميم</small></span>
-</div><div class="prow">
-<span class="prow-n"><span data-en="Professional product ad">إعلان منتج احترافي</span></span>
-<span class="prow-d"><span data-en="The product in a scene with its specs and price in the same frame, so it reads in a second.">المنتج في مشهد، مع المواصفات والسعر في نفس التصميم، عشان الإعلان يتقرا في ثانية.</span></span>
-<span class="prow-t" data-en="Two days">يومين</span>
-<span class="prow-p num">400 <small data-en="EGP">ج.م</small> <small data-en="per design">للتصميم</small></span>
-</div><div class="prow is-feat">
-<span class="prow-n"><span data-en="12-post pack">باقة ١٢ بوست</span></span>
-<span class="prow-d"><span data-en="Twelve designs in one style, delivered in batches, at about 100 EGP a post.">١٢ تصميم بستايل واحد، تتسلم على دفعات، وحوالي ١٠٠ ج.م للبوست.</span></span>
-<span class="prow-t" data-en="On the schedule we agree">حسب الجدول اللي نتفق عليه</span>
-<span class="prow-p num">1200 <small data-en="EGP">ج.م</small> <small data-en="per pack">للباقة</small></span>
-</div><div class="prow">
-<span class="prow-n"><span data-en="Brand identity">هوية بصرية</span></span>
-<span class="prow-d"><span data-en="A logo, colours, type and a short usage guide, so everything from the brand looks like one brand.">لوجو وألوان وخطوط ودليل استخدام مختصر، عشان أي حاجة تطلع من البراند تبقى شكل واحد.</span></span>
-<span class="prow-t" data-en="Two days">يومين</span>
-<span class="prow-p num">1200 <small data-en="EGP">ج.م</small> <small data-en="per project">للمشروع</small></span>
-</div><div class="prow">
-<span class="prow-n"><span data-en="Posters and print">بوستر ومطبوعات</span></span>
-<span class="prow-d"><span data-en="A poster or print piece at your size, delivered with bleed so it comes out of the press correctly.">بوستر أو مطبوع بمقاسك، بملف بيتسلّم بالـ bleed عشان يطلع مظبوط من المطبعة.</span></span>
-<span class="prow-t" data-en="Two days">يومين</span>
-<span class="prow-p num"><small data-en="from">من</small> 350 <small data-en="EGP">ج.م</small></span>
-</div></div>
-</section>
-<section class="shell sec">
-<div class="sec-head"><span class="sec-idx num">02</span><h2 class="sec-title" data-en="In every package">في كل باقة</h2>
-<p class="sec-note" data-en="The same terms whatever you pick.">نفس الشروط في أي باقة تختارها.</p></div>
-<div class="cols2"><ul class="ticks"><li data-en="Two rounds on every design, inside the idea we agreed on.">تعديلين على كل تصميم، جوه نفس الفكرة اللي اتفقنا عليها.</li><li data-en="Files ready to post, or ready to print with bleed.">ملفات جاهزة للنشر، أو جاهزة للطباعة بالـ bleed.</li><li data-en="The price is confirmed once I see the details, before any work starts.">السعر بيتأكد بعد ما أشوف التفاصيل، وقبل ما أي شغل يبدأ.</li><li data-en="50% up front, the rest on delivery.">الدفع ٥٠٪ مقدم والباقي عند التسليم.</li></ul><ul class="ticks"><li data-en="Delivery: two days for a post, an ad or a brand identity.">التسليم: يومين للبوست والإعلان وللهوية البصرية.</li><li data-en="Vodafone Cash or InstaPay.">فودافون كاش أو إنستاباي.</li><li data-en="Prices are in Egyptian pounds and confirmed before work starts.">الأسعار بالجنيه المصري، وبتتأكد قبل بداية الشغل.</li><li data-en="Need something that isn&#x27;t here? Send me a note and I&#x27;ll price it.">الباقة اللي مش موجودة هنا؟ ابعتلي وأنا أعملك عرض سعر.</li></ul></div>
-</section>
-<section class="shell sec">
-<div class="sec-head"><span class="sec-idx num">03</span><h2 class="sec-title" data-en="Questions">أسئلة</h2>
-<p class="sec-note" data-en="The ones that come up most.">اللي بيتسأل أكتر.</p></div>
-<dl class="faq"><div class="faq-row"><dt class="faq-q" data-en="How long does a design take?">التصميم بياخد وقت قد إيه؟</dt><dd class="faq-a" data-en="A post, an ad or a brand identity: two days from the moment I have your photos and logo.">بوست أو إعلان أو هوية بصرية: يومين من وقت ما تستلم الصور واللوجو.</dd></div><div class="faq-row"><dt class="faq-q" data-en="How do I pay?">بدفع إزاي؟</dt><dd class="faq-a" data-en="50% up front and the rest on delivery, by Vodafone Cash or InstaPay.">٥٠٪ مقدم والباقي عند التسليم، فودافون كاش أو إنستاباي.</dd></div><div class="faq-row"><dt class="faq-q" data-en="Are there revisions?">فيه تعديلات؟</dt><dd class="faq-a" data-en="Two rounds on every design, inside the idea we agreed on.">تعديلين على كل تصميم، داخل نفس الفكرة اللي اتفقنا عليها.</dd></div><div class="faq-row"><dt class="faq-q" data-en="What do I need to prepare?">محتاج أجهز إيه قبل ما نبدأ؟</dt><dd class="faq-a" data-en="Good photos of the product, your logo if you have one, and any text that has to appear, such as the price or the shop&#x27;s number.">صور المنتج بجودة كويسة، اللوجو لو موجود، وأي نص لازم يظهر زي السعر أو رقم المحل.</dd></div><div class="faq-row"><dt class="faq-q" data-en="What do I get at the end?">بتسلّم إيه في الآخر؟</dt><dd class="faq-a" data-en="Files ready to post, or ready to print, depending on the job.">ملفات جاهزة للنشر، أو جاهزة للطباعة، حسب الشغل.</dd></div><div class="faq-row"><dt class="faq-q" data-en="When is the price fixed?">السعر بيتحدد إمتى؟</dt><dd class="faq-a" data-en="The price on this page is a starting point. It is confirmed after I see the details, and before any work starts.">السعر اللي في الصفحة بداية. بيتأكد بعد ما أشوف تفاصيل الشغل، وقبل ما أي شغل يبدأ.</dd></div><div class="faq-row"><dt class="faq-q" data-en="Who is the 12-post pack for?">باقة الـ١٢ بوست بتنفع لمين؟</dt><dd class="faq-a" data-en="A shop or brand that posts regularly. The pack keeps all twelve in one style and is delivered in batches.">لمحل أو براند بينشر باستمرار. الباقة بتخلي الـ١٢ بوست بستايل واحد وبتتسلم على دفعات.</dd></div><div class="faq-row"><dt class="faq-q" data-en="How do I order?">إزاي أطلب؟</dt><dd class="faq-a" data-en="Send the order from the order page and I reply within a day.">ابعت الطلب من صفحة اطلب تصميم، وأنا برد عليك في يوم.</dd></div></dl>
-</section>
-<section class="shell closing">
-<h2 data-en="Have an idea? Send the order and I reply within a day.">عندك فكرة؟ ابعت الطلب، وأنا برد عليك في يوم.</h2>
-<div class="closing-act"><a class="btn btn--brand" href="/order/" data-en="Start an order">اطلب تصميم</a>
-<a class="lnk" href="/prices/" data-en="See the prices">شوف الأسعار</a></div>
-</section>
-</main>
-<footer class="foot">
-  <div class="shell foot-in">
-    <span class="brand" style="font-size:.8rem">DESF</span>
-    <span class="foot-links"><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a><a href="/order/" data-en="Order">اطلب تصميم</a></span>
+  <div class="sec-hd rv"><div><h2 data-en="In every package">في كل باقة</h2><p data-en="The same terms whatever you pick.">نفس الشروط في أي باقة تختارها.</p></div></div>
+  <div class="about">
+    <ul class="card scard rv" style="padding:1.2rem 1.3rem"><li data-en="Two rounds on every design, inside the idea we agreed on.">تعديلين على كل تصميم، جوه نفس الفكرة اللي اتفقنا عليها.</li><li data-en="Files ready to post, or ready to print with bleed.">ملفات جاهزة للنشر، أو جاهزة للطباعة بالـ bleed.</li><li data-en="The price is confirmed once I see the details, before any work starts.">السعر بيتأكد بعد ما أشوف التفاصيل، وقبل ما أي شغل يبدأ.</li><li data-en="50% up front, the rest on delivery.">الدفع ٥٠٪ مقدم والباقي عند التسليم.</li></ul>
+    <ul class="card scard rv" style="--i:1;padding:1.2rem 1.3rem"><li data-en="Delivery: two days for a post, an ad or a brand identity.">التسليم: يومين للبوست والإعلان وللهوية البصرية.</li><li data-en="Vodafone Cash or InstaPay.">فودافون كاش أو إنستاباي.</li><li data-en="Prices are in Egyptian pounds and confirmed before work starts.">الأسعار بالجنيه المصري، وبتتأكد قبل بداية الشغل.</li><li data-en="Need something that isn&#x27;t here? Send me a note and I&#x27;ll price it.">الباقة اللي مش موجودة هنا؟ ابعتلي وأنا أعملك عرض سعر.</li></ul>
   </div>
-  <div class="shell colophon">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div>
-</footer>
+</section>
+<section class="shell sec">
+  <div class="sec-hd rv"><div><h2 data-en="Questions">أسئلة</h2><p data-en="The ones that come up most.">اللي بيتسأل أكتر.</p></div></div>
+  <div class="faq"><details class="rv" style="--i:0"><summary data-en="How long does a design take?">التصميم بياخد وقت قد إيه؟</summary>
+<p data-en="A post, an ad or a brand identity: two days from the moment I have your photos and logo.">بوست أو إعلان أو هوية بصرية: يومين من وقت ما تستلم الصور واللوجو.</p></details><details class="rv" style="--i:1"><summary data-en="How do I pay?">بدفع إزاي؟</summary>
+<p data-en="50% up front and the rest on delivery, by Vodafone Cash or InstaPay.">٥٠٪ مقدم والباقي عند التسليم، فودافون كاش أو إنستاباي.</p></details><details class="rv" style="--i:2"><summary data-en="Are there revisions?">فيه تعديلات؟</summary>
+<p data-en="Two rounds on every design, inside the idea we agreed on.">تعديلين على كل تصميم، داخل نفس الفكرة اللي اتفقنا عليها.</p></details><details class="rv" style="--i:3"><summary data-en="What do I need to prepare?">محتاج أجهز إيه قبل ما نبدأ؟</summary>
+<p data-en="Good photos of the product, your logo if you have one, and any text that has to appear, such as the price or the shop&#x27;s number.">صور المنتج بجودة كويسة، اللوجو لو موجود، وأي نص لازم يظهر زي السعر أو رقم المحل.</p></details><details class="rv" style="--i:4"><summary data-en="What do I get at the end?">بتسلّم إيه في الآخر؟</summary>
+<p data-en="Files ready to post, or ready to print, depending on the job.">ملفات جاهزة للنشر، أو جاهزة للطباعة، حسب الشغل.</p></details><details class="rv" style="--i:5"><summary data-en="When is the price fixed?">السعر بيتحدد إمتى؟</summary>
+<p data-en="The price on this page is a starting point. It is confirmed after I see the details, and before any work starts.">السعر اللي في الصفحة بداية. بيتأكد بعد ما أشوف تفاصيل الشغل، وقبل ما أي شغل يبدأ.</p></details><details class="rv" style="--i:6"><summary data-en="Who is the 12-post pack for?">باقة الـ١٢ بوست بتنفع لمين؟</summary>
+<p data-en="A shop or brand that posts regularly. The pack keeps all twelve in one style and is delivered in batches.">لمحل أو براند بينشر باستمرار. الباقة بتخلي الـ١٢ بوست بستايل واحد وبتتسلم على دفعات.</p></details><details class="rv" style="--i:7"><summary data-en="How do I order?">إزاي أطلب؟</summary>
+<p data-en="Send the order from the order page and I reply within a day.">ابعت الطلب من صفحة اطلب تصميم، وأنا برد عليك في يوم.</p></details></div>
+</section>
+<section class="shell"><div class="closing rv">
+  <h2 data-en="Pick a package and send the order.">اختار الباقة وابعت الطلب.</h2>
+  <p data-en="It reaches my inbox with everything I need to start.">بيوصلني على الإيميل وفيه كل اللي أحتاجه عشان أبدأ.</p>
+  <div class="closing-act"><a class="btn btn--brand" href="/order/" data-en="Order a design">اطلب تصميم</a></div>
+</div></section>
+</main>
+<footer class="ft"><div class="shell ft-in">
+  <span class="brand" style="font-size:.85rem">DESF</span>
+  <nav><a href="/work/" data-en="Work">أعمالي</a><a href="/prices/" data-en="Pricing">الأسعار</a><a href="/about/" data-en="About">عنّي</a><a href="/course.html" data-en="Course">الكورس</a><a href="/order/" data-en="Order">اطلب تصميم</a></nav>
+</div><div class="shell ft-note">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div></footer>
 </body>
 </html>
