@@ -1,0 +1,4 @@
+{
+  "_note": "Public order status only. Safe fields: code, package, amount, currency, ordered, status, paid. Never add a name, phone, email, brief or address here.",
+  "orders": []
+}

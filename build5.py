@@ -4,6 +4,10 @@ import os, re, json, html
 from content import PACKAGES, INCLUDED, PAYTERMS, FAQ, PROCESS, DESIGN_DETAIL, SERVICES, ORDER_STEPS
 
 BASE = "https://desf-eg.github.io"
+MAIL = "seifbadawy58@gmail.com"
+PHONE_DISPLAY = "+20 120 081 9703"
+PHONE_TEL = "+201200819703"
+CITY_AR, CITY_EN = "الإسماعيلية، مصر", "Ismailia, Egypt"
 def esc(s): return html.escape(str(s), quote=True)
 
 def load_projects():
@@ -92,7 +96,14 @@ def footer():
     return f'''<footer class="ft"><div class="shell ft-in">
   <span class="brand" style="font-size:.85rem">DESF</span>
   <nav>{links}<a href="/order/" data-en="Order">اطلب تصميم</a></nav>
-</div><div class="shell ft-note">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div></footer>'''
+</div>
+<div class="shell ft-contact">
+  <a href="mailto:{MAIL}">{MAIL}</a>
+  <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE_DISPLAY}</a>
+  <span data-en="{CITY_EN}">{CITY_AR}</span>
+</div>
+<div class="shell ft-legal"><a href="/terms/" data-en="Terms">الشروط والأحكام</a><a href="/refund/" data-en="Refund and cancellation">الاسترجاع والإلغاء</a><a href="/status/" data-en="Order status">حالة الطلب</a></div>
+<div class="shell ft-note">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div></footer>'''
 
 SPLASH = '''<div class="splash" id="splash" aria-hidden="true"><div class="splash-in">
   <div class="splash-logo"><span class="sl" style="--i:0">D</span><span class="sl" style="--i:1">E</span><span class="sl" style="--i:2">S</span><span class="sl" style="--i:3">F</span></div>
@@ -309,6 +320,12 @@ def build_order():
       <li><b class="num">04</b><span data-en="Files ready to post or to print, two days after I have your photos and logo.">ملفات جاهزة للنشر أو للطباعة، يومين بعد ما توصلني الصور واللوجو.</span></li>
     </ul>
     <p class="margin-note" style="margin-top:1.1rem" data-en="Payment by Vodafone Cash or InstaPay. Nothing is paid on this page.">الدفع فودافون كاش أو إنستاباي. مفيش أي دفع على الصفحة دي.</p>
+    <div class="side-contact">
+      <p data-en="Or reach me directly">أو كلّمني على طول</p>
+      <a href="mailto:{MAIL}">{MAIL}</a>
+      <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE_DISPLAY}</a>
+      <span data-en="{CITY_EN}">{CITY_AR}</span>
+    </div>
   </aside>
 </section>
 <script>window.DESF_WORK={json.dumps(works, ensure_ascii=False)};</script>"""
@@ -505,6 +522,197 @@ addEventListener("desf:lang", function (e) { lang = e.detail; });
     open("course.html", "w", encoding="utf-8").write(html_out)
     return "course.html"
 
+STATUS_JS = """
+(function(){
+  var box = document.getElementById("stOut");
+  var form = document.getElementById("stForm");
+  var inp = document.getElementById("stCode");
+  if (!box || !form || !inp) return;
+  var L = {
+    ar: { wait: "بانتظار تأكيد الدفع", paid: "تم تأكيد الدفع", none: "مفيش طلب بالكود دا.",
+          noneSub: "راجع الكود اللي في إيميل الطلب، أو ابعتهولي على الإيميل وأنا أتأكد.",
+          pack: "الباقة", amount: "المبلغ", ordered: "تاريخ الطلب", paidOn: "اتأكد في",
+          waitNote: "لو دفعت بالفعل، ابعتهولي على الإيميل وأنا بأكد الطلب هنا.",
+          mail: "ابعتلي على الإيميل", bad: "الكود مش مظبوط. الكود شكله DESF-XXXX-XXXX." },
+    en: { wait: "Waiting for payment confirmation", paid: "Payment confirmed", none: "No order with this code.",
+          noneSub: "Check the code in your order email, or write to me and I will look it up.",
+          pack: "Package", amount: "Amount", ordered: "Ordered", paidOn: "Confirmed",
+          waitNote: "Already paid? Send me the transfer on email and I will confirm it here.",
+          mail: "Email me", bad: "That code does not look right. Codes look like DESF-XXXX-XXXX." }
+  };
+  var MAIL = String.fromCharCode(115,101,105,102,98,97,100,97,119,121,53,56,64,103,109,97,105,108,46,99,111,109);
+  function lang(){ return (document.documentElement.lang || "ar").slice(0,2) === "en" ? "en" : "ar"; }
+  function norm(s){ return (s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function pretty(s){
+    var n = norm(s);
+    return n.length === 12 ? n.slice(0,4) + "-" + n.slice(4,8) + "-" + n.slice(8) : (s || "").trim().toUpperCase();
+  }
+  function money(n){ return new Intl.NumberFormat("en-US").format(n); }
+  function amount(o){
+    var n = money(o.amount);
+    return (o.currency === "EGP" || !o.currency) ? n + " ج.م" : n + " " + o.currency;
+  }
+  function date(s){
+    if (!s) return "";
+    var d = new Date(s + "T00:00:00");
+    if (isNaN(d.getTime())) return s;
+    try { return d.toLocaleDateString(lang() === "en" ? "en-GB" : "ar-EG", { day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return s; }
+  }
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function row(label, value){
+    var d = el("div", "st-row");
+    d.appendChild(el("span", "st-k", label));
+    d.appendChild(el("span", "st-v", value));
+    return d;
+  }
+  function mailLink(txt){
+    var a = el("a", "btn btn--ghost", txt);
+    a.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(pretty(inp.value));
+    return a;
+  }
+  function show(kind, order, code){
+    var t = L[lang()];
+    box.innerHTML = "";
+    box.hidden = false;
+    if (kind === "none") {
+      var n = el("div", "st-box st-none");
+      n.appendChild(el("p", "st-title", t.none));
+      n.appendChild(el("p", "st-sub", t.noneSub));
+      n.appendChild(mailLink(t.mail));
+      box.appendChild(n);
+      return;
+    }
+    var b = el("div", "st-box " + (order.status === "paid" ? "st-ok" : "st-wait"));
+    var head = el("div", "st-head");
+    var mark = el("span", "st-mark" + (order.status === "paid" ? " is-ok" : ""), order.status === "paid" ? "\u2713" : "\u00b7\u00b7\u00b7");
+    head.appendChild(mark);
+    var titles = el("div", "st-titles");
+    titles.appendChild(el("p", "st-title", order.status === "paid" ? t.paid : t.wait));
+    titles.appendChild(el("p", "st-code", pretty(order.code || code)));
+    head.appendChild(titles);
+    b.appendChild(head);
+    var meta = el("div", "st-meta");
+    if (order.package) meta.appendChild(row(t.pack, order.package));
+    if (order.amount != null) meta.appendChild(row(t.amount, amount(order)));
+    if (order.ordered) meta.appendChild(row(t.ordered, date(order.ordered)));
+    if (order.status === "paid" && order.paid) meta.appendChild(row(t.paidOn, date(order.paid)));
+    b.appendChild(meta);
+    if (order.status !== "paid") {
+      b.appendChild(el("p", "st-sub", t.waitNote));
+      b.appendChild(mailLink(t.mail));
+    }
+    box.appendChild(b);
+  }
+  function find(code){
+    var want = norm(code);
+    if (want.length < 8) { show("none"); return; }
+    fetch("/data/orders.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var list = (d && d.orders) || [];
+        var hit = null;
+        for (var i = 0; i < list.length; i++) { if (norm(list[i].code) === want) { hit = list[i]; break; } }
+        if (hit) show("found", hit, code); else show("none");
+      })
+      .catch(function(){ show("none"); });
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = pretty(inp.value);
+    inp.value = code;
+    if (norm(code).length !== 12) { show("none"); return; }
+    try { history.replaceState(null, "", "/status/?code=" + encodeURIComponent(code)); } catch (err) {}
+    find(code);
+  });
+  var q = new URLSearchParams(location.search).get("code");
+  if (q) { inp.value = pretty(q); find(q); }
+})();
+"""
+
+
+def build_status():
+    main = """<section class="shell ph">
+  <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="Order status">حالة الطلب</span></p>
+  <h1 class="rv" data-en="Order status">حالة الطلب</h1>
+  <p class="lead rv" style="--i:1" data-en="Write the code from your order email and you will see where it stands.">اكتب الكود اللي وصلك في إيميل الطلب، وهتشوف الطلب واصل فين.</p>
+</section>
+<section class="shell">
+  <form class="card stform rv" id="stForm" novalidate>
+    <label for="stCode" data-en="Order code">كود الطلب</label>
+    <div class="st-line">
+      <input id="stCode" name="code" type="text" inputmode="latin" autocomplete="off" spellcheck="false" dir="ltr" placeholder="DESF-XXXX-XXXX" aria-describedby="stHint">
+      <button class="btn btn--brand" type="submit" data-en="Check">اعرف الحالة</button>
+    </div>
+    <p class="hint" id="stHint" data-en="It is in the subject of the email you got when you sent the order.">الكود موجود في عنوان الإيميل اللي وصلك وقت ما بعتت الطلب.</p>
+  </form>
+  <div id="stOut" class="rv" hidden></div>
+</section>
+<script>""" + STATUS_JS + """</script>"""
+    return page("status/index.html", "حالة الطلب · DESF",
+                "اعرف حالة طلبك على DESF بالكود اللي وصلك في الإيميل: بانتظار تأكيد الدفع أو تم تأكيد الدفع.",
+                main)
+
+LEGAL_CSS_HINT = ""
+
+
+def build_terms():
+    main = """<section class="shell ph">
+  <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="Terms">الشروط والأحكام</span></p>
+  <h1 class="rv" data-en="Terms and conditions">الشروط والأحكام</h1>
+  <p class="lead rv" style="--i:1" data-en="Short and plain. These are the rules I work by, the same ones written on the prices and order pages.">قصيرة وواضحة. دي القواعد اللي بشتغل بيها، نفس اللي مكتوب في صفحة الأسعار وصفحة الطلب.</p>
+</section>
+<section class="shell legal">
+  <div class="card legal-card rv">
+    <h2 data-en="The order">الطلب</h2>
+    <p data-en="You send the order from the order page. I reply within a day, and the package, the price and the date are confirmed in writing before any work starts.">بتبعت الطلب من صفحة الطلب. برد عليك في يوم، والباقة والسعر والميعاد بيتأكدوا كتابةً قبل ما أي شغل يبدأ.</p>
+    <h2 data-en="Payment">الدفع</h2>
+    <p data-en="50% up front, the rest when the files are delivered. Payment by Vodafone Cash or InstaPay, to the number I send you in the reply. Nothing is paid on this site.">٥٠٪ مقدم، والباقي وقت تسليم الملفات. الدفع فودافون كاش أو إنستاباي على الرقم اللي ببعتهولك في الرد. مفيش أي دفع على الموقع نفسه.</p>
+    <h2 data-en="Delivery">التسليم</h2>
+    <p data-en="Two days after I have everything: the photos, the logo and the text you want on the design. The two days start when the last file arrives, not when the order is sent.">يومين بعد ما توصلني كل حاجة: الصور واللوجو والكلام اللي عايزه على التصميم. اليومين بيبدأوا من آخر ملف بيوصلني، مش من وقت إرسال الطلب.</p>
+    <h2 data-en="Revisions">التعديلات</h2>
+    <p data-en="The first draft, then two rounds of revisions inside the same idea. Changing the idea itself is a new order.">أول تصور، وبعده تعديلين جوه نفس الفكرة. تغيير الفكرة نفسها يعتبر طلب جديد.</p>
+    <h2 data-en="The files">الملفات</h2>
+    <p data-en="You get files ready to publish or ready to print. The design becomes yours once the full amount is paid.">بتستلم ملفات جاهزة للنشر أو جاهزة للطباعة. التصميم بيبقى ملكك بعد سداد المبلغ كامل.</p>
+    <h2 data-en="What you send me">اللي بتبعتهولي</h2>
+    <p data-en="The photos, the fonts and the logos you send must be yours or licensed to you. I do not use anything I am not allowed to use.">الصور والخطوط واللوجوهات اللي بتبعتها لازم تكون ملكك أو مرخّصة لك. مش بستخدم أي حاجة مش مسموح لي بيها.</p>
+    <h2 data-en="Cancellation">الإلغاء</h2>
+    <p data-en="You can cancel before the work starts and the deposit comes back in full. Once the work has started, see the refund page.">تقدر تلغي قبل ما الشغل يبدأ والمقدم يرجع كامل. بعد ما الشغل يبدأ، شوف صفحة الاسترجاع.</p>
+    <h2 data-en="Contact">التواصل</h2>
+    <p data-en="Everything by email: {MAIL}. I answer within a day.">كل حاجة على الإيميل: {MAIL}. برد في يوم.</p>
+  </div>
+</section>"""
+    main = main.replace("{MAIL}", MAIL)
+    return page("terms/index.html", "الشروط والأحكام · DESF",
+                "شروط وأحكام العمل مع DESF: الطلب، الدفع ٥٠٪ مقدم، التسليم في يومين، تعديلين، والملكية بعد السداد.",
+                main)
+
+
+def build_refund():
+    main = """<section class="shell ph">
+  <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="Refund and cancellation">الاسترجاع والإلغاء</span></p>
+  <h1 class="rv" data-en="Refund and cancellation">الاسترجاع والإلغاء</h1>
+  <p class="lead rv" style="--i:1" data-en="Plain about what can be undone and what cannot, so nobody is surprised.">واضحة عن اللي ينفع يترجع واللي مينفعش، عشان محدش يتفاجئ.</p>
+</section>
+<section class="shell legal">
+  <div class="card legal-card rv">
+    <h2 data-en="Before the work starts">قبل ما الشغل يبدأ</h2>
+    <p data-en="Cancel any time before I start and the deposit is returned in full, by the same way you paid.">لو ألغيت قبل ما أبدأ، المقدم بيرجع كامل بنفس طريقة الدفع.</p>
+    <h2 data-en="After the work has started">بعد ما الشغل يبدأ</h2>
+    <p data-en="The deposit covers the work already done and is not returned. If you stop halfway, you pay for what was made and nothing more, and I send you what exists.">المقدم بيغطي الشغل اللي اتعمل ومش بيرجع. لو وقفت في النص، بتدفع عن اللي اتعمل وبس، وببعتلك اللي اتعمل.</p>
+    <h2 data-en="After delivery">بعد التسليم</h2>
+    <p data-en="Finished files are digital and cannot be returned, so there is no refund once they are delivered. If something in the file is wrong, I fix it.">الملفات بعد التسليم رقمية ومينفعش ترجع، فمفيش استرجاع بعد التسليم. لو فيه حاجة غلط في الملف، بصلحها.</p>
+    <h2 data-en="If I cannot do the work">لو أنا مش قادر أكمّل</h2>
+    <p data-en="If I cannot finish for a reason on my side, you get back everything you paid for the part I did not do.">لو مش قادر أكمّل لسبب من ناحيتي، بترجعلك كل حاجة دفعت عنها وما اتعملش.</p>
+    <h2 data-en="How to ask">إزاي تطلب</h2>
+    <p data-en="Write to {MAIL} with your order code. I answer within a day.">ابعت على {MAIL} ومعاك كود الطلب. برد في يوم.</p>
+  </div>
+</section>"""
+    main = main.replace("{MAIL}", MAIL)
+    return page("refund/index.html", "الاسترجاع والإلغاء · DESF",
+                "سياسة الاسترجاع والإلغاء في DESF: المقدم يرجع كامل قبل بدء الشغل، وبعد البدء بيغطي الشغل اللي اتعمل.",
+                main)
+
 def build_404():
     main = '''<section class="shell ph" style="padding-block:clamp(3rem,8vw,6rem)">
   <p class="crumb"><span data-en="Error 404">خطأ ٤٠٤</span></p>
@@ -526,6 +734,9 @@ if __name__ == "__main__":
     for i, p in enumerate(PROJECTS):
         build_piece(p, i)
     build_about()
+    build_status()
+    build_terms()
+    build_refund()
     build_course()
     build_404()
     print("v5 built")
