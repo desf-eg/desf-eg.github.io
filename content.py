@@ -181,8 +181,8 @@ FAQ = [
      "لمحل أو براند بينشر باستمرار. الباقة بتخلي الـ١٢ بوست بستايل واحد وبتتسلم على دفعات.",
      "A shop or brand that posts regularly. The pack keeps all twelve in one style and is delivered in batches."),
     ("إزاي أطلب؟", "How do I order?",
-     "ابعت الطلب من صفحة التواصل، أو كلّمني على واتساب لو مستعجل.",
-     "Send the brief from the contact page, or message me on WhatsApp if it is urgent."),
+     "ابعت الطلب من صفحة اطلب تصميم، وأنا برد عليك في يوم.",
+     "Send the order from the order page and I reply within a day."),
 ]
 
 COURSE = dict(
