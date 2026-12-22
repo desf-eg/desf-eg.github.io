@@ -25,6 +25,7 @@
     });
     var t = D.getElementById("langBtn");
     if (t) t.textContent = next === "en" ? "عربي" : "EN";
+    try { dispatchEvent(new CustomEvent("desf:lang", { detail: next })); } catch (e) {}
     try { localStorage.setItem(KEY, next); } catch (e) {}
   }
 

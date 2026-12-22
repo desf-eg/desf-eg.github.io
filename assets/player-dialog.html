@@ -1,0 +1,48 @@
+<dialog id="epPlayer" aria-label="مشغّل الحلقة">
+  <div class="epp" id="eppWrap">
+    <div class="epp-head">
+      <div class="epp-title"><h3 id="epvTitle"></h3><span class="epp-dur" id="epvDur"></span></div>
+      <div class="epp-head-actions">
+        <div class="epp-menu-wrap epp-desk">
+          <button type="button" class="epp-btn epp-dl" id="epDlBtn" aria-haspopup="true" aria-expanded="false" aria-label="تحميل الحلقة">تحميل</button>
+          <div class="epp-menu" id="epDlMenu" hidden></div>
+        </div>
+        <button type="button" class="epp-btn" id="epClose" aria-label="إغلاق"></button>
+      </div>
+    </div>
+    <div class="epp-stage" id="epStage">
+      <img class="epp-poster" id="epPoster" alt="">
+      <video id="epVideo" playsinline preload="metadata" disablepictureinpicture disableremoteplayback></video>
+      <button type="button" class="epp-bigplay" id="epBigPlay" aria-label="تشغيل"></button>
+    </div>
+    <div class="epp-bar">
+      <div class="epp-seek" id="epSeek" role="slider" tabindex="0" aria-label="شريط التقدّم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i class="epp-buf" id="epBuf"></i><i class="epp-prog" id="epProg"></i><i class="epp-knob" id="epKnob"></i>
+      </div>
+      <div class="epp-row">
+        <button type="button" class="epp-btn" id="epPlay" data-state="play" aria-label="تشغيل"></button>
+        <button type="button" class="epp-btn epp-skip" id="epBack" aria-label="رجوع ١٠ ثواني">-10</button>
+        <button type="button" class="epp-btn epp-skip" id="epFwd" aria-label="تقديم ١٠ ثواني">+10</button>
+        <span class="epp-time" id="epTime">0:00 / 0:00</span>
+        <span class="epp-spacer"></span>
+        <div class="epp-menu-wrap epp-desk">
+          <button type="button" class="epp-btn" id="epSpeedBtn" aria-haspopup="true" aria-expanded="false" aria-label="سرعة التشغيل">1×</button>
+          <div class="epp-menu" id="epSpeedMenu" hidden></div>
+        </div>
+        <div class="epp-menu-wrap epp-desk">
+          <button type="button" class="epp-btn" id="epQualBtn" aria-haspopup="true" aria-expanded="false" aria-label="الجودة">576p</button>
+          <div class="epp-menu" id="epQualMenu" hidden></div>
+        </div>
+        <button type="button" class="epp-btn epp-desk" id="epFs" aria-label="تكبير الشاشة"></button>
+        <div class="epp-menu-wrap epp-mob">
+          <button type="button" class="epp-btn epp-more-btn" id="epMoreBtn" aria-haspopup="true" aria-expanded="false" aria-label="المزيد">⋯</button>
+          <div class="epp-menu epp-more" id="epMoreMenu" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="epp-list" id="epList">
+      <div class="epp-list-head"><span data-i18n="ep_list">الحلقات</span><span class="epp-list-count" id="epListCount"></span></div>
+      <div class="epp-list-body" id="epListBody"></div>
+    </div>
+  </div>
+</dialog>

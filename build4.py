@@ -361,6 +361,66 @@ def build_about():
                 "سيف بدوي، مصمم جرافيك: إعلانات منتجات، هوية بصرية، وتصميم سوشيال ميديا لمحلات وبراندات صغيرة.",
                 {"active": "/about/", "main": main}, og="/images/og/home.jpg")
 
+
+# ---------------------------------------------------------------- course
+EPISODES = [
+    ("01", "videos/ep01.mp4", "videos/ep01-480.mp4", "videos/ep01-360.mp4", "images/course/ep01.jpg",
+     "DESF-EP01.mp4", "الحلقة ١ — ليه صورة واحدة بتخليك تشتري؟", "Episode 1 — Why does one image make you buy?", "١:٤٣", "1:43"),
+    ("02", "videos/ep02.mp4", "videos/ep02-480.mp4", "videos/ep02-360.mp4", "images/course/ep02-poster.jpg",
+     "DESF-EP02.mp4", "الحلقة ٢ — عناصر التصميم", "Episode 2 — Elements of design", "١:٥٩", "1:59"),
+    ("03", "videos/ep03.mp4", "videos/ep03-480.mp4", "videos/ep03-360.mp4", "images/course/ep03-poster.jpg",
+     "DESF-EP03.mp4", "الحلقة ٣ — التباين", "Episode 3 — Contrast", "٢:١٥", "2:15"),
+    ("04", "videos/ep04.mp4", "videos/ep04-480.mp4", "videos/ep04-360.mp4", "images/course/ep04-poster.jpg",
+     "DESF-EP04.mp4", "الحلقة ٤ — محاذاة", "Episode 4 — Alignment", "٢:١٥", "2:15"),
+]
+
+def build_course():
+    rows = []
+    for num, src, q480, q360, poster, dl, ar, en, dar, den in EPISODES:
+        rows.append(f'''<li class="ep-row"><button class="ep" type="button" data-src="{src}" data-q480="{q480}" data-q360="{q360}" data-poster="{poster}" data-t="ep{int(num)}_t" data-dl="{dl}" aria-label="شغّل الحلقة">
+<span class="ep-num num">{num}</span>
+<span class="ep-shot"><img src="{poster}" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="ep-play" aria-hidden="true"><i></i></span></span>
+<span class="ep-title" data-en="{esc(en)}">{esc(ar)}</span>
+<span class="ep-dur num" data-en="{den}">{dar}</span>
+</button></li>''')
+    rows.append('''<li class="ep-row ep-soon"><div class="ep"><span class="ep-num num">05</span><span class="ep-shot"></span><span class="ep-title" data-en="Coming soon">قريباً</span><span class="ep-dur"></span></div></li>''')
+    dialog = open("assets/player-dialog.html", encoding="utf-8").read()
+    player = open("assets/player.js", encoding="utf-8").read()
+    main = f'''<section class="shell phead">
+<p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span>/</span><span data-en="Course">الكورس</span></p>
+<h1 data-en="FROM ZERO TO DESIGNER">FROM ZERO TO DESIGNER</h1>
+<p class="lead" data-en="A graphic design series from zero: each episode breaks down one design rule on a real design, and ends with a challenge in the comments.">سلسلة تعلّم الجرافيك ديزاين من الصفر: كل حلقة بتشرح قاعدة من قواعد التصميم على تصميم حقيقي، وفي آخرها تحدي في الكومنتات.</p>
+</section>
+<section class="shell sec" style="padding-top:0">
+<div class="sec-head"><span class="sec-idx num">01</span><h2 class="sec-title" data-en="Episodes">الحلقات</h2>
+<p class="sec-note" data-en="Four episodes so far, each under three minutes.">أربع حلقات لحد دلوقتي، كل واحدة أقل من تلات دقايق.</p></div>
+<ul class="ep-list">{"".join(rows)}</ul>
+</section>'''
+    head_html = head("الكورس · DESF", "كورس DESF من الصفر للمصمم: حلقات قصيرة في أساسيات التصميم.",
+                     "/course.html", "/images/og/course.jpg")
+    head_html = head_html.replace('<link rel="stylesheet" href="/assets/v4.css">',
+        '<link rel="stylesheet" href="/assets/v4.css">\n<link rel="stylesheet" href="/assets/course.css">')
+    shim = '''<script src="/assets/data.js"></script>
+<script>
+var lang = (document.documentElement.lang === "en") ? "en" : "ar";
+function T(k){ try { return I18N[k] ? I18N[k][lang === "en" ? 1 : 0] : ""; } catch (e) { return ""; } }
+addEventListener("desf:lang", function (e) { lang = e.detail; });
+</script>'''
+    html_out = (head_html + "\n<body>\n" + mast("/course.html") + "\n<main id=\"main\">\n" + main +
+                "\n</main>\n" + dialog + "\n" + foot() + "\n" + shim + "\n<script>\n" + player + "</script>\n</body>\n</html>\n")
+    open("course.html", "w", encoding="utf-8").write(html_out)
+    return "course.html"
+
+def build_404():
+    main = '''<section class="shell phead" style="padding-block:clamp(3rem,8vw,6rem)">
+<p class="cap" data-en="Error 404">خطأ ٤٠٤</p>
+<h1 style="margin-top:.7rem" data-en="This page is not here.">الصفحة دي مش موجودة.</h1>
+<p class="lead" data-en="The link may be old, or the page moved. Everything on the site is one click away.">يمكن اللينك قديم، أو الصفحة اتنقلت. كل حاجة على الموقع على بعد كليك.</p>
+<div class="closing-act"><a class="btn" href="/" data-en="Home">الرئيسية</a><a class="lnk" href="/work/" data-en="See the work">شوف الأعمال</a><a class="lnk" href="/order/" data-en="Order a design">اطلب تصميم</a></div>
+</section>'''
+    return page("404.html", "الصفحة مش موجودة · DESF", "الصفحة غير موجودة على موقع DESF.",
+                {"active": "", "main": main})
+
 def main():
     build_home()
     build_prices()
@@ -369,6 +429,8 @@ def main():
     for i, p in enumerate(PROJECTS):
         build_piece(p, i)
     build_about()
+    build_course()
+    build_404()
     print("v4 built")
 
 if __name__ == "__main__":
