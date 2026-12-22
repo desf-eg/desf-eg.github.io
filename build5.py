@@ -103,13 +103,17 @@ def wcard(p, i):
 def pcard(p, i):
     pre = '<span data-en="from">من</span> ' if p["from_ar"] else ""
     feat = " is-feat" if p.get("feat") else ""
-    tag = '<span class="pcard-tag" data-en="Best for regular posting">أنسب لمحل بينشر باستمرار</span>' if p.get("feat") else ""
+    tag_ar = p.get("tag_ar") or ("أنسب لمحل بينشر باستمرار" if p.get("feat") else "")
+    tag_en = p.get("tag_en") or ("Best for regular posting" if p.get("feat") else "")
+    tag = f'<span class="pcard-tag" data-en="{esc(tag_en)}">{esc(tag_ar)}</span>' if tag_ar else ""
+    offer = f'<span class="pcard-offer" data-en="{esc(p["offer_en"])}">{esc(p["offer_ar"])}</span>' if p.get("offer_ar") else ""
     ticks = "".join(f'<li data-en="{esc(en)}">{esc(ar)}</li>' for ar, en in zip(p["ar_list"], p["en_list"]))
     unit = f'<span data-en="{esc(p["unit_en"])}">{esc(p["unit_ar"])}</span>' if p["unit_ar"] else ""
     return f'''<article class="card pcard{feat} rv" style="--i:{i}">
   {tag}
   <h3 data-en="{esc(p["en"])}">{esc(p["ar"])}</h3>
   <p class="pcard-price">{pre}<b class="num">{p["price"]}</b> <span data-en="EGP">ج.م</span> {unit}</p>
+  {offer}
   <ul class="pcard-ul">{ticks}</ul>
   <a class="btn btn--brand btn--block" href="/order/?pack={p["key"]}" data-en="Order this package">اطلب الباقة</a>
   <span class="pcard-note" data-en="{esc(p["en_time"])}">التسليم: {esc(p["ar_time"])}</span>
