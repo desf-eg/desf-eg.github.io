@@ -529,12 +529,14 @@ STATUS_JS = """
   var inp = document.getElementById("stCode");
   if (!box || !form || !inp) return;
   var L = {
-    ar: { wait: "بانتظار تأكيد الدفع", paid: "تم تأكيد الدفع", none: "مفيش طلب بالكود دا.",
-          noneSub: "راجع الكود اللي في إيميل الطلب، أو ابعتهولي على الإيميل وأنا أتأكد.",
+    ar: { wait: "بانتظار تأكيد الدفع", paid: "تم تأكيد الدفع", none: "الكود مش مظبوط.",
+          waitTitle: "الطلب لسه بيتأكد.", waitSub: "الكود صح بس الطلب لسه مش ظاهر هنا. بيتأكد في خلال يوم، ولو مستعجل ابعتلي على الإيميل وأنا أرد عليك.",
+          noneSub: "الكود شكله DESF-XXXX-XXXX. راجع الإيميل اللي وصلك وقت الطلب، أو ابعتهولي وأنا أتأكد.",
           pack: "الباقة", amount: "المبلغ", ordered: "تاريخ الطلب", paidOn: "اتأكد في",
           waitNote: "لو دفعت بالفعل، ابعتهولي على الإيميل وأنا بأكد الطلب هنا.",
           mail: "ابعتلي على الإيميل", bad: "الكود مش مظبوط. الكود شكله DESF-XXXX-XXXX." },
-    en: { wait: "Waiting for payment confirmation", paid: "Payment confirmed", none: "No order with this code.",
+    en: { wait: "Waiting for payment confirmation", paid: "Payment confirmed", none: "That code does not look right.",
+          waitTitle: "This order is still being confirmed.", waitSub: "The code is fine but the order is not showing here yet. It appears within a day. If you need it sooner, email me and I will answer.",
           noneSub: "Check the code in your order email, or write to me and I will look it up.",
           pack: "Package", amount: "Amount", ordered: "Ordered", paidOn: "Confirmed",
           waitNote: "Already paid? Send me the transfer on email and I will confirm it here.",
@@ -575,6 +577,14 @@ STATUS_JS = """
     var t = L[lang()];
     box.innerHTML = "";
     box.hidden = false;
+    if (kind === "waiting") {
+      var w = el("div", "st-box st-waiting");
+      w.appendChild(el("p", "st-title", t.waitTitle));
+      w.appendChild(el("p", "st-sub", t.waitSub));
+      w.appendChild(mailLink(t.mail));
+      box.appendChild(w);
+      return;
+    }
     if (kind === "none") {
       var n = el("div", "st-box st-none");
       n.appendChild(el("p", "st-title", t.none));
@@ -606,16 +616,20 @@ STATUS_JS = """
   }
   function find(code){
     var want = norm(code);
-    if (want.length < 8) { show("none"); return; }
-    fetch("/data/orders.json?v=" + Date.now(), { cache: "no-store" })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        var list = (d && d.orders) || [];
-        var hit = null;
-        for (var i = 0; i < list.length; i++) { if (norm(list[i].code) === want) { hit = list[i]; break; } }
-        if (hit) show("found", hit, code); else show("none");
+    if (want.length !== 12) { show("none"); return; }
+    var prettyCode = want.slice(0, 4) + "-" + want.slice(4, 8) + "-" + want.slice(8);
+    fetch("/status/data/" + prettyCode + ".json?v=" + Date.now(), { cache: "no-store" })
+      .then(function(r){
+        if (r.status === 404) { show("waiting"); return null; }
+        if (!r.ok) { throw new Error("bad"); }
+        return r.json();
       })
-      .catch(function(){ show("none"); });
+      .then(function(d){
+        if (!d) return;
+        if (norm(d.code || "") !== want) { show("waiting"); return; }
+        show("found", d, code);
+      })
+      .catch(function(){ show("waiting"); });
   }
   form.addEventListener("submit", function(e){
     e.preventDefault();
