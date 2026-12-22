@@ -32,12 +32,21 @@ def slug_of(p): return SLUGS.get(p["image"], "")
 NAV = [("/work/", "أعمالي", "Work"), ("/prices/", "الأسعار", "Pricing"),
        ("/about/", "عنّي", "About"), ("/course.html", "الكورس", "Course")]
 
+def canon(path):
+    """Absolute, slash-joined URL for a built page path."""
+    p = "/" + path.lstrip("/")
+    if p.endswith("/index.html"):
+        p = p[: -len("index.html")]
+    return BASE + p
+
+
 def head(title, desc, path, og="/images/og/home.jpg"):
+    url = canon(path)
     return "\n".join([
         '<!doctype html>', '<html lang="ar" dir="rtl">', '<head>',
         '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f'<title>{esc(title)}</title>', f'<meta name="description" content="{esc(desc)}">',
-        f'<link rel="canonical" href="{BASE}{path}">',
+        f'<link rel="canonical" href="{url}">',
         '<meta name="theme-color" content="#F4F2ED">',
         '<link rel="icon" href="/favicon-32.png" sizes="32x32">',
         '<link rel="icon" href="/favicon.png" sizes="512x512">',
@@ -45,7 +54,7 @@ def head(title, desc, path, og="/images/og/home.jpg"):
         '<link rel="preload" href="/assets/fonts/plex-ar-regular.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="preload" href="/assets/fonts/plex-ar-semibold.woff2" as="font" type="font/woff2" crossorigin>',
         '<meta property="og:type" content="website"><meta property="og:site_name" content="DESF">',
-        f'<meta property="og:url" content="{BASE}{path}"><meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:image" content="{BASE}{og}">',
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
