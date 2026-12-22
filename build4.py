@@ -305,7 +305,7 @@ def build_piece(p, i):
   <div class="pm-row"><span class="pm-k" data-en="File">الملف</span><span class="pm-v num">{p["fmt"]} · {p["kb"]} KB · {p["size"][0]}×{p["size"][1]}</span></div>
   <div class="pm-row"><span class="pm-k" data-en="Colours">الألوان</span><span class="pm-v sw">{sw}</span></div>
   <div class="pm-row"><span class="pm-k" data-en="Delivery">التسليم</span><span class="pm-v" data-en="Two days">يومين</span></div>
-  <div class="pm-row" style="border-bottom:0;padding-top:1.1rem"><a class="btn" href="/order/?work={slug}" data-en="Order one like this">اطلب تصميم زي ده</a></div>
+  <div style="padding-top:1.3rem"><a class="btn" href="/order/?work={slug}" data-en="Order one like this">اطلب تصميم زي ده</a></div>
 </div>
 </section>
 <section class="shell piece-notes">
