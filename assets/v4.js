@@ -78,12 +78,4 @@
     });
   }
 
-  /* visits counter, small, in the footer */
-  var v = D.getElementById("visits");
-  if (v) {
-    fetch("https://abacus.jasoncameron.dev/hit/saifdesigns-so00ofa/portfolio-visits-v4", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.value) v.textContent = j.value; })
-      .catch(function () {});
-  }
 })();

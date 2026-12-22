@@ -90,7 +90,6 @@ def foot():
   <div class="shell foot-in">
     <span class="brand" style="font-size:.8rem">DESF</span>
     <span class="foot-links">{links}<a href="/order/" data-en="Order">اطلب تصميم</a></span>
-    <span><span data-en="Visits">زيارات</span> <span id="visits" class="num">—</span></span>
   </div>
   <div class="shell colophon">© ٢٠٢٦ DESF · <span data-en="Designed and built by Saif Badawi">تصميم وتنفيذ سيف بدوي</span></div>
 </footer>'''
