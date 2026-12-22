@@ -275,3 +275,16 @@ PAYTERMS = [
     ("الباقة اللي مش موجودة هنا؟ ابعتلي وأنا أعملك عرض سعر.",
      "Need something that isn't here? Send me a note and I'll price it."),
 ]
+
+# The same three steps shown on the home page and the about page.
+ORDER_STEPS = [
+    ("تبعت الطلب", "Send the order",
+     "الاسم والتليفون والعنوان واللي محتاجه. الطلب بيوصلني على الإيميل على طول.",
+     "Name, phone, address and what you need. It reaches my inbox straight away."),
+    ("أرد عليك في يوم", "I reply within a day",
+     "بنأكد السعر والميعاد، والشغل بيبدأ بعد ٥٠٪ مقدم.",
+     "We fix the price and the date, and the work starts after 50% up front."),
+    ("التسليم في يومين", "Delivered in two days",
+     "ملفات جاهزة للنشر أو للطباعة، ومعاها تعديلين على كل تصميم.",
+     "Files ready to post or to print, with two revisions on every design."),
+]

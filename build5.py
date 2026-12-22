@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """DESF v5 — card system with motion. Home and prices first."""
 import os, re, json, html
-from content import PACKAGES, INCLUDED, PAYTERMS, FAQ, PROCESS, DESIGN_DETAIL, SERVICES
+from content import PACKAGES, INCLUDED, PAYTERMS, FAQ, PROCESS, DESIGN_DETAIL, SERVICES, ORDER_STEPS
 
 BASE = "https://desf-eg.github.io"
 def esc(s): return html.escape(str(s), quote=True)
@@ -139,12 +139,12 @@ def custom_card():
 </a>'''
 
 def build_home():
-    feat = [PROJECTS[0], PROJECTS[3], PROJECTS[4], PROJECTS[9], PROJECTS[1], PROJECTS[7]]
+    FEAT = ["msi-gaming-pc", "adidas-hoodie", "amd-ryzen-earbuds", "big-chips-ad", "apple-cider-vinegar", "clover-honey"]
+    by_slug = {slug_of(p): p for p in PROJECTS}
+    feat = [by_slug[x] for x in FEAT if x in by_slug]
     work_cards = "".join(wcard(p, i) for i, p in enumerate(feat))
     price_cards = "".join(pcard(p, i) for i, p in enumerate(ORDERED_PACKAGES))
-    after = [("تبعت الطلب", "Send the order", "الاسم والتليفون والعنوان واللي محتاجه. الطلب بيوصلني على الإيميل على طول.", "Name, phone, address and what you need. It reaches my inbox straight away."),
-             ("أرد عليك في يوم", "I reply within a day", "بنأكد السعر والميعاد، والشغل بيبدأ بعد ٥٠٪ مقدم.", "We fix the price and the date, and the work starts after 50% up front."),
-             ("التسليم في يومين", "Delivered in two days", "ملفات جاهزة للنشر أو للطباعة، ومعاها تعديلين على كل تصميم.", "Files ready to post or to print, with two revisions on every design.")]
+    after = ORDER_STEPS
     steps = "".join(f'''<article class="card scard rv" style="--i:{i}">
   <b class="num">{i+1:02d}</b>
   <h3 data-en="{esc(en)}">{esc(ar)}</h3>
@@ -324,7 +324,7 @@ def build_work():
     main = f'''<section class="shell ph">
   <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="Work">أعمالي</span></p>
   <h1 class="rv" data-en="Work">الأعمال</h1>
-  <p class="lead rv" style="--i:1" data-en="Eleven designs, each with its own page: what the design does and why every element is there.">أحد عشر تصميم، وكل واحد بصفحته: التصميم بيعمل إيه وليه كل عنصر موجود.</p>
+  <p class="lead rv" style="--i:1" data-en="Ten designs, each with its own page: what the design does and why every element is there.">عشرة تصميمات، وكل واحد بصفحته: التصميم بيعمل إيه وليه كل عنصر موجود.</p>
 </section>
 <section class="shell sec" style="padding-top:clamp(1rem,2vw,1.6rem)">
   <div class="grid grid--work">{cards}</div>
@@ -414,7 +414,7 @@ def build_about():
   <b class="num">{i+1:02d}</b>
   <h3 data-en="{esc(en)}">{esc(ar)}</h3>
   <p data-en="{esc(den)}">{esc(dar)}</p>
-</article>''' for i, (ar, en, dar, den) in enumerate(PROCESS))
+</article>''' for i, (ar, en, dar, den) in enumerate(ORDER_STEPS))
     main = f'''<section class="shell ph">
   <p class="crumb"><a href="/" data-en="Home">الرئيسية</a><span aria-hidden="true">/</span><span data-en="About">عنّي</span></p>
   <h1 class="rv" data-en="Saif Badawi, graphic designer.">سيف بدوي، مصمم جرافيك.</h1>
@@ -441,7 +441,7 @@ def build_about():
   <div class="grid grid--work">{svc}</div>
 </section>
 <section class="shell sec">
-  <div class="sec-hd rv"><div><h2 data-en="How it goes">الشغل بيمشي إزاي</h2><p data-en="Five steps, no surprises.">خمس خطوات، من غير مفاجآت.</p></div></div>
+  <div class="sec-hd rv"><div><h2 data-en="How it goes">الشغل بيمشي إزاي</h2><p data-en="The same three steps, with the first draft and two revisions in between.">نفس التلات خطوات، وفي النص أول تصور وتعديلين قبل التسليم.</p></div></div>
   <div class="grid grid--work">{steps}</div>
 </section>
 {closing()}'''
