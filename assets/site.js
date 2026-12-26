@@ -68,6 +68,7 @@ var B = window.SITE_BASE;
     if (PS) $$("[data-p]").forEach(function (el) { var k = el.getAttribute("data-p"); if (PS[k] != null) el.textContent = PS[k]; });
     $$("[data-th]").forEach(function (el) { var k = el.getAttribute("data-th"); if (t[k] != null) el.innerHTML = t[k]; });
     var lb = $("#langBtn"); if (lb) { lb.textContent = lang === "ar" ? "EN" : "ع"; lb.setAttribute("aria-label", t.lang); }
+    var vs = $(".ft-visits"); if (vs) vs.setAttribute("aria-label", t.visitsLabel);
     var mb = $("#menuBtn"); if (mb) mb.setAttribute("aria-label", t.menu);
     var tb = $("#themeBtn"); if (tb) tb.setAttribute("aria-label", t.theme);
     if (page === "home") {
@@ -100,7 +101,7 @@ var B = window.SITE_BASE;
     if (prices) {
       prices.innerHTML = SITE.plans.map(function (p, i) {
         var name = p.name[lang], unit = p.unit[lang] || "";
-        return '<article class="card pcard rv' + (p.feat ? " is-feat" : "") + '" style="--i:' + (i % 3) + '">' +
+        return '<article class="card pcard rv' + (p.feat ? " is-feat" : "") + (p.hot ? " is-hot" : "") + '" style="--i:' + (i % 3) + '">' +
           (p.tag ? '<span class="pcard-tag">' + esc(p.tag[lang]) + "</span>" : "") +
           "<h3>" + esc(name) + "</h3>" +
           '<p class="pcard-price">' + (p.from ? "<span>" + esc(t.from) + "</span> " : "") + '<b class="num">' + num(p.price) + "</b><span>" + esc(t.egp) + (unit ? " " + esc(unit) : "") + "</span></p>" +
@@ -401,6 +402,27 @@ var B = window.SITE_BASE;
     });
   }
 
+  /* small, quiet visit counter in the footer: one number, nothing else */
+  function initVisits() {
+    var note = $(".ft-note");
+    if (!note || $(".ft-visits")) return;
+    var wrap = document.createElement("span");
+    wrap.className = "ft-visits";
+    wrap.hidden = true;
+    wrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-5.2 0-9.3 4.6-9.3 7s4.1 7 9.3 7 9.3-4.6 9.3-7-4.1-7-9.3-7Zm0 11.9a4.9 4.9 0 1 1 0-9.8 4.9 4.9 0 0 1 0 9.8Zm0-2.4a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><b class="num" id="visits"></b>';
+    note.appendChild(wrap);
+    wrap.setAttribute("aria-label", T().visitsLabel);
+    fetch("https://abacus.jasoncameron.dev/hit/saifdesigns-so00ofa/portfolio-visits-v4", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var el = $("#visits");
+        if (!el || !j || (j.value == null)) return;
+        el.textContent = num(j.value);
+        wrap.hidden = false;
+      })
+      .catch(function () {});
+  }
+
   var tt;
   function toast(m) {
     var el = $("#toast"); if (!el) return;
@@ -415,6 +437,7 @@ var B = window.SITE_BASE;
     initMenu();
     initChrome();
     applyLang();
+    initVisits();
     splash();
     reveal();
   });
