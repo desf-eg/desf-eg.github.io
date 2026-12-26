@@ -1,0 +1,473 @@
+/* DESF studio: a small ad sandbox. A generic product, the DESF logo and a
+   headline block, arranged by hand on a white canvas, portrait or landscape.
+   Everything is drawn on one canvas so what the visitor sees is what downloads. */
+(function () {
+  "use strict";
+  var S = typeof SITE !== "undefined" ? SITE : window.SITE;
+  var LG = typeof LOGO !== "undefined" ? LOGO : window.LOGO;
+  var canvas = document.getElementById("stCanvas");
+  if (!S || !canvas || !LG) return;
+
+  var ctx = canvas.getContext("2d");
+  var PORTRAIT = { w: 1080, h: 1350 };
+  var LANDSCAPE = { w: 1080, h: 864 };
+
+  var COLOURS = [
+    { key: "ink", hex: "#14110F" },
+    { key: "purple", hex: "#6D3BF5" },
+    { key: "clay", hex: "#C2542D" },
+    { key: "olive", hex: "#5F6B3A" },
+    { key: "blue", hex: "#2C5AC7" }
+  ];
+
+  var state = {
+    shape: "portrait",
+    form: "bottle",
+    colour: COLOURS[1].hex,
+    selected: "block",
+    touched: false,
+    objs: null
+  };
+
+  function defaults() {
+    return {
+      product: { x: 0.5, y: 0.44, w: 0.4, h: 0.42 },
+      block: { x: 0.5, y: 0.82, w: 0.74, h: 0.13 },
+      logo: { x: 0.16, y: 0.11, s: 0.17 }
+    };
+  }
+  state.objs = defaults();
+  function dims() { return state.shape === "portrait" ? PORTRAIT : LANDSCAPE; }
+
+  /* ---------- drawing helpers ---------- */
+  function roundRect(g, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function vgrad(g, y0, y1, stops) {
+    var gr = g.createLinearGradient(0, y0, 0, y1);
+    stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); });
+    return gr;
+  }
+  function hgrad(g, x0, x1, stops) {
+    var gr = g.createLinearGradient(x0, 0, x1, 0);
+    stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); });
+    return gr;
+  }
+
+  function contactShadow(g, cx, cy, rx, ry) {
+    g.save();
+    g.translate(cx, cy);
+    g.scale(rx, ry);
+    var gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    gr.addColorStop(0, "rgba(20,17,15,.22)");
+    gr.addColorStop(0.55, "rgba(20,17,15,.10)");
+    gr.addColorStop(1, "rgba(20,17,15,0)");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(0, 0, 1, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+
+  /* ---------- product forms: neutral, generic, no photo ---------- */
+  function drawBottle(g, x, y, w, h) {
+    var bodyTop = y + h * 0.26, bodyBot = y + h;
+    g.save();
+    /* cap */
+    g.fillStyle = hgrad(g, x + w * 0.28, x + w * 0.72, [[0, "#EDEDED"], [0.45, "#CFCFCF"], [1, "#AFAFAF"]]);
+    roundRect(g, x + w * 0.29, y, w * 0.42, h * 0.11, h * 0.018);
+    g.fill();
+    /* neck */
+    g.fillStyle = hgrad(g, x + w * 0.34, x + w * 0.66, [[0, "#F4F4F4"], [0.5, "#DEDEDE"], [1, "#C2C2C2"]]);
+    roundRect(g, x + w * 0.35, y + h * 0.09, w * 0.3, h * 0.12, h * 0.012);
+    g.fill();
+    /* shoulders + body */
+    var path = new Path2D();
+    path.moveTo(x + w * 0.35, y + h * 0.19);
+    path.bezierCurveTo(x + w * 0.35, y + h * 0.24, x + w * 0.08, y + h * 0.24, x + w * 0.08, y + h * 0.34);
+    path.lineTo(x + w * 0.08, bodyBot - h * 0.045);
+    path.quadraticCurveTo(x + w * 0.08, bodyBot, x + w * 0.17, bodyBot);
+    path.lineTo(x + w * 0.83, bodyBot);
+    path.quadraticCurveTo(x + w * 0.92, bodyBot, x + w * 0.92, bodyBot - h * 0.045);
+    path.lineTo(x + w * 0.92, y + h * 0.34);
+    path.bezierCurveTo(x + w * 0.92, y + h * 0.24, x + w * 0.65, y + h * 0.24, x + w * 0.65, y + h * 0.19);
+    path.closePath();
+    g.fillStyle = hgrad(g, x + w * 0.08, x + w * 0.92, [[0, "#FBFBFB"], [0.22, "#F2F2F2"], [0.62, "#DCDCDC"], [1, "#BFBFBF"]]);
+    g.fill(path);
+    /* label band */
+    g.save();
+    g.clip(path);
+    g.fillStyle = vgrad(g, y + h * 0.52, y + h * 0.84, [[0, "#FCFCFC"], [1, "#F1F1F1"]]);
+    g.fillRect(x + w * 0.08, y + h * 0.52, w * 0.84, h * 0.32);
+    g.strokeStyle = "rgba(20,17,15,.09)";
+    g.lineWidth = Math.max(1, w * 0.006);
+    g.beginPath();
+    g.moveTo(x + w * 0.08, y + h * 0.52);
+    g.lineTo(x + w * 0.92, y + h * 0.52);
+    g.moveTo(x + w * 0.08, y + h * 0.84);
+    g.lineTo(x + w * 0.92, y + h * 0.84);
+    g.stroke();
+    g.restore();
+    /* glass highlight */
+    g.save();
+    g.globalAlpha = 0.6;
+    g.fillStyle = "#FFFFFF";
+    roundRect(g, x + w * 0.16, y + h * 0.36, w * 0.08, h * 0.46, w * 0.04);
+    g.fill();
+    g.restore();
+    g.restore();
+  }
+
+  function drawBox(g, x, y, w, h) {
+    var fw = w * 0.66, fx = x + w * 0.06, fy = y + h * 0.22, fh = h * 0.78;
+    var dx = w * 0.16, dy = -h * 0.12;
+    g.save();
+    /* top face */
+    g.beginPath();
+    g.moveTo(fx, fy);
+    g.lineTo(fx + dx, fy + dy);
+    g.lineTo(fx + fw + dx, fy + dy);
+    g.lineTo(fx + fw, fy);
+    g.closePath();
+    g.fillStyle = "#F7F7F7";
+    g.fill();
+    /* side face */
+    g.beginPath();
+    g.moveTo(fx + fw, fy);
+    g.lineTo(fx + fw + dx, fy + dy);
+    g.lineTo(fx + fw + dx, fy + dy + fh);
+    g.lineTo(fx + fw, fy + fh);
+    g.closePath();
+    g.fillStyle = hgrad(g, fx + fw, fx + fw + dx, [[0, "#D2D2D2"], [1, "#BEBEBE"]]);
+    g.fill();
+    /* front face */
+    g.fillStyle = hgrad(g, fx, fx + fw, [[0, "#FBFBFB"], [0.5, "#EFEFEF"], [1, "#DCDCDC"]]);
+    roundRect(g, fx, fy, fw, fh, w * 0.02);
+    g.fill();
+    /* quiet label lines on the front */
+    g.fillStyle = "rgba(20,17,15,.10)";
+    roundRect(g, fx + fw * 0.12, fy + fh * 0.3, fw * 0.5, fh * 0.045, fh * 0.02);
+    g.fill();
+    roundRect(g, fx + fw * 0.12, fy + fh * 0.42, fw * 0.34, fh * 0.04, fh * 0.02);
+    g.fill();
+    g.strokeStyle = "rgba(20,17,15,.10)";
+    g.lineWidth = Math.max(1, w * 0.005);
+    roundRect(g, fx, fy, fw, fh, w * 0.02);
+    g.stroke();
+    g.restore();
+  }
+
+  function drawCan(g, x, y, w, h) {
+    var bx = x + w * 0.24, bw = w * 0.52, by = y + h * 0.1, bh = h * 0.82;
+    g.save();
+    /* body */
+    g.fillStyle = hgrad(g, bx, bx + bw, [[0, "#F6F6F6"], [0.18, "#FBFBFB"], [0.5, "#E2E2E2"], [0.82, "#C9C9C9"], [1, "#B6B6B6"]]);
+    roundRect(g, bx, by, bw, bh, w * 0.035);
+    g.fill();
+    /* top rim */
+    g.fillStyle = "#DEDEDE";
+    g.beginPath();
+    g.ellipse(bx + bw / 2, by, bw / 2, h * 0.035, 0, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "#F4F4F4";
+    g.beginPath();
+    g.ellipse(bx + bw / 2, by, bw / 2 - w * 0.012, h * 0.024, 0, 0, Math.PI * 2);
+    g.fill();
+    /* bottom rim */
+    g.fillStyle = "#CFCFCF";
+    g.beginPath();
+    g.ellipse(bx + bw / 2, by + bh, bw / 2, h * 0.03, 0, 0, Math.PI);
+    g.fill();
+    /* label band */
+    g.fillStyle = "rgba(20,17,15,.06)";
+    g.fillRect(bx, by + bh * 0.34, bw, bh * 0.3);
+    /* highlight */
+    g.save();
+    g.globalAlpha = 0.75;
+    g.fillStyle = "#FFFFFF";
+    roundRect(g, bx + bw * 0.16, by + bh * 0.12, bw * 0.07, bh * 0.68, bw * 0.05);
+    g.fill();
+    g.restore();
+    g.restore();
+  }
+
+  var FORMS = { bottle: drawBottle, box: drawBox, can: drawCan };
+
+  /* each form keeps its own proportions, so switching portrait to landscape
+     changes the space around it, not the shape of the product */
+  var ASPECT = { bottle: 0.6, box: 0.92, can: 0.66 };
+
+  function drawProduct(g, W, H) {
+    var o = state.objs.product;
+    var maxW = o.w * W, maxH = o.h * H;
+    var ar = ASPECT[state.form] || 0.6;
+    var h = Math.min(maxH, maxW / ar), w = h * ar;
+    var x = o.x * W - w / 2, y = o.y * H - h / 2;
+    contactShadow(g, o.x * W, y + h * 0.99, w * 0.7, h * 0.05);
+    (FORMS[state.form] || drawBottle)(g, x, y, w, h);
+  }
+
+  /* ---------- headline block ---------- */
+  function copy() {
+    var en = (document.documentElement.lang || "ar") === "en";
+    return en
+      ? { head: "Product name", sub: "One short line about it" }
+      : { head: "اسم المنتج", sub: "سطر قصير يشرح المنتج" };
+  }
+
+  function drawBlock(g, W, H) {
+    var o = state.objs.block;
+    var w = o.w * W, h = o.h * W;
+    var x = o.x * W - w / 2, y = o.y * H - h / 2;
+    g.save();
+    g.shadowColor = "rgba(20,17,15,.12)";
+    g.shadowBlur = W * 0.02;
+    g.shadowOffsetY = W * 0.006;
+    g.fillStyle = state.colour;
+    roundRect(g, x, y, w, h, h * 0.18);
+    g.fill();
+    g.restore();
+
+    var c = copy();
+    var en = (document.documentElement.lang || "ar") === "en";
+    var pad = w * 0.055;
+    var head = Math.round(h * 0.4), sub = Math.round(h * 0.21);
+    g.save();
+    g.direction = en ? "ltr" : "rtl";
+    g.textAlign = en ? "left" : "right";
+    g.textBaseline = "alphabetic";
+    var tx = en ? x + pad : x + w - pad;
+    g.fillStyle = "#FFFFFF";
+    g.font = '700 ' + head + 'px "Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif';
+    g.fillText(c.head, tx, y + h * 0.48);
+    g.globalAlpha = 0.82;
+    g.font = '400 ' + sub + 'px "IBM Plex Sans Arabic","Tajawal",system-ui,sans-serif';
+    g.fillText(c.sub, tx, y + h * 0.48 + sub * 1.55);
+    g.restore();
+  }
+
+  function drawLogo(g, W) {
+    var o = state.objs.logo;
+    var size = o.s * W, k = size / 512;
+    g.save();
+    g.translate(o.x * W, o.y * dims().h);
+    g.scale(k, k);
+    g.translate(-256, -256);
+    g.lineJoin = "round";
+    g.lineCap = "round";
+    g.fillStyle = state.colour;
+    LG.forEach(function (p) { g.fill(new Path2D(p.d)); });
+    g.restore();
+  }
+
+  function bounds(key, W, H) {
+    var o = state.objs[key];
+    if (key === "logo") { var s = o.s * W; return { x: o.x * W - s / 2, y: o.y * H - s / 2, w: s, h: s }; }
+    if (key === "block") { var bw = o.w * W, bh = o.h * W; return { x: o.x * W - bw / 2, y: o.y * H - bh / 2, w: bw, h: bh }; }
+    var pw = o.w * W, ph = o.h * H;
+    return { x: o.x * W - pw / 2, y: o.y * H - ph / 2, w: pw, h: ph };
+  }
+
+  function drawRing(g, W, H) {
+    if (!state.touched) return;
+    var b = bounds(state.selected, W, H);
+    var pad = W * 0.016;
+    g.save();
+    g.setLineDash([W * 0.011, W * 0.009]);
+    g.lineWidth = Math.max(1.5, W * 0.003);
+    g.strokeStyle = "rgba(20,17,15,.32)";
+    roundRect(g, b.x - pad, b.y - pad, b.w + pad * 2, b.h + pad * 2, W * 0.012);
+    g.stroke();
+    g.restore();
+  }
+
+  function draw() {
+    var d = dims(), W = d.w, H = d.h;
+    if (canvas.width !== W || canvas.height !== H) {
+      canvas.width = W; canvas.height = H;
+      canvas.style.aspectRatio = W + " / " + H;
+    }
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    drawProduct(ctx, W, H);
+    drawBlock(ctx, W, H);
+    drawLogo(ctx, W);
+    drawRing(ctx, W, H);
+  }
+
+  /* ---------- strings ---------- */
+  function PS() {
+    return (window.PAGE_STRINGS && window.PAGE_STRINGS[document.documentElement.lang || "ar"]) || {};
+  }
+  function t(k, fallback) { var v = PS()[k]; return v == null ? fallback : v; }
+
+  /* ---------- place and drag with one finger ---------- */
+  function point(e) {
+    var r = canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+  }
+  function hit(p) {
+    var d = dims(), order = ["logo", "block", "product"];
+    for (var i = 0; i < order.length; i++) {
+      var b = bounds(order[i], d.w, d.h);
+      var nx = p.x * d.w, ny = p.y * d.h, m = d.w * 0.02;
+      if (nx >= b.x - m && nx <= b.x + b.w + m && ny >= b.y - m && ny <= b.y + b.h + m) return order[i];
+    }
+    return null;
+  }
+
+  var drag = null;
+  canvas.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    var p = point(e), k = hit(p);
+    if (!k) return;
+    state.selected = k;
+    state.touched = true;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    drag = { key: k, dx: state.objs[k].x - p.x, dy: state.objs[k].y - p.y };
+    syncSize();
+    draw();
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    e.preventDefault();
+    var p = point(e), o = state.objs[drag.key];
+    o.x = Math.min(0.94, Math.max(0.06, p.x + drag.dx));
+    o.y = Math.min(0.94, Math.max(0.06, p.y + drag.dy));
+    draw();
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { drag = null; });
+  });
+
+  /* ---------- controls ---------- */
+  var shapeRow = document.getElementById("stShape");
+  var formRow = document.getElementById("stForms");
+  var swatches = document.getElementById("stSwatches");
+  var size = document.getElementById("stSize");
+  var reset = document.getElementById("stReset");
+  var save = document.getElementById("stSave");
+  var note = document.querySelector(".st-note");
+
+  var SIZE_RANGE = { product: [24, 62], block: [34, 92], logo: [8, 26] };
+  var SIZE_KEY = { product: "w", block: "w", logo: "s" };
+
+  function syncSize() {
+    if (!size) return;
+    var r = SIZE_RANGE[state.selected], k = SIZE_KEY[state.selected];
+    size.min = r[0]; size.max = r[1];
+    size.value = Math.round(state.objs[state.selected][k] * 100);
+  }
+
+  [["portrait", "طولي"], ["landscape", "عرضي"]].forEach(function (pair) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("data-shape", pair[0]);
+    b.setAttribute("aria-pressed", state.shape === pair[0] ? "true" : "false");
+    b.textContent = t(pair[0], pair[1]);
+    b.addEventListener("click", function () {
+      state.shape = pair[0];
+      [].slice.call(shapeRow.children).forEach(function (x) {
+        x.setAttribute("aria-pressed", x.getAttribute("data-shape") === state.shape ? "true" : "false");
+      });
+      draw();
+    });
+    shapeRow.appendChild(b);
+  });
+
+  /* product chips, drawn with the same vector forms */
+  Object.keys(FORMS).forEach(function (key) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("data-form", key);
+    b.setAttribute("aria-pressed", key === state.form ? "true" : "false");
+    b.setAttribute("aria-label", t(key, key));
+    var thumb = document.createElement("canvas");
+    thumb.width = 96; thumb.height = 96;
+    var g = thumb.getContext("2d");
+    g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, 96, 96);
+    FORMS[key](g, 8, 6, 80, 84);
+    b.appendChild(thumb);
+    b.addEventListener("click", function () {
+      state.form = key;
+      [].slice.call(formRow.children).forEach(function (x) {
+        x.setAttribute("aria-pressed", x.getAttribute("data-form") === state.form ? "true" : "false");
+      });
+      draw();
+    });
+    formRow.appendChild(b);
+  });
+
+  COLOURS.forEach(function (c, k) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sw";
+    b.style.background = c.hex;
+    b.setAttribute("data-sw", c.key);
+    b.setAttribute("aria-pressed", k === 1 ? "true" : "false");
+    b.setAttribute("aria-label", t(c.key, c.key));
+    b.addEventListener("click", function () {
+      state.colour = c.hex;
+      [].slice.call(swatches.children).forEach(function (x, j) { x.setAttribute("aria-pressed", j === k ? "true" : "false"); });
+      draw();
+    });
+    swatches.appendChild(b);
+  });
+
+  if (size) {
+    size.addEventListener("input", function () {
+      var v = Math.max(+size.min, Math.min(+size.max, Number(size.value)));
+      state.objs[state.selected][SIZE_KEY[state.selected]] = v / 100;
+      draw();
+    });
+  }
+
+  if (reset) {
+    reset.addEventListener("click", function () {
+      state.objs = defaults();
+      state.colour = COLOURS[1].hex;
+      state.selected = "block";
+      state.touched = false;
+      [].slice.call(swatches.children).forEach(function (x, j) { x.setAttribute("aria-pressed", j === 1 ? "true" : "false"); });
+      if (note) note.textContent = t("note", "");
+      syncSize();
+      draw();
+    });
+  }
+
+  if (save) {
+    save.addEventListener("click", function () {
+      try {
+        canvas.toBlob(function (blob) {
+          if (!blob) { if (note) note.textContent = t("saveFail", ""); return; }
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "DESF-ad.png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }, "image/png");
+      } catch (e) {
+        if (note) note.textContent = t("saveFail", "");
+      }
+    });
+  }
+
+  syncSize();
+  draw();
+
+  /* the site fonts load after the first paint: redraw once they are in */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { draw(); });
+  }
+  window.addEventListener("resize", draw);
+})();
