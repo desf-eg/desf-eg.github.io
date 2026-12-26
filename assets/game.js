@@ -1273,31 +1273,65 @@
       syncAll();
     });
   }
-  if (saveBtn) {
-    saveBtn.addEventListener("click", function () {
-      try {
-        if (state.editing) closeEditor();
-        if (state.exporting) return;
-        var d = dims();
-        state.exporting = true;
-        draw();
-        canvas.toBlob(function (blob) {
-          state.exporting = false;
-          draw();
-          if (!blob) { if (note) note.textContent = t("saveFail", ""); return; }
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = "DESF-" + d.w + "x" + d.h + ".png";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-        }, "image/png");
-      } catch (e) {
+  /* ---------- the one export path ----------
+     Everything that needs the finished image goes through here: the download
+     button, and the order handoff in studio-order.js. It draws without the
+     selection guides first, so what leaves the page is what the visitor made. */
+  function exportPNG(cb) {
+    try {
+      if (state.editing) closeEditor();
+      if (state.exporting) { cb(null); return; }
+      var d = dims();
+      state.exporting = true;
+      draw();
+      canvas.toBlob(function (blob) {
         state.exporting = false;
         draw();
-        if (note) note.textContent = t("saveFail", "");
-      }
+        cb(blob || null, d);
+      }, "image/png");
+    } catch (e) {
+      state.exporting = false;
+      draw();
+      cb(null);
+    }
+  }
+  function savePNG(blob, d, filename) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || ("DESF-" + d.w + "x" + d.h + ".png");
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  /* a fresh copy of the design, taken from the same closure the export uses */
+  function snapshot() {
+    return { v: 1, size: state.size, scene: state.scene, objs: JSON.parse(JSON.stringify(state.objs)) };
+  }
+  /* the design in plain words, with the same labels the visitor just used */
+  function summary() {
+    var o = state.objs, rows = [], d = dims();
+    rows.push([t("sizeLabel", "Size"), d.w + " \u00d7 " + d.h]);
+    rows.push([t("templatesLabel", "Template"), t(state.scene, state.scene)]);
+    if (o.product && o.product.visible) rows.push([t("productLabel", "Product"), t(o.product.form, o.product.form) + " \u00b7 " + o.product.colour]);
+    if (o.product2 && o.product2.visible) rows.push([t("product2Label", "Second product"), t(o.product2.form, o.product2.form) + " \u00b7 " + o.product2.colour]);
+    if (o.data && o.data.visible) {
+      var en = document.documentElement.lang === "en";
+      if (o.data.name) rows.push([t("nameInput", en ? "Headline" : "\u0627\u0633\u0645 \u0627\u0644\u0645\u0646\u062a\u062c"), o.data.name]);
+      if (o.data.sub) rows.push([t("subInput", en ? "Subline" : "\u0627\u0644\u0633\u0637\u0631 \u0627\u0644\u062a\u0627\u0646\u064a"), o.data.sub]);
+      rows.push([t("textStyles", "Text style"), t(o.data.textStyle, o.data.textStyle)]);
+    }
+    if (o.bg) rows.push([t("bgLabel", "Background"), (o.bg.preset ? t(o.bg.preset, o.bg.preset) + " \u00b7 " : "") + o.bg.colour]);
+    return rows;
+  }
+  window.DESF_STUDIO = { exportPNG: exportPNG, savePNG: savePNG, snapshot: snapshot, summary: summary, dims: dims };
+
+  if (saveBtn) {
+    saveBtn.addEventListener("click", function () {
+      exportPNG(function (blob, d) {
+        if (!blob) { if (note) note.textContent = t("saveFail", ""); return; }
+        savePNG(blob, d);
+      });
     });
   }
 

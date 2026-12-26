@@ -16,6 +16,8 @@ const SITE = {
   formEndpoint: "https://formsubmit.co/ajax/hellodesf@gmail.com",
   /* Web3Forms: حط المفتاح هنا وبس. أول ما الخانة تبقى فيها قيمة، الطلبات تتحوّل عليه لوحدها. */
   web3formsKey: "b0133d75-ac6f-475c-9751-87e82a8d8967",
+  /* استوديو: إرفاق صورة التصميم مع الطلب محتاج Web3Forms Pro. سيبها false لحد ما يبقى فيه اشتراك. */
+  studioAttachments: false,
 
   // cat: product | sports
   projects: [
