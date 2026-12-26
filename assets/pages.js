@@ -39,6 +39,16 @@
 
     var result = $("#orderResult"), view = $("#orderView"), again = $("#orderAgain");
     var slowEl = $("#orderSlow");
+    /* the sending mark is the site logo, built here so it assembles exactly like
+       the splash: same six pieces, offsets scaled down to the size of the card */
+    var sendMark = $("#orSendMark");
+    if (sendMark && typeof LOGO !== "undefined") {
+      var k = 38 / 512;
+      sendMark.innerHTML = '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">' +
+        LOGO.map(function (p) {
+          return '<path d="' + p.d + '" fill="currentColor" style="--dx:' + (p.dx * k).toFixed(1) + 'px;--dy:' + (p.dy * k).toFixed(1) + 'px;--rot:' + p.rot + 'deg;--d:' + p.at + '"></path>';
+        }).join("") + "</svg>";
+    }
     var okInsta = $("#okInsta"), okWa = $("#okWa"), okMail = $("#okMail");
     if (okInsta && SITE.instagram) okInsta.href = SITE.instagram;
     if (okWa && SITE.whatsapp) okWa.href = SITE.whatsapp;
