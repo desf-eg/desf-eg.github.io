@@ -28,6 +28,7 @@
     selected: "block",
     touched: false,
     editing: false,
+    focusLine: "head",
     head: "",
     sub: "",
     objs: null
@@ -42,6 +43,16 @@
     };
   }
   state.objs = defaults();
+  var caretOn = true, caretTimer = null;
+  function startCaret() {
+    caretOn = true;
+    if (caretTimer) clearInterval(caretTimer);
+    caretTimer = setInterval(function () { caretOn = !caretOn; draw(); }, 530);
+  }
+  function stopCaret() {
+    if (caretTimer) { clearInterval(caretTimer); caretTimer = null; }
+    caretOn = true;
+  }
   function dims() { return state.shape === "portrait" ? PORTRAIT : LANDSCAPE; }
 
   /* ---------- drawing helpers ---------- */
@@ -243,22 +254,53 @@
     g.fill();
     g.restore();
 
-    if (state.editing) return;
+    /* the canvas is the only thing that draws this text, while typing as well
+       as after: the editor is an invisible field that just takes the keys, so
+       nothing is ever drawn twice and the text never shifts on commit */
     var c = copy();
     var en = (document.documentElement.lang || "ar") === "en";
     var pad = w * 0.055;
     var head = Math.round(h * 0.4), sub = Math.round(h * 0.21);
+    var baseY = y + h * 0.48;
+    var subY = baseY + sub * 1.55;
     g.save();
+    roundRect(g, x, y, w, h, h * 0.18);
+    g.clip();
     g.direction = en ? "ltr" : "rtl";
     g.textAlign = en ? "left" : "right";
     g.textBaseline = "alphabetic";
     var tx = en ? x + pad : x + w - pad;
     g.fillStyle = "#FFFFFF";
-    g.font = '700 ' + head + 'px "Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif';
-    g.fillText(c.head, tx, y + h * 0.48);
-    g.globalAlpha = 0.82;
-    g.font = '400 ' + sub + 'px "IBM Plex Sans Arabic","Tajawal",system-ui,sans-serif';
-    g.fillText(c.sub, tx, y + h * 0.48 + sub * 1.55);
+
+    var avail = w - pad * 2;
+    function fit(text, size, weight, family) {
+      g.font = weight + " " + size + "px " + family;
+      var wd = g.measureText(text).width;
+      if (wd > avail && wd > 0) size = Math.max(Math.round(size * 0.55), Math.floor(size * avail / wd));
+      g.font = weight + " " + size + "px " + family;
+      return size;
+    }
+
+    g.globalAlpha = state.editing && !state.head ? 0.55 : 1;
+    head = fit(c.head, head, "700", '"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif');
+    g.fillText(c.head, tx, baseY);
+    var headW = g.measureText(c.head).width;
+
+    g.globalAlpha = state.editing && !state.sub ? 0.55 : 0.82;
+    sub = fit(c.sub, sub, "400", '"IBM Plex Sans Arabic","Tajawal",system-ui,sans-serif');
+    g.fillText(c.sub, tx, subY);
+    var subW = g.measureText(c.sub).width;
+
+    if (state.editing && caretOn) {
+      var onSub = state.focusLine === "sub";
+      var size = onSub ? sub : head;
+      var cy = onSub ? subY : baseY;
+      var cw = onSub ? subW : headW;
+      var cxp = en ? tx + cw : tx - cw;
+      g.globalAlpha = 1;
+      g.fillStyle = "rgba(255,255,255,.92)";
+      g.fillRect(cxp - Math.max(1, W * 0.0012), cy - size * 0.74, Math.max(2, W * 0.0024), size * 0.92);
+    }
     g.restore();
   }
 
@@ -286,7 +328,7 @@
   }
 
   function drawRing(g, W, H) {
-    if (!state.touched) return;
+    if (!state.touched || state.editing) return;
     var b = bounds(state.selected, W, H);
     var pad = W * 0.016;
     g.save();
@@ -371,6 +413,7 @@
   var editor = document.createElement("div");
   editor.className = "st-edit";
   editor.hidden = true;
+  editor.style.display = "none";
   editor.innerHTML = '<input class="st-edit-h" type="text" maxlength="42" autocomplete="off"><input class="st-edit-s" type="text" maxlength="64" autocomplete="off">';
   canvas.parentNode.appendChild(editor);
   var inH = editor.querySelector(".st-edit-h");
@@ -401,6 +444,9 @@
     inH.placeholder = c.head;
     inS.placeholder = c.sub;
     editor.hidden = false;
+    editor.style.display = "flex";
+    state.focusLine = "head";
+    startCaret();
     draw();
     try { inH.focus(); inH.setSelectionRange(inH.value.length, inH.value.length); } catch (e) {}
   }
@@ -408,10 +454,14 @@
     if (!state.editing) return;
     state.editing = false;
     editor.hidden = true;
+    editor.style.display = "none";
+    stopCaret();
     draw();
   }
-  inH.addEventListener("input", function () { state.head = inH.value; draw(); });
-  inS.addEventListener("input", function () { state.sub = inS.value; draw(); });
+  inH.addEventListener("input", function () { state.head = inH.value; state.focusLine = "head"; caretOn = true; draw(); });
+  inS.addEventListener("input", function () { state.sub = inS.value; state.focusLine = "sub"; caretOn = true; draw(); });
+  inH.addEventListener("focus", function () { state.focusLine = "head"; draw(); });
+  inS.addEventListener("focus", function () { state.focusLine = "sub"; draw(); });
   [inH, inS].forEach(function (el) {
     el.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); el.blur(); }
