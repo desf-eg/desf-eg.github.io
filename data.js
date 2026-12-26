@@ -5,7 +5,7 @@
 const SITE = {
   name: "DESF",
   owner: { ar: "سيف بدوي", en: "Saif Badawy" },
-  email: "seifbadawy58@gmail.com",
+  email: "hellodesf@gmail.com",
   phone: "201200819703",          // من غير + وبدون مسافات، للتليفون
   phoneText: "+20 120 081 9703",
   instagram: "https://www.instagram.com/so00ofa",
@@ -13,7 +13,7 @@ const SITE = {
   tiktok: "https://www.tiktok.com/@so00ofa",
   location: { ar: "الإسماعيلية، مصر", en: "Ismailia, Egypt" },
   site: "https://desf-eg.github.io/",
-  formEndpoint: "https://formsubmit.co/ajax/seifbadawy58@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/hellodesf@gmail.com",
 
   // cat: product | sports
   projects: [
