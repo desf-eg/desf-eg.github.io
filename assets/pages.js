@@ -37,22 +37,66 @@
       else $$(".rv", steps).forEach(function (el) { el.classList.add("in"); });
     }
 
-    var ok = $("#orderOk"), okInsta = $("#okInsta"), okWa = $("#okWa"), okMail = $("#okMail");
+    var result = $("#orderResult"), view = $("#orderView"), again = $("#orderAgain");
+    var okInsta = $("#okInsta"), okWa = $("#okWa"), okMail = $("#okMail");
     if (okInsta && SITE.instagram) okInsta.href = SITE.instagram;
     if (okWa && SITE.whatsapp) okWa.href = SITE.whatsapp;
     if (okMail) okMail.href = "mailto:" + SITE.email;
+
+    function jump(el, block) {
+      if (!el) return;
+      try { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: block }); } catch (e) { el.scrollIntoView(); }
+    }
+    function showResult(state) {
+      if (!result) return;
+      result.setAttribute("data-state", state);
+      result.hidden = false;
+      if (view) view.hidden = true;
+      jump(result, "center");
+    }
+    function showForm() {
+      if (result) { result.hidden = true; result.setAttribute("data-state", "sending"); }
+      if (view) view.hidden = false;
+      jump(view, "start");
+      var first = form.querySelector("input,select,textarea");
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    if (again) again.addEventListener("click", showForm);
 
     var pack = new URLSearchParams(location.search).get("pack");
     var sel = $("#packSelect");
     if (pack && sel) { sel.value = pack; if (!sel.value) sel.value = ""; }
 
-    var msg = $("#orderMsg"), btn = $("#orderSend");
+    var btn = $("#orderSend");
+    var TIMEOUT = 15000;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var P = (window.PAGE_STRINGS && window.PAGE_STRINGS[document.documentElement.lang]) || {};
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = P.sending || "…"; }
-      fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      var settled = false;
+      var timer = null;
+      /* The view must never sit on "sending". The timer decides on its own, so a
+         request that hangs, or a browser that ignores the abort, still resolves
+         the screen; a success that lands late still wins over the timeout. */
+      function fail() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        showResult("bad");
+      }
+      timer = setTimeout(function () {
+        fail();
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      }, TIMEOUT);
+      if (btn) btn.disabled = true;
+      /* the form view is replaced straight away, so nothing can sit on a stuck button */
+      showResult("sending");
+      fetch(SITE.formEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+        signal: ctrl ? ctrl.signal : undefined
+      })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (d) {
             /* The endpoint answers 200 even when it refuses the order, so the
@@ -63,19 +107,16 @@
           });
         })
         .then(function () {
+          clearTimeout(timer);
+          settled = true;
           form.reset();
-          if (msg) { msg.hidden = true; msg.textContent = ""; msg.className = "form-msg"; }
-          if (ok) {
-            ok.hidden = false;
-            try { ok.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } catch (e) { ok.scrollIntoView(); }
-          }
+          showResult("ok");
         })
         .catch(function () {
-          if (ok) ok.hidden = true;
-          if (msg) { msg.hidden = false; msg.textContent = P.bad || "failed"; msg.className = "form-msg bad"; }
+          fail();
         })
         .then(function () {
-          if (btn) { btn.disabled = false; if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+          if (btn) btn.disabled = false;
         });
     });
   }
