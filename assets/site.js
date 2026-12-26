@@ -1,0 +1,405 @@
+window.SITE_BASE = window.SITE_BASE || "";
+var B = window.SITE_BASE;
+/* DESF site behaviour. Content lives in data.js */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var sess = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang = store.get("lang") === "en" ? "en" : "ar";
+  var T = function () { return SITE.str[lang]; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); };
+  var num = function (n) { return Number(n).toLocaleString("en-US"); };
+  var page = document.body.getAttribute("data-page");
+
+  /* copy text: clipboard API first, then a gesture-safe textarea fallback */
+  function copyText(str) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function ok() { if (!done) { done = true; resolve(true); } }
+      function fail() { if (!done) { done = true; resolve(false); } }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(ok, function () { ok(legacyCopy(str)); });
+          return;
+        }
+      } catch (e) {}
+      ok(legacyCopy(str));
+    });
+  }
+  function legacyCopy(str) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, str.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function markSVG() {
+    return '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">' +
+      LOGO.map(function (p) {
+        return '<path class="pc" d="' + p.d + '" fill="currentColor" style="--dx:' + p.dx + 'px;--dy:' + p.dy + 'px;--rot:' + p.rot + 'deg;--d:' + p.at + '"></path>';
+      }).join("") + "</svg>";
+  }
+
+  /* ---------- language ---------- */
+  function applyLang() {
+    var t = T();
+    root.lang = lang;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (t[k] != null) el.textContent = t[k]; });
+    var PS = window.PAGE_STRINGS && window.PAGE_STRINGS[lang];
+    if (PS) $$("[data-p]").forEach(function (el) { var k = el.getAttribute("data-p"); if (PS[k] != null) el.textContent = PS[k]; });
+    $$("[data-th]").forEach(function (el) { var k = el.getAttribute("data-th"); if (t[k] != null) el.innerHTML = t[k]; });
+    var lb = $("#langBtn"); if (lb) { lb.textContent = lang === "ar" ? "EN" : "ع"; lb.setAttribute("aria-label", t.lang); }
+    var mb = $("#menuBtn"); if (mb) mb.setAttribute("aria-label", t.menu);
+    var tb = $("#themeBtn"); if (tb) tb.setAttribute("aria-label", t.theme);
+    if (page === "home") {
+      document.title = t.title;
+      var d = $('meta[name="description"]'); if (d) d.setAttribute("content", t.desc);
+    }
+    renderHome();
+    renderWorkPage();
+  }
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    if (page !== "home") return;
+    var t = T();
+
+    var grid = $("#workGrid");
+    if (grid) {
+      grid.innerHTML = SITE.projects.map(function (p, i) {
+        var x = p[lang];
+        return '<a class="card wcard rv" style="--i:' + (i % 4) + '" href="' + B + 'work.html?id=' + encodeURIComponent(p.id) + '">' +
+          '<span class="wcard-media"><img src="' + esc(B + p.img) + '" alt="' + esc(x.t) + '" width="640" height="640" loading="lazy" decoding="async"></span>' +
+          '<span class="wcard-body"><span><span class="wcard-t">' + esc(x.t) + '</span><span class="wcard-c">' + esc(SITE.cats[p.cat][lang]) + '</span></span>' +
+          '<span class="wcard-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H7M17 7v10M17 7 7 17"/></svg></span></span></a>';
+      }).join("");
+    }
+
+    var prices = $("#pricesGrid");
+    if (prices) {
+      prices.innerHTML = SITE.plans.map(function (p, i) {
+        var name = p.name[lang], unit = p.unit[lang] || "";
+        return '<article class="card pcard rv' + (p.feat ? " is-feat" : "") + '" style="--i:' + (i % 3) + '">' +
+          (p.tag ? '<span class="pcard-tag">' + esc(p.tag[lang]) + "</span>" : "") +
+          "<h3>" + esc(name) + "</h3>" +
+          '<p class="pcard-price">' + (p.from ? "<span>" + esc(t.from) + "</span> " : "") + '<b class="num">' + num(p.price) + "</b><span>" + esc(t.egp) + (unit ? " " + esc(unit) : "") + "</span></p>" +
+          (p.offer ? '<span class="pcard-offer">' + esc(p.offer[lang]) + "</span>" : "") +
+          "<ul>" + p.list[lang].map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") + "</ul>" +
+          '<a class="btn btn--brand btn--block" href="' + B + 'order.html?pack=' + encodeURIComponent(p.id) + '">' + esc(t.order) + "</a>" +
+          '<span class="pcard-note">' + esc(p.note[lang]) + "</span></article>";
+      }).join("");
+    }
+
+    var steps = $("#stepsGrid");
+    if (steps) {
+      steps.innerHTML = SITE.steps.map(function (s, i) {
+        return '<article class="card step rv" style="--i:' + i + '"><b>' + ("0" + (i + 1)) + "</b><h3>" + esc(s[lang].t) + "</h3><p>" + esc(s[lang].d) + "</p></article>";
+      }).join("");
+    }
+
+    var faq = $("#faqList");
+    if (faq) {
+      faq.innerHTML = SITE.faq.map(function (q) {
+        return "<details><summary>" + esc(q[lang].q) + "</summary><p>" + esc(q[lang].a) + "</p></details>";
+      }).join("");
+    }
+
+    var sel = $("#needSelect");
+    if (sel) {
+      var cur = sel.value;
+      sel.innerHTML = SITE.plans.map(function (p) { return '<option value="' + esc(p.name[lang]) + '">' + esc(p.name[lang]) + "</option>"; }).join("") +
+        '<option value="' + esc(t.formNeedOther) + '">' + esc(t.formNeedOther) + "</option>";
+      if (cur) sel.value = cur;
+    }
+
+    var mail = SITE.email;
+    if ($("#mailLink")) { $("#mailLink").textContent = mail; $("#mailLink").href = "mailto:" + mail; }
+    if ($("#phoneLink")) { $("#phoneLink").textContent = SITE.phoneText; $("#phoneLink").href = "tel:+" + SITE.phone; }
+    if ($("#igLink")) { $("#igLink").textContent = "@so00ofa"; $("#igLink").href = SITE.instagram; }
+    if ($("#ttLink")) { $("#ttLink").textContent = "@so00ofa"; $("#ttLink").href = SITE.tiktok; }
+    if ($("#ftMail")) { $("#ftMail").textContent = mail; $("#ftMail").href = "mailto:" + mail; }
+    if ($("#ftPhone")) { $("#ftPhone").textContent = SITE.phoneText; $("#ftPhone").href = "tel:+" + SITE.phone; }
+    if ($("#ftLogo")) $("#ftLogo").setAttribute("aria-label", t.logoPlay);
+
+    reveal();
+  }
+
+  /* ---------- work page ---------- */
+  function shareURL(id) {
+    var base = (SITE.site || (location.protocol + "//" + location.host + "/")).replace(/[^/]*$/, "");
+    return base + "work.html?id=" + encodeURIComponent(id);
+  }
+
+  function projectFromURL() {
+    var id = new URLSearchParams(location.search).get("id");
+    for (var i = 0; i < SITE.projects.length; i++) if (SITE.projects[i].id === id) return i;
+    return -1;
+  }
+
+  function renderWorkPage() {
+    if (page !== "work") return;
+    var t = T(), i = projectFromURL(), main = $("#wmain");
+    if (!main) return;
+    if (i < 0) {
+      document.title = t.notFoundTitle + " · DESF";
+      main.innerHTML = '<section class="shell ph"><p class="crumb"><a href="' + B + 'index.html">' + esc(t.crumbHome) + "</a><span>/</span><span>" + esc(t.crumbWork) + "</span></p>" +
+        "<h1>" + esc(t.notFoundTitle) + "</h1><p class=\"lead\">" + esc(t.notFoundText) + '</p><p style="margin-top:1.4rem"><a class="btn btn--brand" href="' + B + 'index.html#work">' + esc(t.notFoundBtn) + "</a></p></section>";
+      return;
+    }
+    var p = SITE.projects[i], x = p[lang], prev = SITE.projects[(i - 1 + SITE.projects.length) % SITE.projects.length], next = SITE.projects[(i + 1) % SITE.projects.length];
+    document.title = x.t + " · DESF";
+    var d = $('meta[name="description"]'); if (d) d.setAttribute("content", x.lead);
+    var og = $('meta[property="og:title"]'); if (og) og.setAttribute("content", x.t + " · DESF");
+
+    var plan = p.plan ? SITE.plans.filter(function (q) { return q.id === p.plan; })[0] : null;
+    var priceTxt = plan ? (plan.from ? t.from + " " : "") + num(plan.price) + " " + t.egp : "—";
+
+    main.innerHTML =
+      '<section class="shell ph"><p class="crumb"><a href="' + B + 'index.html">' + esc(t.crumbHome) + '</a><span>/</span><a href="' + B + 'index.html#work">' + esc(t.crumbWork) + "</a><span>/</span><span>" + esc(x.t) + "</span></p>" +
+      "<h1>" + esc(x.t) + '</h1><p class="lead">' + esc(x.lead) + "</p></section>" +
+      '<section class="shell"><div class="wbody">' +
+        '<figure class="wfig"><img src="' + esc(B + p.img) + '" alt="' + esc(x.t) + '" width="640" height="640" fetchpriority="high"></figure>' +
+        '<div class="wside">' +
+          '<dl class="dl"><dt>' + esc(t.typeLabel) + "</dt><dd>" + esc(SITE.cats[p.cat][lang]) + "</dd>" +
+          "<dt>" + esc(t.deliveryLabel) + "</dt><dd>" + esc(t.deliveryVal) + "</dd>" +
+          "<dt>" + esc(t.revisionsLabel) + "</dt><dd>" + esc(t.revisionsVal) + "</dd>" +
+          "<dt>" + esc(t.priceLabel) + "</dt><dd>" + priceTxt + "</dd></dl>" +
+          '<a class="btn btn--brand" href="' + B + 'order.html?pack=' + encodeURIComponent(p.plan || "") + '">' + esc(t.orderLike) + "</a>" +
+          '<button class="btn btn--ghost copy-link" id="copyLink" type="button" data-url="' + esc(shareURL(p.id)) + '">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.5 13.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>' +
+            "<span>" + esc(t.copyLink) + "</span></button>" +
+        "</div></div></section>" +
+      '<section class="shell wtext">' +
+        "<h2>" + esc(t.whatTitle) + "</h2><p>" + esc(x.what) + "</p>" +
+        "<h2>" + esc(t.whyTitle) + "</h2><p>" + esc(x.why) + "</p>" +
+        "<h2>" + esc(t.summaryTitle) + "</h2><ul class=\"wsum\">" + x.list.map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") + "</ul>" +
+      "</section>" +
+      '<section class="sec"><div class="shell"><div class="sec-hd"><div><h2>' + esc(t.inFeedTitle) + "</h2><p>" + esc(t.inFeedSub) + "</p></div></div>" +
+        '<div class="feedwrap"><div class="phone"><div class="phone-bar"><span class="mk">' + markSVG() + '</span><b>DESF</b><i>•••</i></div>' +
+        '<div class="phone-img"><img src="' + esc(B + p.img) + '" alt="" loading="lazy"></div>' +
+        '<div class="phone-cap"><b>desf.eg</b>' + esc(x.t) + "</div></div>" +
+        '<div><p style="color:var(--ink2);max-width:48ch">' + esc(x.lead) + '</p><p class="feed-note">' + esc(t.inFeedNote) + "</p></div></div>" +
+      "</div></section>" +
+      '<section class="shell"><div class="pager">' +
+        '<a href="' + B + 'work.html?id=' + encodeURIComponent(prev.id) + '"><span class="k">' + esc(t.prevLabel) + "</span>" + esc(prev[lang].t) + "</a>" +
+        '<a href="' + B + 'work.html?id=' + encodeURIComponent(next.id) + '"><span class="k">' + esc(t.nextLabel) + "</span>" + esc(next[lang].t) + "</a>" +
+      "</div></section>";
+    reveal();
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var io = null;
+  function reveal() {
+    var els = $$(".rv:not(.in)");
+    if (reduce || !("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    }
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- opening sequence ---------- */
+  function splash() {
+    var sp = $("#splash");
+    if (!sp) return;
+    var sm = $("#splashMark");
+    if (sm) sm.innerHTML = markSVG();
+    var seen = sess.get("splash") === "1";
+    sess.set("splash", "1");
+    function hide() {
+      sp.classList.add("done");
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 380);
+    }
+    if (seen) { hide(); return; }
+    if (reduce) { sp.classList.add("static"); setTimeout(hide, 900); return; }
+    var out = setTimeout(function () { sp.classList.add("out"); }, 2120);
+    var done = setTimeout(hide, 2560);
+    function skip() { clearTimeout(out); clearTimeout(done); hide(); }
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) {
+      addEventListener(ev, skip, { passive: true, once: true });
+    });
+  }
+
+  /* ---------- theme ---------- */
+  function initTheme() {
+    var btn = $("#themeBtn");
+    var saved = store.get("theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    function sync() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      if (btn) btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      var m = $(".i-moon", btn || document), s = $(".i-sun", btn || document);
+      if (m && s) { m.style.display = dark ? "none" : "block"; s.style.display = dark ? "block" : "none"; }
+    }
+    sync();
+    if (btn) btn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      store.set("theme", dark ? "light" : "dark");
+      sync();
+    });
+  }
+
+  /* ---------- menu ---------- */
+  function initMenu() {
+    var btn = $("#menuBtn"), nav = $("#nav");
+    if (!btn || !nav) return;
+    function set(open) {
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("lock", open);
+    }
+    btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
+    addEventListener("resize", function () { if (innerWidth >= 900) set(false); });
+  }
+
+  /* ---------- misc ---------- */
+  function initChrome() {
+    var bm = $("#brandMark"); if (bm) bm.innerHTML = markSVG();
+    var fm = $("#ftMark"); if (fm) fm.innerHTML = markSVG();
+    var hd = $("#hd");
+    if (hd) addEventListener("scroll", function () { hd.classList.toggle("stuck", scrollY > 6); }, { passive: true });
+
+    var ft = $("#ftLogo");
+    if (ft) ft.addEventListener("click", function () {
+      if (reduce) return;
+      var mk = $("#ftMark");
+      if (!mk || mk.classList.contains("apart")) return;
+      mk.classList.add("apart");
+      setTimeout(function () { mk.classList.remove("apart"); }, 540);
+    });
+
+    var copy = $("#copyMail");
+    if (copy) copy.addEventListener("click", function () {
+      copyText(SITE.email).then(function (ok) { toast(ok ? T().copied : SITE.email); });
+    });
+
+    /* copy this design's address (work page). Delegated: the button is rendered after boot. */
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("#copyLink") : null;
+      if (!b) return;
+      var t = T(), label = b.querySelector("span"), url = b.getAttribute("data-url") || location.href;
+      copyText(url).then(function (ok) {
+        if (ok) {
+          b.classList.add("is-done");
+          if (label) label.textContent = t.copiedLink;
+          setTimeout(function () { b.classList.remove("is-done"); if (label) label.textContent = t.copyLink; }, 2400);
+          return;
+        }
+        var fb = b.parentNode.querySelector(".copy-fallback");
+        if (!fb) {
+          fb = document.createElement("div");
+          fb.className = "copy-fallback";
+          var note = document.createElement("p");
+          note.className = "copy-fallback-t";
+          note.textContent = t.copyFail;
+          var field = document.createElement("input");
+          field.type = "text"; field.readOnly = true; field.setAttribute("dir", "ltr");
+          fb.appendChild(note); fb.appendChild(field);
+          b.parentNode.insertBefore(fb, b.nextSibling);
+        }
+        var inp = fb.querySelector("input");
+        inp.value = url;
+        try { inp.focus(); inp.select(); } catch (err) {}
+      });
+    });
+
+    $$("[data-dlg]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = T(), k = b.getAttribute("data-dlg"), dlg = $("#dlg");
+        $("#dlgTitle").textContent = k === "terms" ? t.termsLabel : t.privacyLabel;
+        $("#dlgBody").textContent = k === "terms" ? t.termsT : t.privacyT;
+        $("#dlgClose").textContent = lang === "ar" ? "إغلاق" : "Close";
+        dlg.showModal();
+      });
+    });
+    var dc = $("#dlgClose"); if (dc) dc.addEventListener("click", function () { $("#dlg").close(); });
+
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-plan]");
+      if (!a) return;
+      var sel = $("#needSelect");
+      if (sel) { sel.value = a.getAttribute("data-plan"); }
+      var form = $("#form");
+      if (form) setTimeout(function () { var f = $("input[name=name]", form); if (f) f.focus({ preventScroll: true }); }, 420);
+    });
+
+    var params = new URLSearchParams(location.search);
+    var pre = params.get("plan");
+    if (pre && $("#needSelect")) {
+      var found = SITE.plans.filter(function (p) { return p.id === pre; })[0];
+      if (found) $("#needSelect").value = found.name[lang];
+    }
+
+    var form = $("#form");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = T(), msg = $("#formMsg"), btn = $("button[type=submit]", form);
+      var name = form.name.value.trim(), need = form.need.value, details = form.details.value.trim();
+      if (!name || !details) { form.reportValidity(); return; }
+      btn.disabled = true; btn.textContent = t.formSending;
+      msg.hidden = true;
+      fetch(SITE.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name: name, need: need, details: details, _subject: "طلب جديد من الموقع — " + name })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.d.success) !== "true") throw new Error("send failed");
+          msg.className = "form-msg"; msg.hidden = false; msg.textContent = t.formOk;
+          form.reset();
+        })
+        .catch(function () {
+          msg.className = "form-msg bad"; msg.hidden = false;
+          msg.innerHTML = esc(t.formErr) + ' <a href="mailto:' + esc(SITE.email) + '">' + esc(SITE.email) + "</a>";
+        })
+        .then(function () { btn.disabled = false; btn.textContent = t.formSend; });
+    });
+
+    var lb = $("#langBtn");
+    if (lb) lb.addEventListener("click", function () {
+      lang = lang === "ar" ? "en" : "ar";
+      store.set("lang", lang);
+      applyLang();
+    });
+  }
+
+  var tt;
+  function toast(m) {
+    var el = $("#toast"); if (!el) return;
+    el.textContent = m; el.hidden = false;
+    clearTimeout(tt); tt = setTimeout(function () { el.hidden = true; }, 2200);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initTheme();
+    initMenu();
+    initChrome();
+    applyLang();
+    splash();
+    reveal();
+  });
+})();
