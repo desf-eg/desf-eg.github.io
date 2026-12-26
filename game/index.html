@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>استوديو · DESF</title>
-<meta name="description" content="استوديو صغير: منتج، لوجو DESF، وبلوك نص على شاشة بيضا. رتّبهم، غيّر اللون، ونزّل التصميم.">
-<link rel="canonical" href="https://desf-eg.github.io/game.html">
+<meta name="description" content="استوديو صغير: منتج، لوجو DESF، وبلوك نص على شاشة تقدر تغيّر خلفيتها. رتّبهم، اختار لون كل عنصر، ونزّل التصميم.">
+<link rel="canonical" href="https://desf-eg.github.io/game/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DESF">
-<meta property="og:url" content="https://desf-eg.github.io/game.html">
+<meta property="og:url" content="https://desf-eg.github.io/game/">
 <meta property="og:title" content="استوديو · DESF">
-<meta property="og:description" content="استوديو صغير: منتج، لوجو DESF، وبلوك نص على شاشة بيضا. رتّبهم، غيّر اللون، ونزّل التصميم.">
+<meta property="og:description" content="استوديو صغير: منتج، لوجو DESF، وبلوك نص على شاشة تقدر تغيّر خلفيتها. رتّبهم، اختار لون كل عنصر، ونزّل التصميم.">
 <meta property="og:image" content="https://desf-eg.github.io/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/plex-ar-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,17 +42,63 @@
 </div></header>
 <main id="main">
 <section class="shell ph game-hd"><p class="crumb"><a href="../index.html" data-p="c_home"></a><span>/</span><span data-p="c_game"></span></p><p class="kicker" data-p="kicker"></p><h1 data-p="h1"></h1><p class="lead" data-p="lead"></p></section>
-<section class="shell"><div class="studio">
-  <div class="studio-canvas"><canvas id="stCanvas" width="720" height="720"></canvas></div>
-  <div class="studio-panel">
-    <div><p class="st-lab" data-p="shapeLabel"></p><div class="st-shape" id="stShape"></div></div>
-    <div><p class="st-lab" data-p="prodLabel"></p><div class="st-forms" id="stForms"></div></div>
-    <div><p class="st-lab" data-p="colourLabel"></p><div class="st-swatches" id="stSwatches"></div></div>
-    <label class="st-size"><span data-p="sizeLabel"></span><input id="stSize" type="range" min="34" max="92" step="1" value="74"></label>
-    <div class="st-acts"><button id="stReset" class="btn btn--ghost btn--sm" type="button" data-p="reset"></button><button id="stSave" class="btn btn--brand btn--sm" type="button" data-p="save"></button></div>
-    <p class="st-note" data-p="note"></p>
+<section class="shell">
+  <section class="st-template-tray" aria-labelledby="stTemplateTitle">
+    <h2 id="stTemplateTitle" data-p="templatesLabel"></h2>
+    <div id="stTemplates"></div>
+  </section>
+  <div class="studio-top">
+    <div class="st-actions">
+      <button id="stSave" class="btn btn--brand st-save" type="button" data-p="save"></button>
+      <button id="stProject" class="btn btn--ghost btn--sm" type="button" data-p="saveProject"></button>
+      <button id="stUndo" class="btn btn--ghost btn--sm" type="button" data-p="undo"></button>
+      <button id="stReset" class="btn btn--ghost btn--sm" type="button" data-p="reset"></button>
+    </div>
+    <div class="st-sizes" id="stSizes" role="group" aria-label="size"></div>
   </div>
-</div></section>
+  <div class="studio">
+    <aside class="studio-panel">
+      <div class="stg">
+        <p class="stg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.8 2-1.7 0-1.4-1.3-1.6-1.3-2.8 0-1 .8-1.6 1.9-1.6H16a4.5 4.5 0 0 0 4.5-4.5C20.5 6.4 16.7 3.5 12 3.5Z"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-p="colourLabel"></span><b id="stColourFor" class="stg-for"></b></p>
+        <div class="st-swatches" id="stSwatches"></div>
+        <label class="st-custom"><input id="stCustom" type="color" value="#6D3BF5"><span data-p="custom"></span></label>
+      </div>
+      <div class="stg" id="stSizeGroup">
+        <p class="stg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg><span id="stSizeLabel" data-p="sizeLabel"></span><b id="stSizeFor" class="stg-for"></b></p>
+        <label class="st-size"><input aria-labelledby="stSizeLabel" id="stSize" type="range" min="30" max="175" step="1" value="100"></label>
+      </div>
+      <div class="stg">
+        <p class="stg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg><span data-p="productLabel"></span></p>
+        <div id="stCategories" class="st-categories"></div>
+        <div class="st-forms" id="stForms"></div>
+        <div class="st-product-footer"><span id="stFormName"></span><div id="stExtraForm"></div></div>
+        <p class="st-note" data-p="prodNote"></p>
+      </div>
+      <div class="stg">
+        <p class="stg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M12 5v14M8 19h8"/></svg><span data-p="dataLabel"></span></p>
+        <label class="st-size"><span data-p="widthLabel"></span><input id="stW" type="range" min="30" max="94" step="1" value="76"></label>
+        <label class="st-size"><span data-p="heightLabel"></span><input id="stH" type="range" min="6" max="26" step="1" value="12"></label>
+        <p class="st-note" data-p="typeHint"></p>
+        <div class="st-text-block"><p class="st-mini" data-p="textStyles"></p><div id="stTextStyles" class="st-text-styles"></div></div>
+      </div>
+      <div class="stg">
+        <p class="stg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m7 15 3-3 2.5 2.5L16 11l1 1"/></svg><span data-p="bgLabel"></span></p>
+        <div class="st-presets" id="stPresets"></div>
+      </div>
+    </aside>
+    <div class="studio-canvas"><canvas id="stCanvas" width="1080" height="1350"></canvas></div>
+    <aside class="studio-layers">
+      <p class="stg-h"><span data-p="layersLabel"></span></p>
+      <div id="stLayers"></div>
+    </aside>
+  </div>
+  <p id="stProjectStatus" role="status" class="st-project-status" hidden></p>
+  <div class="studio-foot">
+    <p class="sfoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></svg><span data-p="foot1"></span></p>
+    <p class="sfoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M9 18v3h12V9h-3"/></svg><span data-p="foot2"></span></p>
+    <p class="sfoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4 18v2h16v-2"/></svg><span data-p="foot3"></span></p>
+  </div>
+</section>
 </main>
 <footer class="ft"><div class="shell">
   <div class="ft-top">
@@ -74,7 +120,7 @@
 </div></footer>
 <dialog id="dlg"><h3 id="dlgTitle"></h3><p id="dlgBody"></p><button class="btn" id="dlgClose" type="button"></button></dialog>
 <div id="toast" role="status" hidden></div>
-<script>window.PAGE_STRINGS={"ar":{"c_home":"الرئيسية","c_game":"استوديو","kicker":"استوديو","h1":"اعمل إعلانك","lead":"شاشة بيضا، منتج أو اتنين، لوجو DESF، وبلوك نص بتكتبه بنفسك. رتّبهم بإصبعك، غيّر اللون، وبدّل بين طولي وعرضي.","shapeLabel":"الشكل","portrait":"طولي","landscape":"عرضي","prodLabel":"المنتج","bottle":"زجاجة","box":"علبة","can":"كانز","colourLabel":"اللون","sizeLabel":"الحجم","reset":"من الأول","save":"نزّل التصميم","note":"اسحب أي عنصر. الحجم من السلايدر. دوس على البلوك عشان تكتب كلامك.","addProduct":"أضف منتج تاني","saveFail":"التحميل مش متاح هنا. جرّبه من الموقع.","ink":"أسود","purple":"بنفسجي","clay":"طوبي","olive":"زيتي","blue":"أزرق"},"en":{"c_home":"Home","c_game":"Studio","kicker":"Studio","h1":"Make your own ad","lead":"A white canvas, one product or two, the DESF logo and a text block you write yourself. Arrange them with your finger, change the colour, flip it between portrait and landscape.","shapeLabel":"Format","portrait":"Portrait","landscape":"Landscape","prodLabel":"Product","bottle":"Bottle","box":"Box","can":"Can","colourLabel":"Colour","sizeLabel":"Size","reset":"Start over","save":"Download design","note":"Drag any piece. Size comes from the slider. Tap the block to type your own words.","addProduct":"Add a second product","saveFail":"Download is not available here. Try it on the site.","ink":"Ink","purple":"Purple","clay":"Clay","olive":"Olive","blue":"Blue"}};</script>
+<script>window.PAGE_STRINGS={"ar": {"c_home": "الرئيسية", "c_game": "استوديو", "kicker": "استوديو", "h1": "استوديو DESF", "lead": "اختار قالب وعدّل عليه، أو ظبّط كل طبقة بطريقتك. نزّل التصميم كصورة أو احفظ المشروع وكمل بعدين.", "save": "نزّل التصميم", "post": "بوست", "story": "ستوري", "square": "مربع", "productLabel": "المنتج", "prodNote": "اختار شكل المنتج، أو اضغط + لمنتج تاني.", "dataLabel": "بيانات المنتج", "widthLabel": "العرض", "heightLabel": "الارتفاع", "typeHint": "دوس على البلوك واكتب اسم المنتج.", "bgLabel": "الخلفية", "plain": "سادة", "gradient": "تدرّج", "marble": "رخام", "wood": "خشب", "colourLabel": "اللون", "custom": "لون تاني", "sizeLabel": "الحجم", "undo": "تراجع", "reset": "من الأول", "layersLabel": "الطبقات", "bgName": "الخلفية", "logoName": "اللوجو", "prodName": "المنتج", "prod2Name": "منتج تاني", "dataName": "بيانات المنتج", "perfume": "عطر", "glass": "زجاجة", "box": "علبة", "can": "كانز", "screen": "شاشة", "headphones": "سماعات", "addProduct": "أضف منتج تاني", "removeProduct": "اخفِ المنتج التاني", "textureLabel": "حجم نقش الخلفية", "foot1": "جاهز في دقيقة، من غير برامج", "foot2": "بوست وستوري ومربع", "foot3": "ينزل PNG بجودة عالية", "ink": "أسود", "purple": "بنفسجي", "clay": "طوبي", "olive": "زيتي", "blue": "أزرق", "sand": "رملي", "visibility": "إظهار أو إخفاء", "nameInput": "اسم المنتج", "subInput": "وصف قصير للمنتج", "saveFail": "التحميل مش متاح هنا. جرّبه من الموقع.", "templatesLabel": "ابدأ بقالب", "tPerfume": "إعلان عطر", "tSneaker": "إعلان سنيكرز", "tHeadphones": "إعلان سماعات", "sneaker": "سنيكرز", "studioBackdrop": "استوديو", "roomBackdrop": "غرفة ناعمة", "saveProject": "احفظ المشروع", "savedProject": "المشروع اتحفظ على الجهاز ده.", "restoredProject": "فتحنا آخر مشروع حفظته على الجهاز ده.", "projectSaveFail": "المتصفح ما سمحش بحفظ المشروع على الجهاز.", "textStyles": "شكل الكتابة", "solidText": "عادي", "outlineText": "تحديد", "gradientText": "تدرّج", "shadowText": "ظل", "beauty": "عناية", "devices": "أجهزة", "style": "موضة", "packaging": "تغليف", "phone": "موبايل", "shirt": "تيشيرت", "mug": "مج", "laptop": "لابتوب", "tablet": "تابلت", "watch": "ساعة", "sunglasses": "نظارة شمس", "cap": "كاب", "tote": "شنطة قماش", "book": "كتاب", "candle": "شمعة", "soap": "صابونة", "tube": "أنبوبة كريم", "jar": "عبوة كريم", "lipstick": "روج", "coffee": "كوب قهوة", "burger": "علبة برجر", "carton": "علبة عصير", "water": "زجاجة مياه", "camera": "كاميرا", "speaker": "سماعة سبيكر", "keyboard": "كيبورد", "ring": "خاتم"}, "en": {"c_home": "Home", "c_game": "Studio", "kicker": "Studio", "h1": "DESF Studio", "lead": "Start with a template, then make each layer your own. Export an image or save your project to finish later.", "save": "Download", "post": "Post", "story": "Story", "square": "Square", "productLabel": "Product", "prodNote": "Pick a shape or tap + for a second product.", "dataLabel": "Product data", "widthLabel": "Width", "heightLabel": "Height", "typeHint": "Tap the block and type the product name.", "bgLabel": "Background", "plain": "Plain", "gradient": "Gradient", "marble": "Marble", "wood": "Wood", "colourLabel": "Colour", "custom": "Custom colour", "sizeLabel": "Size", "undo": "Undo", "reset": "Start over", "layersLabel": "Layers", "bgName": "Background", "logoName": "Logo", "prodName": "Product", "prod2Name": "Second product", "dataName": "Product data", "perfume": "Perfume", "glass": "Bottle", "box": "Box", "can": "Can", "screen": "Screen", "headphones": "Headphones", "addProduct": "Add a second product", "removeProduct": "Hide the second product", "textureLabel": "Background texture scale", "foot1": "Ready in a minute, no software", "foot2": "Post, story and square", "foot3": "Downloads a full-size PNG", "ink": "Ink", "purple": "Purple", "clay": "Clay", "olive": "Olive", "blue": "Blue", "sand": "Sand", "visibility": "Show or hide", "nameInput": "Product name", "subInput": "Short product description", "saveFail": "Download is not available here. Try it on the site.", "templatesLabel": "Start from a template", "tPerfume": "Perfume ad", "tSneaker": "Sneaker ad", "tHeadphones": "Headphones ad", "sneaker": "Sneaker", "studioBackdrop": "Studio", "roomBackdrop": "Soft-focus room", "saveProject": "Save project", "savedProject": "Project saved on this device.", "restoredProject": "Opened the last project saved on this device.", "projectSaveFail": "This browser did not allow saving the project on this device.", "textStyles": "Text style", "solidText": "Solid", "outlineText": "Outline", "gradientText": "Gradient", "shadowText": "Shadow", "beauty": "Care", "devices": "Tech", "style": "Fashion", "packaging": "Packaging", "phone": "Phone", "shirt": "T-shirt", "mug": "Mug", "laptop": "Laptop", "tablet": "Tablet", "watch": "Watch", "sunglasses": "Sunglasses", "cap": "Cap", "tote": "Tote bag", "book": "Book", "candle": "Candle", "soap": "Soap bar", "tube": "Cream tube", "jar": "Cosmetic jar", "lipstick": "Lipstick", "coffee": "Coffee cup", "burger": "Burger box", "carton": "Juice carton", "water": "Water bottle", "camera": "Camera", "speaker": "Speaker", "keyboard": "Keyboard", "ring": "Ring"}};</script>
 <script src="../data.js"></script>
 <script src="../assets/logo.js"></script>
 <script>window.SITE_BASE="../";</script>
