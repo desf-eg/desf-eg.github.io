@@ -54,6 +54,92 @@
     if (okWa && SITE.whatsapp) okWa.href = SITE.whatsapp;
     if (okMail) okMail.href = "mailto:" + SITE.email;
 
+    var refField = $("#orderRefField"), subjectField = $("#orderSubject");
+    var refOkVal = $("#orRefOk b"), refUnkVal = $("#orRefUnk b"), waHint = $("#orWaHint");
+    var waOrderHref = "";   /* set on submit: the whole order, written into the chat */
+    /* Web3Forms is the sender as soon as a key is in data.js; until then the old
+       endpoint stays, so nothing changes for a visitor in the meantime. */
+    var W3 = (typeof SITE.web3formsKey === "string" && SITE.web3formsKey) ? SITE.web3formsKey : "";
+
+    /* a reference the client can read over the phone: no I, O, 0 or 1 */
+    var REF_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    function newRef() {
+      var out = "DESF-", i, a;
+      if (window.crypto && crypto.getRandomValues) {
+        a = new Uint8Array(4);
+        crypto.getRandomValues(a);
+        for (i = 0; i < 4; i++) out += REF_CHARS.charAt(a[i] % REF_CHARS.length);
+      } else {
+        for (i = 0; i < 4; i++) out += REF_CHARS.charAt(Math.floor(Math.random() * REF_CHARS.length));
+      }
+      return out;
+    }
+    function val(name) {
+      var el = form.elements[name];
+      return el && typeof el.value === "string" ? el.value.trim() : "";
+    }
+    function selText(name) {
+      var el = form.elements[name];
+      if (!el || el.selectedIndex < 0 || !el.options[el.selectedIndex]) return "";
+      return (el.options[el.selectedIndex].textContent || "").trim();
+    }
+    function clip(s, n) {
+      s = String(s || "").replace(/\s+/g, " ").trim();
+      return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "\u2026" : s;
+    }
+    /* the chat message carries the order, so a client whose email failed does not
+       retype it. It is trimmed until the wa.me link stays inside WhatsApp's limit. */
+    function waMessage(ref, L) {
+      var head = L.waTitle + " \u2014 " + ref;
+      var rows = [];
+      if (val("name")) rows.push(L.fName + ": " + clip(val("name"), 40));
+      if (val("phone")) rows.push(L.fPhone + ": " + clip(val("phone"), 24));
+      if (val("city")) rows.push(L.fCity + ": " + clip(val("city"), 30));
+      if (selText("pack")) rows.push(L.fPack + ": " + clip(selText("pack"), 46));
+      if (selText("due")) rows.push(L.fDue + ": " + clip(selText("due"), 32));
+      if (val("budget")) rows.push(L.fBudget + ": " + clip(val("budget"), 24));
+      var det = val("details");
+      var caps = [220, 170, 120, 80, 40, 0], msg = "", i;
+      for (i = 0; i < caps.length; i++) {
+        var parts = rows.slice();
+        if (det && caps[i] > 0) parts.push(L.fDetails + ": " + clip(det, caps[i]));
+        msg = parts.length ? head + "\n" + parts.join("\n") : head;
+        if (encodeURIComponent(msg).length <= 1900) break;
+      }
+      return msg;
+    }
+    function waHref(msg) { return "https://wa.me/" + SITE.phone + "?text=" + encodeURIComponent(msg); }
+    /* field labels carry hints for the form ("Budget (optional)", "المطلوب — اكتب
+       اللي في دماغك"); in a chat message only the plain label belongs */
+    function plainLabel(t, fallback) {
+      t = String(t || fallback || "");
+      t = t.replace(/\s*\([^)]*\)\s*/g, " ").split(/\s+[\u2014\u2013?]\s*|\?/)[0];
+      return t.replace(/\s+/g, " ").trim() || fallback || "";
+    }
+    function pageStrings() {
+      var PS = (window.PAGE_STRINGS && window.PAGE_STRINGS[document.documentElement.lang]) || {};
+      var L = {
+        waTitle: PS.waTitle || "\u0637\u0644\u0628 \u0645\u0646 \u0627\u0644\u0645\u0648\u0642\u0639",
+        fName: PS.fName || "\u0627\u0644\u0627\u0633\u0645",
+        fPhone: PS.fPhone || "\u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646",
+        fCity: PS.fCity || "\u0627\u0644\u0645\u062f\u064a\u0646\u0629",
+        fPack: PS.fPack || "\u0627\u0644\u0628\u0627\u0642\u0629",
+        fDue: PS.fDue || "\u0645\u062d\u062a\u0627\u062c\u0647 \u0627\u0645\u062a\u0649",
+        fBudget: PS.fBudget || "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629",
+        fDetails: PS.fDetails || "\u0627\u0644\u0645\u0637\u0644\u0648\u0628"
+      };
+      return {
+        waTitle: L.waTitle,
+        fName: plainLabel(L.fName, "Name"),
+        fPhone: plainLabel(L.fPhone, "Phone"),
+        fCity: plainLabel(L.fCity, "City"),
+        fPack: plainLabel(L.fPack, "Package"),
+        fDue: plainLabel(L.fDue, "Needed by"),
+        fBudget: plainLabel(L.fBudget, "Budget"),
+        fDetails: plainLabel(L.fDetails, "Details")
+      };
+    }
+
     function jump(el, block) {
       if (!el) return;
       try { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: block }); } catch (e) { el.scrollIntoView(); }
@@ -61,12 +147,17 @@
     function showResult(state) {
       if (!result) return;
       if (slowEl) slowEl.hidden = true;
+      /* a failed or uncertain send is exactly when the order must be one tap away */
+      var carry = (state === "bad" || state === "unk") && waOrderHref;
+      if (okWa) okWa.href = carry ? waOrderHref : (SITE.whatsapp || "#");
+      if (waHint) waHint.hidden = !carry;
       result.setAttribute("data-state", state);
       result.hidden = false;
       if (view) view.hidden = true;
       jump(result, "center");
     }
     function showForm() {
+      waOrderHref = "";
       if (result) { result.hidden = true; result.setAttribute("data-state", "sending"); }
       if (view) view.hidden = false;
       jump(view, "start");
@@ -96,6 +187,16 @@
         clearTimeout(ceilTimer);
         showResult(state);
       }
+      /* one reference per order: it goes in the subject, in the email body and on
+         the card, so he can tell two orders apart and the client can quote it */
+      var ref = newRef();
+      var subject = "\u0637\u0644\u0628 \u062c\u062f\u064a\u062f " + ref + " \u00b7 DESF";
+      if (refField) refField.value = ref;
+      if (subjectField) subjectField.value = subject;
+      if (refOkVal) refOkVal.textContent = ref;
+      if (refUnkVal) refUnkVal.textContent = ref;
+      waOrderHref = waHref(waMessage(ref, pageStrings()));
+
       if (btn) btn.disabled = true;
       /* the form view is replaced straight away, so nothing can sit on a stuck button */
       showResult("sending");
@@ -110,12 +211,27 @@
         settle("unk");
         if (ctrl) { try { ctrl.abort(); } catch (err) {} }
       }, CEIL_MS);
-      fetch(SITE.formEndpoint, {
+      var reqUrl = SITE.formEndpoint, reqOpts = {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData(form),
         signal: ctrl ? ctrl.signal : undefined
-      })
+      };
+      if (W3) {
+        /* Web3Forms: JSON in, JSON out, the key names the inbox it lands in */
+        var payload = {};
+        reqOpts.body.forEach(function (v, k) { payload[k] = v; });
+        delete payload._subject;
+        delete payload._template;
+        payload.access_key = W3;
+        payload.subject = subject;
+        payload.from_name = "DESF";
+        if (val("email")) payload.email = val("email");   /* becomes the reply-to */
+        reqUrl = "https://api.web3forms.com/submit";
+        reqOpts.headers = { "Content-Type": "application/json", Accept: "application/json" };
+        reqOpts.body = JSON.stringify(payload);
+      }
+      fetch(reqUrl, reqOpts)
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (d) {
             /* The endpoint answers 200 even when it refuses the order, so the

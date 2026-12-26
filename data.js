@@ -14,6 +14,8 @@ const SITE = {
   location: { ar: "الإسماعيلية، مصر", en: "Ismailia, Egypt" },
   site: "https://desf-eg.github.io/",
   formEndpoint: "https://formsubmit.co/ajax/hellodesf@gmail.com",
+  /* Web3Forms: حط المفتاح هنا وبس. أول ما الخانة تبقى فيها قيمة، الطلبات تتحوّل عليه لوحدها. */
+  web3formsKey: "",
 
   // cat: product | sports
   projects: [
