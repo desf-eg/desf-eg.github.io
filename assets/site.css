@@ -410,10 +410,9 @@ dialog .btn{margin-top:1rem}
 .se-copy p{color:var(--ink2);max-width:46ch}
 .se-copy .btn{justify-self:start;margin-top:.5rem}
 .se-media{display:block;border-radius:calc(var(--r) - 4px);overflow:hidden;border:1px solid var(--line);background:#fff}
-.se-media img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.se-media img{width:100%;height:auto;object-fit:cover;display:block;aspect-ratio:16/9}
 @media (min-width:820px){
-  .studio-entry{grid-template-columns:1.05fr .95fr;align-items:center;gap:2.2rem}
-  .se-media img{aspect-ratio:4/5}
+  .studio-entry{grid-template-columns:1fr 1.1fr;align-items:center;gap:2.2rem}
 }
 /* inline editor over the headline block */
 .st-edit{position:absolute;display:flex;flex-direction:column;justify-content:center;padding:0 5.5%;box-sizing:border-box;gap:.1em}
