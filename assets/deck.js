@@ -84,33 +84,57 @@
     });
   }
 
-  /* swipe: horizontal drags move the deck, vertical drags still scroll the page */
-  var sx = 0, sy = 0, active = false, moved = false, pid = null;
+  /* swipe: the card follows the finger, the one beneath rises into place */
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sx = 0, sy = 0, active = false, moved = false, pid = null, w = 1, suppress = false;
+
+  function drag(dx) {
+    if (reduce) return;
+    deck.style.setProperty("--fx", dx + "px");
+    deck.style.setProperty("--fr", (dx / w) * 12);
+    deck.style.setProperty("--p", Math.min(1, Math.abs(dx) / (w * 0.55)));
+  }
+  function clearDrag() {
+    deck.style.setProperty("--fx", "0px");
+    deck.style.setProperty("--fr", "0");
+    deck.style.setProperty("--p", "0");
+  }
+
   deck.addEventListener("pointerdown", function (e) {
     if (e.button && e.button !== 0) return;
     active = true; moved = false; pid = e.pointerId;
     sx = e.clientX; sy = e.clientY;
+    w = deck.getBoundingClientRect().width || 1;
+    deck.classList.add("dragging");
   });
   deck.addEventListener("pointermove", function (e) {
     if (!active || e.pointerId !== pid) return;
     var dx = e.clientX - sx, dy = e.clientY - sy;
-    if (!moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { moved = true; }
+    if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) moved = true;
+    if (moved) drag(dx);
   });
   deck.addEventListener("pointerup", function (e) {
     if (!active || e.pointerId !== pid) return;
     active = false;
     var dx = e.clientX - sx, dy = e.clientY - sy;
-    if (moved && Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy)) {
+    deck.classList.remove("dragging");
+    if (moved && Math.abs(dx) > Math.min(64, w * 0.16) && Math.abs(dx) > Math.abs(dy)) {
       var forward = rtl() ? dx > 0 : dx < 0;
+      clearDrag();
       forward ? next() : prev();
       suppress = true;
+    } else {
+      clearDrag();
     }
     pid = null;
   });
-  deck.addEventListener("pointercancel", function () { active = false; pid = null; });
+  deck.addEventListener("pointercancel", function () {
+    active = false; pid = null;
+    deck.classList.remove("dragging");
+    clearDrag();
+  });
 
   /* a drag must not open a design page */
-  var suppress = false;
   deck.addEventListener("click", function (e) {
     if (suppress) { e.preventDefault(); e.stopPropagation(); suppress = false; }
   }, true);

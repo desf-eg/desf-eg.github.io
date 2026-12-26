@@ -23,9 +23,13 @@
   var state = {
     shape: "portrait",
     form: "bottle",
+    form2: "can",
     colour: COLOURS[1].hex,
     selected: "block",
     touched: false,
+    editing: false,
+    head: "",
+    sub: "",
     objs: null
   };
 
@@ -33,7 +37,8 @@
     return {
       product: { x: 0.5, y: 0.44, w: 0.4, h: 0.42 },
       block: { x: 0.5, y: 0.82, w: 0.74, h: 0.13 },
-      logo: { x: 0.16, y: 0.11, s: 0.17 }
+      logo: { x: 0.16, y: 0.11, s: 0.17 },
+      product2: null
     };
   }
   state.objs = defaults();
@@ -204,22 +209,25 @@
      changes the space around it, not the shape of the product */
   var ASPECT = { bottle: 0.6, box: 0.92, can: 0.66 };
 
-  function drawProduct(g, W, H) {
-    var o = state.objs.product;
+  function drawProduct(g, W, H, key) {
+    var o = state.objs[key];
+    if (!o) return;
+    var form = key === "product2" ? state.form2 : state.form;
     var maxW = o.w * W, maxH = o.h * H;
-    var ar = ASPECT[state.form] || 0.6;
+    var ar = ASPECT[form] || 0.6;
     var h = Math.min(maxH, maxW / ar), w = h * ar;
     var x = o.x * W - w / 2, y = o.y * H - h / 2;
     contactShadow(g, o.x * W, y + h * 0.99, w * 0.7, h * 0.05);
-    (FORMS[state.form] || drawBottle)(g, x, y, w, h);
+    (FORMS[form] || drawBottle)(g, x, y, w, h);
   }
 
   /* ---------- headline block ---------- */
   function copy() {
     var en = (document.documentElement.lang || "ar") === "en";
-    return en
-      ? { head: "Product name", sub: "One short line about it" }
-      : { head: "اسم المنتج", sub: "سطر قصير يشرح المنتج" };
+    return {
+      head: state.head || (en ? "Product name" : "اسم المنتج"),
+      sub: state.sub || (en ? "One short line about it" : "سطر قصير يشرح المنتج")
+    };
   }
 
   function drawBlock(g, W, H) {
@@ -235,6 +243,7 @@
     g.fill();
     g.restore();
 
+    if (state.editing) return;
     var c = copy();
     var en = (document.documentElement.lang || "ar") === "en";
     var pad = w * 0.055;
@@ -271,6 +280,7 @@
     var o = state.objs[key];
     if (key === "logo") { var s = o.s * W; return { x: o.x * W - s / 2, y: o.y * H - s / 2, w: s, h: s }; }
     if (key === "block") { var bw = o.w * W, bh = o.h * W; return { x: o.x * W - bw / 2, y: o.y * H - bh / 2, w: bw, h: bh }; }
+    if (!o) return { x: -1, y: -1, w: 0, h: 0 };
     var pw = o.w * W, ph = o.h * H;
     return { x: o.x * W - pw / 2, y: o.y * H - ph / 2, w: pw, h: ph };
   }
@@ -297,7 +307,8 @@
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, W, H);
-    drawProduct(ctx, W, H);
+    drawProduct(ctx, W, H, "product2");
+    drawProduct(ctx, W, H, "product");
     drawBlock(ctx, W, H);
     drawLogo(ctx, W);
     drawRing(ctx, W, H);
@@ -315,7 +326,7 @@
     return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
   }
   function hit(p) {
-    var d = dims(), order = ["logo", "block", "product"];
+    var d = dims(), order = ["logo", "block", "product2", "product"];
     for (var i = 0; i < order.length; i++) {
       var b = bounds(order[i], d.w, d.h);
       var nx = p.x * d.w, ny = p.y * d.h, m = d.w * 0.02;
@@ -332,20 +343,84 @@
     state.selected = k;
     state.touched = true;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-    drag = { key: k, dx: state.objs[k].x - p.x, dy: state.objs[k].y - p.y };
+    if (state.editing) closeEditor();
+    drag = { key: k, dx: state.objs[k].x - p.x, dy: state.objs[k].y - p.y, x0: p.x, y0: p.y, moved: false };
     syncSize();
+    refreshChips();
     draw();
   });
   canvas.addEventListener("pointermove", function (e) {
     if (!drag) return;
     e.preventDefault();
     var p = point(e), o = state.objs[drag.key];
+    if (!drag.moved && Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) > 0.012) drag.moved = true;
     o.x = Math.min(0.94, Math.max(0.06, p.x + drag.dx));
     o.y = Math.min(0.94, Math.max(0.06, p.y + drag.dy));
     draw();
   });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
-    canvas.addEventListener(ev, function () { drag = null; });
+  canvas.addEventListener("pointerup", function () {
+    if (!drag) return;
+    var key = drag.key, wasTap = !drag.moved;
+    drag = null;
+    if (wasTap && key === "block") openEditor();
+  });
+  canvas.addEventListener("pointercancel", function () { drag = null; });
+  canvas.addEventListener("pointerleave", function () { if (drag) drag = null; });
+
+  /* ---------- typing straight onto the headline block ---------- */
+  var editor = document.createElement("div");
+  editor.className = "st-edit";
+  editor.hidden = true;
+  editor.innerHTML = '<input class="st-edit-h" type="text" maxlength="42" autocomplete="off"><input class="st-edit-s" type="text" maxlength="64" autocomplete="off">';
+  canvas.parentNode.appendChild(editor);
+  var inH = editor.querySelector(".st-edit-h");
+  var inS = editor.querySelector(".st-edit-s");
+
+  function placeEditor() {
+    var d = dims(), b = bounds("block", d.w, d.h);
+    var r = canvas.getBoundingClientRect();
+    var k = r.width / d.w;
+    var en = (document.documentElement.lang || "ar") === "en";
+    editor.style.left = b.x * k + "px";
+    editor.style.top = b.y * (r.height / d.h) + "px";
+    editor.style.width = b.w * k + "px";
+    editor.style.height = b.h * k + "px";
+    inH.style.fontSize = Math.round(b.h * 0.4 * k) + "px";
+    inH.style.fontWeight = "700";
+    inS.style.fontSize = Math.round(b.h * 0.21 * k) + "px";
+    editor.style.direction = en ? "ltr" : "rtl";
+    inH.style.textAlign = inS.style.textAlign = en ? "left" : "right";
+  }
+  function openEditor() {
+    state.editing = true;
+    state.touched = true;
+    placeEditor();
+    inH.value = state.head;
+    inS.value = state.sub;
+    var c = copy();
+    inH.placeholder = c.head;
+    inS.placeholder = c.sub;
+    editor.hidden = false;
+    draw();
+    try { inH.focus(); inH.setSelectionRange(inH.value.length, inH.value.length); } catch (e) {}
+  }
+  function closeEditor() {
+    if (!state.editing) return;
+    state.editing = false;
+    editor.hidden = true;
+    draw();
+  }
+  inH.addEventListener("input", function () { state.head = inH.value; draw(); });
+  inS.addEventListener("input", function () { state.sub = inS.value; draw(); });
+  [inH, inS].forEach(function (el) {
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); el.blur(); }
+    });
+    el.addEventListener("blur", function () {
+      setTimeout(function () {
+        if (document.activeElement !== inH && document.activeElement !== inS) closeEditor();
+      }, 140);
+    });
   });
 
   /* ---------- controls ---------- */
@@ -357,8 +432,8 @@
   var save = document.getElementById("stSave");
   var note = document.querySelector(".st-note");
 
-  var SIZE_RANGE = { product: [24, 62], block: [34, 92], logo: [8, 26] };
-  var SIZE_KEY = { product: "w", block: "w", logo: "s" };
+  var SIZE_RANGE = { product: [24, 62], product2: [18, 50], block: [34, 92], logo: [8, 26] };
+  var SIZE_KEY = { product: "w", product2: "w", block: "w", logo: "s" };
 
   function syncSize() {
     if (!size) return;
@@ -379,11 +454,23 @@
         x.setAttribute("aria-pressed", x.getAttribute("data-shape") === state.shape ? "true" : "false");
       });
       draw();
+      if (state.editing) placeEditor();
     });
     shapeRow.appendChild(b);
   });
 
   /* product chips, drawn with the same vector forms */
+  var addChip = null;
+  function activeForm() {
+    return state.selected === "product2" && state.objs.product2 ? state.form2 : state.form;
+  }
+  function refreshChips() {
+    [].slice.call(formRow.children).forEach(function (x) {
+      var f = x.getAttribute("data-form");
+      if (f) x.setAttribute("aria-pressed", f === activeForm() ? "true" : "false");
+    });
+    if (addChip) addChip.setAttribute("aria-pressed", state.objs.product2 ? "true" : "false");
+  }
   Object.keys(FORMS).forEach(function (key) {
     var b = document.createElement("button");
     b.type = "button";
@@ -397,14 +484,34 @@
     FORMS[key](g, 8, 6, 80, 84);
     b.appendChild(thumb);
     b.addEventListener("click", function () {
-      state.form = key;
-      [].slice.call(formRow.children).forEach(function (x) {
-        x.setAttribute("aria-pressed", x.getAttribute("data-form") === state.form ? "true" : "false");
-      });
+      if (state.selected === "product2" && state.objs.product2) state.form2 = key;
+      else state.form = key;
+      refreshChips();
       draw();
     });
     formRow.appendChild(b);
   });
+
+  addChip = document.createElement("button");
+  addChip.type = "button";
+  addChip.className = "st-add";
+  addChip.textContent = "+";
+  addChip.setAttribute("aria-pressed", "false");
+  addChip.setAttribute("aria-label", t("addProduct", "أضف منتج"));
+  addChip.addEventListener("click", function () {
+    if (state.objs.product2) {
+      state.objs.product2 = null;
+      if (state.selected === "product2") state.selected = "product";
+    } else {
+      state.objs.product2 = { x: 0.72, y: 0.66, w: 0.26, h: 0.3 };
+      state.selected = "product2";
+      state.touched = true;
+    }
+    syncSize();
+    refreshChips();
+    draw();
+  });
+  formRow.appendChild(addChip);
 
   COLOURS.forEach(function (c, k) {
     var b = document.createElement("button");
@@ -436,6 +543,12 @@
       state.colour = COLOURS[1].hex;
       state.selected = "block";
       state.touched = false;
+      state.head = "";
+      state.sub = "";
+      state.form2 = "can";
+      state.editing = false;
+      editor.hidden = true;
+      refreshChips();
       [].slice.call(swatches.children).forEach(function (x, j) { x.setAttribute("aria-pressed", j === 1 ? "true" : "false"); });
       if (note) note.textContent = t("note", "");
       syncSize();
