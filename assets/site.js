@@ -394,6 +394,8 @@ var B = window.SITE_BASE;
     clearTimeout(tt); tt = setTimeout(function () { el.hidden = true; }, 2200);
   }
 
+  window.DESF_REVEAL = reveal;
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initMenu();

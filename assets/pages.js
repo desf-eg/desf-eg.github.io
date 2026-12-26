@@ -4,6 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var page = document.body.getAttribute("data-page");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function toast(msg) {
     var el = $("#toast");
@@ -30,7 +31,16 @@
       }).join("");
       var PS = window.PAGE_STRINGS && window.PAGE_STRINGS[document.documentElement.lang];
       if (PS) $$("[data-p]", steps).forEach(function (el) { var k = el.getAttribute("data-p"); if (PS[k] != null) el.textContent = PS[k]; });
+      /* site.js already ran its reveal pass before these cards existed, so they
+         would sit at opacity 0. Hand them to the observer now. */
+      if (typeof window.DESF_REVEAL === "function") window.DESF_REVEAL();
+      else $$(".rv", steps).forEach(function (el) { el.classList.add("in"); });
     }
+
+    var ok = $("#orderOk"), okInsta = $("#okInsta"), okWa = $("#okWa"), okMail = $("#okMail");
+    if (okInsta && SITE.instagram) okInsta.href = SITE.instagram;
+    if (okWa && SITE.whatsapp) okWa.href = SITE.whatsapp;
+    if (okMail) okMail.href = "mailto:" + SITE.email;
 
     var pack = new URLSearchParams(location.search).get("pack");
     var sel = $("#packSelect");
@@ -43,12 +53,25 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = P.sending || "…"; }
       fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
-        .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : Promise.reject(new Error("http " + r.status)); })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            /* The endpoint answers 200 even when it refuses the order, so the
+               body decides: only an explicit success means the order went. */
+            var sent = r.ok && d && (d.success === true || d.success === "true");
+            if (!sent) throw new Error((d && d.message) || ("http " + r.status));
+            return d;
+          });
+        })
         .then(function () {
           form.reset();
-          if (msg) { msg.hidden = false; msg.textContent = P.ok || "ok"; msg.className = "form-msg ok"; }
+          if (msg) { msg.hidden = true; msg.textContent = ""; msg.className = "form-msg"; }
+          if (ok) {
+            ok.hidden = false;
+            try { ok.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } catch (e) { ok.scrollIntoView(); }
+          }
         })
         .catch(function () {
+          if (ok) ok.hidden = true;
           if (msg) { msg.hidden = false; msg.textContent = P.bad || "failed"; msg.className = "form-msg bad"; }
         })
         .then(function () {
