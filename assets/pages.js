@@ -190,7 +190,7 @@
       /* one reference per order: it goes in the subject, in the email body and on
          the card, so he can tell two orders apart and the client can quote it */
       var ref = newRef();
-      var subject = "\u0637\u0644\u0628 \u062c\u062f\u064a\u062f " + ref + " \u00b7 DESF";
+      var subject = "\u0637\u0644\u0628 \u062c\u062f\u064a\u062f \u00b7 " + ref;
       if (refField) refField.value = ref;
       if (subjectField) subjectField.value = subject;
       if (refOkVal) refOkVal.textContent = ref;

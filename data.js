@@ -15,7 +15,7 @@ const SITE = {
   site: "https://desf-eg.github.io/",
   formEndpoint: "https://formsubmit.co/ajax/hellodesf@gmail.com",
   /* Web3Forms: حط المفتاح هنا وبس. أول ما الخانة تبقى فيها قيمة، الطلبات تتحوّل عليه لوحدها. */
-  web3formsKey: "",
+  web3formsKey: "b0133d75-ac6f-475c-9751-87e82a8d8967",
 
   // cat: product | sports
   projects: [
