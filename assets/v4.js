@@ -59,7 +59,7 @@
       var want = new URLSearchParams(location.search).get("pack");
       var sel = form.elements["pack"];
       if (want && sel) {
-        var names = { post: "بوست سوشيال ميديا", productAd: "إعلان منتج احترافي", pack12: "باقة ١٢ بوست",
+        var names = { post: "بوست سوشيال ميديا", productAd: "إعلان منتج احترافي", pack12: "باقة 12 بوست",
                       identity: "هوية بصرية", print: "بوستر ومطبوعات" };
         var target = names[want];
         if (target) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === target) { sel.selectedIndex = i; break; } } }

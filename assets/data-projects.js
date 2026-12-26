@@ -15,10 +15,10 @@ const PROJECTS = [
 const PRICES = [
   { name: "بوست سوشيال ميديا", name_en: "Social media post", price: 250, unit: "للتصميم", unit_en: "per design",
     features: ["تصميم واحد", "مقاس مناسب للمنصة"], features_en: ["One design", "Sized for the platform"],
-    pack: { name: "باقة ١٢ بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack",
-      per: "حوالي ١٠٠ جنيه للبوست", per_en: "About 100 EGP per post",
+    pack: { name: "باقة 12 بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack",
+      per: "حوالي 100 جنيه للبوست", per_en: "About 100 EGP per post",
       tags: [], tags_en: [],
-      features: ["١٢ بوست بستايل متناسق", "تسليم على دفعات"], features_en: ["12 posts in a consistent style", "Delivery in batches"] } },
+      features: ["12 بوست بستايل متناسق", "تسليم على دفعات"], features_en: ["12 posts in a consistent style", "Delivery in batches"] } },
   { name: "إعلان منتج احترافي", name_en: "Professional product ad", price: 400, unit: "للتصميم", unit_en: "per design",
     features: ["دمج المنتج في مشهد", "عرض المميزات بأيقونات"], features_en: ["Product blended into a scene", "Features shown with icons"] },
   { name: "هوية بصرية", name_en: "Brand identity", price: 1200, unit: "للمشروع", unit_en: "per project",

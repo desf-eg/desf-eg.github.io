@@ -71,7 +71,7 @@
       o.bg = {visible:true, colour:"#3F2732", preset:"studioBackdrop", texture:1};
       Object.assign(o.logo, {colour:"#F6D9A5", x:.12, y:.12, s:.115});
       Object.assign(o.product, {colour:"#9A552D", x:.5, y:.55, w:.53, h:.44});
-      Object.assign(o.data, {colour:"#F6D9A5", x:.54, y:.175, w:.63, h:.17, name:"عطر الليل", sub:"عنبر دافئ  ·  ٥٠ مل", enName:"Amber at night", enSub:"Warm amber  ·  50 ml", mode:"caption", textStyle:"shadowText"});
+      Object.assign(o.data, {colour:"#F6D9A5", x:.54, y:.175, w:.63, h:.17, name:"عطر الليل", sub:"عنبر دافئ  ·  50 مل", enName:"Amber at night", enSub:"Warm amber  ·  50 ml", mode:"caption", textStyle:"shadowText"});
       return o;
     },
     tSneaker: function () {

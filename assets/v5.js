@@ -104,7 +104,7 @@
   if (form) {
     var sel = form.elements["pack"];
     var q = new URLSearchParams(location.search);
-    var names = { post: "بوست سوشيال ميديا", productAd: "إعلان منتج احترافي", pack12: "باقة ١٢ بوست",
+    var names = { post: "بوست سوشيال ميديا", productAd: "إعلان منتج احترافي", pack12: "باقة 12 بوست",
                   identity: "هوية بصرية", print: "بوستر ومطبوعات", custom: "مش متأكد" };
     var want = q.get("pack");
     if (want && sel && names[want]) {

@@ -19,10 +19,6 @@
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z" transform="translate(2.2 0)"/></svg>';
   var ep = null, quality = "src", dragging = false, lastState = "";
 
-  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-  function locDigits(str) {
-    return document.documentElement.lang === "ar" ? str.replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; }) : str;
-  }
   function fmt(s) {
     if (!isFinite(s) || s < 0) s = 0;
     var m = Math.floor(s / 60), x = Math.floor(s % 60);
@@ -46,7 +42,7 @@
 
   function paintDur() {
     var el = document.getElementById("epvDur");
-    if (el) el.textContent = vid.duration ? locDigits(fmt(vid.duration)) : "";
+    if (el) el.textContent = vid.duration ? fmt(vid.duration) : "";
   }
 
   function paint() {
@@ -153,7 +149,7 @@
       body.appendChild(b);
     });
     var cnt = $("epListCount");
-    if (cnt) cnt.textContent = locDigits(String(cards.length));
+    if (cnt) cnt.textContent = String(cards.length);
     var on = body.querySelector(".on");
     if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest" }); } catch (e) {} }
   }
