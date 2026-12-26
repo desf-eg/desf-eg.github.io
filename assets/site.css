@@ -553,7 +553,6 @@ dialog .btn{margin-top:1rem}
   :where(body[data-page="game"]) #stCanvas{max-height:calc(100dvh - 210px)}
 }
 
-body[data-page="game"] .hd-cta{display:none}
 body[data-page="game"] .game-hd .crumb{display:none}
 @media(max-width:480px){
  :where(body[data-page="game"]) .game-hd{padding-block:1rem 0}
