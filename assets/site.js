@@ -78,21 +78,23 @@ var B = window.SITE_BASE;
     renderWorkPage();
   }
 
+  /* ---------- cards ---------- */
+  function cardHTML(p, i) {
+    var x = p[lang];
+    return '<a class="card wcard rv" style="--i:' + (i % 4) + '" href="' + B + 'work.html?id=' + encodeURIComponent(p.id) + '">' +
+      '<span class="wcard-media"><img src="' + esc(B + p.img) + '" alt="' + esc(x.t) + '" width="640" height="640" loading="lazy" decoding="async"></span>' +
+      '<span class="wcard-body"><span class="wcard-txt"><span class="wcard-t">' + esc(x.t) + '</span>' +
+      '<span class="wcard-l">' + esc(x.line || "") + '</span></span>' +
+      '<span class="wcard-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H7M17 7v10M17 7 7 17"/></svg></span></span></a>';
+  }
+
   /* ---------- home ---------- */
   function renderHome() {
     if (page !== "home") return;
     var t = T();
 
     var grid = $("#workGrid");
-    if (grid) {
-      grid.innerHTML = SITE.projects.map(function (p, i) {
-        var x = p[lang];
-        return '<a class="card wcard rv" style="--i:' + (i % 4) + '" href="' + B + 'work.html?id=' + encodeURIComponent(p.id) + '">' +
-          '<span class="wcard-media"><img src="' + esc(B + p.img) + '" alt="' + esc(x.t) + '" width="640" height="640" loading="lazy" decoding="async"></span>' +
-          '<span class="wcard-body"><span><span class="wcard-t">' + esc(x.t) + '</span><span class="wcard-c">' + esc(SITE.cats[p.cat][lang]) + '</span></span>' +
-          '<span class="wcard-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H7M17 7v10M17 7 7 17"/></svg></span></span></a>';
-      }).join("");
-    }
+    if (grid) grid.innerHTML = SITE.projects.map(cardHTML).join("");
 
     var prices = $("#pricesGrid");
     if (prices) {
@@ -146,7 +148,7 @@ var B = window.SITE_BASE;
   /* ---------- work page ---------- */
   function shareURL(id) {
     var base = (SITE.site || (location.protocol + "//" + location.host + "/")).replace(/[^/]*$/, "");
-    return base + "work.html?id=" + encodeURIComponent(id);
+    return base + "work/" + encodeURIComponent(id) + "/";
   }
 
   function projectFromURL() {
@@ -159,6 +161,14 @@ var B = window.SITE_BASE;
     if (page !== "work") return;
     var t = T(), i = projectFromURL(), main = $("#wmain");
     if (!main) return;
+    if (i < 0 && !new URLSearchParams(location.search).get("id")) {
+      document.title = t.workTitle + " · DESF";
+      main.innerHTML = '<section class="shell ph"><p class="crumb"><a href="' + B + 'index.html">' + esc(t.crumbHome) + "</a><span>/</span><span>" + esc(t.crumbWork) + "</span></p>" +
+        "<h1>" + esc(t.workTitle) + '</h1><p class="lead">' + esc(t.workSub) + "</p></section>" +
+        '<section class="sec"><div class="shell"><div class="grid">' + SITE.projects.map(cardHTML).join("") + "</div></div></section>";
+      reveal();
+      return;
+    }
     if (i < 0) {
       document.title = t.notFoundTitle + " · DESF";
       main.innerHTML = '<section class="shell ph"><p class="crumb"><a href="' + B + 'index.html">' + esc(t.crumbHome) + "</a><span>/</span><span>" + esc(t.crumbWork) + "</span></p>" +
@@ -171,7 +181,9 @@ var B = window.SITE_BASE;
     var og = $('meta[property="og:title"]'); if (og) og.setAttribute("content", x.t + " · DESF");
 
     var plan = p.plan ? SITE.plans.filter(function (q) { return q.id === p.plan; })[0] : null;
-    var priceTxt = plan ? (plan.from ? t.from + " " : "") + num(plan.price) + " " + t.egp : "—";
+    var priceTxt = plan ? (plan.from ? t.from + " " : "") + num(plan.price) + " " + t.egp : "";
+    var priceRow = plan ? "<dt>" + esc(t.priceLabel) + "</dt><dd>" + priceTxt + "</dd>" : "";
+    var orderBtn = plan ? '<a class="btn btn--brand" href="' + B + 'order.html?pack=' + encodeURIComponent(p.plan) + '">' + esc(t.orderLike) + "</a>" : "";
 
     main.innerHTML =
       '<section class="shell ph"><p class="crumb"><a href="' + B + 'index.html">' + esc(t.crumbHome) + '</a><span>/</span><a href="' + B + 'index.html#work">' + esc(t.crumbWork) + "</a><span>/</span><span>" + esc(x.t) + "</span></p>" +
@@ -182,8 +194,8 @@ var B = window.SITE_BASE;
           '<dl class="dl"><dt>' + esc(t.typeLabel) + "</dt><dd>" + esc(SITE.cats[p.cat][lang]) + "</dd>" +
           "<dt>" + esc(t.deliveryLabel) + "</dt><dd>" + esc(t.deliveryVal) + "</dd>" +
           "<dt>" + esc(t.revisionsLabel) + "</dt><dd>" + esc(t.revisionsVal) + "</dd>" +
-          "<dt>" + esc(t.priceLabel) + "</dt><dd>" + priceTxt + "</dd></dl>" +
-          '<a class="btn btn--brand" href="' + B + 'order.html?pack=' + encodeURIComponent(p.plan || "") + '">' + esc(t.orderLike) + "</a>" +
+          priceRow + "</dl>" +
+          orderBtn +
           '<button class="btn btn--ghost copy-link" id="copyLink" type="button" data-url="' + esc(shareURL(p.id)) + '">' +
             '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.5 13.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>' +
             "<span>" + esc(t.copyLink) + "</span></button>" +
