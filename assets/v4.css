@@ -3,9 +3,13 @@
 @font-face{font-family:"IBM Plex Sans Arabic";src:url("/assets/fonts/plex-ar-semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
 :root{
-  --paper:#F4F2ED; --paper-2:#ECE8DF; --ink:#131110; --ink-2:#4B453D; --ink-3:#857D70;
-  --rule:#D7D2C6; --brand:#6D3BF5; --sans:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --paper:#F4F5F6; --paper-2:#EDEEF0; --ink:#121417; --ink-2:#4A4F55; --ink-3:#83888E;
+  --rule:#E2E5E8; --brand:#6D3BF5; --sans:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
   --shell:1200px; --pad:clamp(18px,4.5vw,64px);
+}
+[data-theme="dark"]{
+  --paper:#000000; --paper-2:#0D0D0F; --ink:#F5F6F7; --ink-2:#C2C6CB; --ink-3:#8B9096;
+  --rule:rgba(255,255,255,.10); --brand:#A98BFF; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}

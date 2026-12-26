@@ -248,6 +248,8 @@ var B = window.SITE_BASE;
     if (saved) root.setAttribute("data-theme", saved);
     function sync() {
       var dark = root.getAttribute("data-theme") === "dark";
+      var mc = document.querySelector('meta[name="theme-color"]');
+      if (mc) mc.setAttribute("content", dark ? "#000000" : "#F4F5F6");
       if (btn) btn.setAttribute("aria-pressed", dark ? "true" : "false");
       var m = $(".i-moon", btn || document), s = $(".i-sun", btn || document);
       if (m && s) { m.style.display = dark ? "none" : "block"; s.style.display = dark ? "block" : "none"; }
