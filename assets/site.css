@@ -620,3 +620,19 @@ body[data-page="game"] .game-hd .crumb{display:none}
 .sto-dots i:nth-child(2){animation-delay:.15s}
 .sto-dots i:nth-child(3){animation-delay:.3s}
 @keyframes stoPulse{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+
+/* Keep the actual, editable canvas visible while adjusting the studio. */
+:where(body[data-page="game"]) .studio-preview{position:sticky;top:88px;z-index:3;min-width:0}
+:where(body[data-page="game"]) .st-move{display:none}
+:where(body[data-page="game"]) .st-order-bottom{padding-block:1.35rem 1.5rem}
+@media (max-width:999px){
+  :where(body[data-page="game"]) .studio-preview{top:68px;order:1;justify-self:center;width:100%;max-width:380px;padding:.25rem 0;background:var(--paper)}
+  :where(body[data-page="game"]) .studio-preview .studio-canvas{display:grid;width:max-content;max-width:100%;margin-inline:auto}
+  :where(body[data-page="game"]) #stCanvas{width:auto;height:auto;max-width:100%;max-height:46vh;max-height:46svh}
+}
+@media (any-pointer:coarse){
+  :where(body[data-page="game"]) #stCanvas{touch-action:pan-y pinch-zoom}
+  :where(body[data-page="game"]) #stCanvas.st-canvas-move{touch-action:none}
+  :where(body[data-page="game"]) .st-move{display:block;margin:.4rem auto 0;padding:.2rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink2);font-size:.78rem}
+  :where(body[data-page="game"]) .st-move[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+}

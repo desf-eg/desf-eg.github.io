@@ -884,7 +884,21 @@
     return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
   }
   var drag = null;
+  var moveBtn = document.getElementById("stMove");
+  var moveOn = false;
+  var touchTap = null;
+  function setMove(on) {
+    moveOn = on;
+    moveBtn.setAttribute("aria-pressed", String(on));
+    canvas.classList.toggle("st-canvas-move", on);
+  }
+  if (moveBtn) moveBtn.addEventListener("click", function () { setMove(!moveOn); });
   canvas.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "touch" && !e.isPrimary) return;
+    if (e.pointerType === "touch" && !moveOn) {
+      touchTap = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      return; // Let the browser scroll from the canvas; still handle taps below.
+    }
     e.preventDefault();
     var d = dims(), p = point(e), k = hit(p, d.w, d.h);
     if (!k) return;
@@ -897,6 +911,7 @@
     draw();
   });
   canvas.addEventListener("pointermove", function (e) {
+    if (touchTap && touchTap.id === e.pointerId && Math.hypot(e.clientX-touchTap.x,e.clientY-touchTap.y)>8) touchTap = null;
     if (!drag) return;
     e.preventDefault();
     var p = point(e), o = state.objs[drag.key];
@@ -906,8 +921,19 @@
     o.y = Math.min(0.96, Math.max(0.04, p.y + drag.dy));
     draw();
   });
-  canvas.addEventListener("pointerup", function () {
-    if (!drag) return;
+  canvas.addEventListener("pointerup", function (e) {
+    if (touchTap && touchTap.id === e.pointerId) {
+      touchTap = null;
+      var d = dims(), tapped = hit(point(e), d.w, d.h);
+      if (!tapped) return;
+      if (state.editing && tapped !== "data") closeEditor();
+      state.selected = tapped;
+      if (tapped === "data") openEditor();
+      refreshSelection();
+      draw();
+      return;
+    }
+    if (!drag || (e.pointerType === "touch" && !e.isPrimary)) return;
     var key = drag.key, wasTap = !drag.moved;
     drag = null;
     if (wasTap) {
@@ -915,9 +941,10 @@
       if (key === "data") openEditor();
     } else {
       commit();
+      if (moveOn && e.pointerType === "touch") setMove(false);
     }
   });
-  canvas.addEventListener("pointercancel", function () { if (drag) { drag = null; state.pending = null; } });
+  canvas.addEventListener("pointercancel", function () { touchTap = null; if (drag) { drag = null; state.pending = null; } });
 
   /* ---------- controls ---------- */
   var sizesRow = document.getElementById("stSizes");
