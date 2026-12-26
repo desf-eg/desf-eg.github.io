@@ -38,6 +38,7 @@
     }
 
     var result = $("#orderResult"), view = $("#orderView"), again = $("#orderAgain");
+    var slowEl = $("#orderSlow");
     var okInsta = $("#okInsta"), okWa = $("#okWa"), okMail = $("#okMail");
     if (okInsta && SITE.instagram) okInsta.href = SITE.instagram;
     if (okWa && SITE.whatsapp) okWa.href = SITE.whatsapp;
@@ -49,6 +50,7 @@
     }
     function showResult(state) {
       if (!result) return;
+      if (slowEl) slowEl.hidden = true;
       result.setAttribute("data-state", state);
       result.hidden = false;
       if (view) view.hidden = true;
@@ -68,29 +70,36 @@
     if (pack && sel) { sel.value = pack; if (!sel.value) sel.value = ""; }
 
     var btn = $("#orderSend");
-    var TIMEOUT = 15000;
+    var SOFT_MS = 20000;   /* the page admits it is slow here, and keeps waiting */
+    var CEIL_MS = 60000;   /* here we stop listening; that is not the same as "it did not send" */
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var ctrl = typeof AbortController === "function" ? new AbortController() : null;
       var settled = false;
-      var timer = null;
-      /* The view must never sit on "sending". The timer decides on its own, so a
-         request that hangs, or a browser that ignores the abort, still resolves
-         the screen; a success that lands late still wins over the timeout. */
-      function fail() {
+      var refused = false;
+      var softTimer = null, ceilTimer = null;
+      function settle(state) {
         if (settled) return;
         settled = true;
-        clearTimeout(timer);
-        showResult("bad");
+        clearTimeout(softTimer);
+        clearTimeout(ceilTimer);
+        showResult(state);
       }
-      timer = setTimeout(function () {
-        fail();
-        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
-      }, TIMEOUT);
       if (btn) btn.disabled = true;
       /* the form view is replaced straight away, so nothing can sit on a stuck button */
       showResult("sending");
+      softTimer = setTimeout(function () {
+        if (!settled && slowEl) slowEl.hidden = false;
+      }, SOFT_MS);
+      /* At the ceiling we stop waiting, but we do not call that a failed send: the
+         request may already have reached him. The unknown view says exactly that
+         and gives his contacts, so nobody re-sends an order that did arrive. */
+      ceilTimer = setTimeout(function () {
+        if (settled) return;
+        settle("unk");
+        if (ctrl) { try { ctrl.abort(); } catch (err) {} }
+      }, CEIL_MS);
       fetch(SITE.formEndpoint, {
         method: "POST",
         headers: { Accept: "application/json" },
@@ -102,18 +111,22 @@
             /* The endpoint answers 200 even when it refuses the order, so the
                body decides: only an explicit success means the order went. */
             var sent = r.ok && d && (d.success === true || d.success === "true");
-            if (!sent) throw new Error((d && d.message) || ("http " + r.status));
+            if (!sent) { refused = true; throw new Error((d && d.message) || ("http " + r.status)); }
             return d;
           });
         })
         .then(function () {
-          clearTimeout(timer);
-          settled = true;
+          if (settled) return;
           form.reset();
-          showResult("ok");
+          settle("ok");
         })
         .catch(function () {
-          fail();
+          if (settled) return;
+          /* The endpoint answered and said no: that is a real failure. Anything
+             else - a dropped connection, an abort - leaves it unknown, unless the
+             browser knows it is offline, which means nothing left the device. */
+          if (refused || navigator.onLine === false) settle("bad");
+          else settle("unk");
         })
         .then(function () {
           if (btn) btn.disabled = false;

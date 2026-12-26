@@ -428,20 +428,24 @@ dialog .btn{margin-top:1rem}
 .order-result[hidden]{display:none}
 .order-result[data-state="ok"]{border-color:color-mix(in srgb,#1f9d55 38%,var(--line));background:color-mix(in srgb,#1f9d55 8%,var(--surface))}
 .order-result[data-state="bad"]{border-color:color-mix(in srgb,#c0392b 32%,var(--line));background:color-mix(in srgb,#c0392b 6%,var(--surface))}
+.order-result[data-state="unk"]{border-color:color-mix(in srgb,var(--ink) 20%,var(--line));background:color-mix(in srgb,var(--ink) 3%,var(--surface))}
 .or-state{display:none;gap:1rem;align-items:flex-start}
 .order-result[data-state="sending"] .or-state--sending,
 .order-result[data-state="ok"] .or-state--ok,
-.order-result[data-state="bad"] .or-state--bad{display:flex}
+.order-result[data-state="bad"] .or-state--bad,
+.order-result[data-state="unk"] .or-state--unk{display:flex}
 .or-mark{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--brand)}
 .or-mark svg{width:20px;height:20px}
 .or-mark--wait{background:var(--brand);animation:orspin 1.1s linear infinite}
 .or-mark--ok{background:#1f9d55}
 .or-mark--bad{background:#c0392b}
+.or-mark--unk{background:var(--ink2)}
 @keyframes orspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.or-mark--wait{animation:none}}
 .order-result h2{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.3}
 .order-result p{color:var(--ink2);font-size:.95rem;line-height:1.75;margin-top:.3rem;max-width:56ch}
 .order-result .or-pay{color:var(--ink3);font-size:.88rem}
+.or-slow{color:var(--ink3);font-size:.9rem;margin-top:.55rem}
 .order-result[data-state="sending"] .or-links,.order-result[data-state="sending"] .or-acts{display:none}
 .or-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.05rem}
 .ok-links a{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:.9rem;text-decoration:none;transition:border-color .18s,color .18s}
