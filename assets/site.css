@@ -193,6 +193,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .btn--xl{font-size:1.05rem;padding:1.05rem 2.6rem;min-height:3.5rem;border-radius:16px;letter-spacing:.01em}
 @media (max-width:560px){.work-cta{margin:2.1rem 0 0}.btn--xl{width:100%;max-width:23rem;padding:1rem 1.6rem}}
 
+.price-line{margin:.95rem 0 0;color:var(--ink3);font-size:.84rem;line-height:1.7}
 /* work grid */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
 @media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
