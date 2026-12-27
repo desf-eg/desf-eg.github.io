@@ -54,11 +54,19 @@
 </div></header>
 
 <main id="main">
-  <section class="shell hero">
+  <section class="shell hero" id="hero">
+    <div class="hero-canvas" aria-hidden="true"><i class="hcv-grid"></i><i class="hcv-ruler hcv-ruler--x"></i><i class="hcv-ruler hcv-ruler--y"></i></div>
     <div class="hero-copy">
       <p class="brand-line rv"><span data-t="brandLine"></span></p>
       <span class="pill rv"><i></i><span data-t="avail"></span></span>
-      <h1 class="rv" style="--i:1" data-th="heroTitle"></h1>
+      <div class="hcf" id="hcf">
+        <div class="hcf-layer" aria-hidden="true">
+          <i class="hcf-box"></i>
+          <i class="hcf-h hcf-h--tl"></i><i class="hcf-h hcf-h--tr"></i><i class="hcf-h hcf-h--bl"></i><i class="hcf-h hcf-h--br"></i>
+          <span class="hcf-tag" data-t="heroTag"></span>
+        </div>
+        <h1 class="rv" style="--i:1" data-th="heroTitle"></h1>
+      </div>
       <p class="hero-lead hero-lead--long rv" style="--i:2" data-t="heroLead"></p>
       <p class="hero-lead hero-lead--short rv" style="--i:2" data-t="heroLeadShort"></p>
       <div class="hero-act rv" style="--i:3">
@@ -93,12 +101,7 @@
         <p data-t="studioLead"></p>
         <a class="btn btn--brand" href="game.html" data-t="studioCta"></a>
       </div>
-      <div class="se-media">
-        <video class="se-video" poster="images/studio-demo.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-          <source data-src="videos/studio-demo.webm" type="video/webm">
-          <source data-src="videos/studio-demo.mp4" type="video/mp4">
-        </video>
-      </div>
+      <a class="se-media" href="game.html" aria-hidden="true" tabindex="-1"><img src="images/w/studio-b-720.webp" srcset="images/w/studio-b-480.webp 480w, images/w/studio-b-720.webp 720w, images/w/studio-b-1440.webp 1440w" sizes="(min-width:1100px) 521px, (min-width:820px) 50vw, 84vw" width="1440" height="810" alt="" loading="lazy" decoding="async"></a>
     </div>
   </div></section>
 
