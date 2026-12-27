@@ -164,7 +164,7 @@ const SITE = {
   ],
 
   plans: [
-    { id:"pack12", price:1200, feat:true,
+    { id:"pack12", price:1400, feat:true,
       tag:{ ar:"أنسب لمحل بينشر باستمرار", en:"Best for regular posting" },
       name:{ ar:"باقة 12 بوست", en:"12-post pack" },
       unit:{ ar:"للباقة", en:"per pack" },
@@ -244,6 +244,7 @@ const SITE = {
       priceTitle:"الأسعار", priceSub:"باقات واضحة. اختار باقة واطلبها في دقيقة.",
       popular:"الأكثر طلباً", order:"اطلب الباقة", egp:"ج.م", from:"من",
       priceNote:"مش لاقي اللي محتاجه؟ اكتبه في الفورم تحت، وأنا برد عليك في يوم.",
+      priceLine:"أكتر حاجة بتتطلب دلوقتي: إعلان المنتج بـ 400 ج.م، وعرض الباقة ساري حتى 31/1/2027.",
       stepsTitle:"بعد ما تبعت الطلب", stepsSub:"تلات خطوات، وبتعرف السعر والمعاد قبل ما أي شغل يبدأ.",
       aboutTitle:"عنّي",
       about1:"مصمم جرافيك، بحب التصميم الهادي اللي يوصّل الرسالة بوضوح. كل عنصر في التصميم لازم يكون له سبب: المنتج الأول، وبعده الكلام، ومفيش حاجة في النص مش بتساعد حد يقرر.",
@@ -294,6 +295,7 @@ const SITE = {
       priceTitle:"Pricing", priceSub:"Clear packages. Pick one and order it in a minute.",
       popular:"Most requested", order:"Order this package", egp:"EGP", from:"from",
       priceNote:"Need something else? Write it in the form below and I reply within a day.",
+      priceLine:"Most requested right now: the product ad at 400 EGP, and the pack offer runs until 31 Jan 2027.",
       stepsTitle:"After you order", stepsSub:"Three steps, and you know the price and the date before anything starts.",
       aboutTitle:"About",
       about1:"A graphic designer. I like design that is quiet and gets the message across. Every element has a reason: the product first, the words second, and nothing in between that does not help someone decide.",
