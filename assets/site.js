@@ -68,9 +68,27 @@ var B = window.SITE_BASE;
     if (PS) $$("[data-p]").forEach(function (el) { var k = el.getAttribute("data-p"); if (PS[k] != null) el.textContent = PS[k]; });
     $$("[data-th]").forEach(function (el) { var k = el.getAttribute("data-th"); if (t[k] != null) el.innerHTML = t[k]; });
     var hh = $(".hero h1");
-    if (hh && hh.innerHTML.indexOf("<") === -1 && !reduce) {
-      var ws = hh.textContent.split(/\s+/).filter(Boolean);
-      if (ws.length > 1) hh.innerHTML = ws.map(function (w, i) { return '<span class="w" style="--wi:' + i + '">' + w + "</span>"; }).join(" ");
+    if (hh && !reduce) {
+      /* wrap each word in its own span, walking text nodes so inline markup
+         (the purple word) keeps its element and animates with the rest */
+      var wi = 0;
+      (function walk(node) {
+        if (node.nodeType === 3) {
+          var parts = node.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var sp = document.createElement("span");
+            sp.className = "w";
+            sp.style.setProperty("--wi", wi++);
+            sp.textContent = part;
+            frag.appendChild(sp);
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1) {
+          [].slice.call(node.childNodes).forEach(walk);
+        }
+      })(hh);
     }
     var lb = $("#langBtn"); if (lb) { lb.textContent = lang === "ar" ? "EN" : "ع"; lb.setAttribute("aria-label", t.lang); }
     var vs = $(".ft-visits"); if (vs) vs.setAttribute("aria-label", t.visitsLabel);
