@@ -206,15 +206,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .step p{color:var(--ink2);font-size:.93rem;margin-top:.25rem}
 
 /* about */
-.about{display:grid;gap:1.8rem}
-@media (min-width:820px){.about{grid-template-columns:1.25fr .75fr;gap:3rem;align-items:start}}
+.about{display:block;max-width:72ch}
+.about .prose p{max-width:72ch}
 .prose p{color:var(--ink2);margin-bottom:.9rem;max-width:60ch}
-.facts{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
-.facts h3{font-family:var(--display);font-size:.9rem;font-weight:500;color:var(--ink3);padding:.8rem 1rem;border-bottom:1px solid var(--line)}
-.facts dl{display:grid;grid-template-columns:auto 1fr}
-.facts dt{padding:.7rem 1rem;border-bottom:1px solid var(--line);color:var(--ink3);font-size:.88rem}
-.facts dd{padding:.7rem 1rem;border-bottom:1px solid var(--line);font-weight:500;font-size:.92rem;text-align:end}
-.facts dl>*:nth-last-child(-n+2){border-bottom:0}
 
 /* faq */
 .faq{border-top:1px solid var(--line)}
@@ -509,11 +503,12 @@ dialog .btn{margin-top:1rem}
 @media (max-width:560px){.order-result{padding:1.1rem 1.05rem 1.25rem}.ok-links a{padding:.5rem .7rem;font-size:.86rem}}
 
 /* ---------- hadith in the about section ---------- */
-.hadith{margin:1.6rem 0 0;max-width:60ch;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hadith{margin:2.4rem auto 0;max-width:56ch;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hadith::before{content:"";display:block;width:44px;height:1px;margin:0 auto 1.5rem;background:var(--brand);opacity:.6}
 .hadith[hidden]{display:none}
-.hadith-t{margin:0 0 .55rem;padding:0;border:0;color:var(--ink2);font-size:1rem;line-height:2.05;transition:opacity .4s ease}
-.hadith-s{margin:0;color:var(--ink3);font-size:.76rem;letter-spacing:.03em}
-.hadith-h{margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;color:var(--ink3);font-size:.74rem;line-height:1.7}
+.hadith-t{margin:0 0 .9rem;padding:0;border:0;color:var(--ink);font-size:clamp(1.04rem,.98rem + .45vw,1.2rem);line-height:2.15;transition:opacity .4s ease}
+.hadith-s{margin:0;color:var(--ink3);font-size:.72rem;letter-spacing:.04em}
+.hadith-h{margin:1.1rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.3rem .8rem;color:var(--ink3);font-size:.74rem;line-height:1.7}
 .hadith-h span{max-width:34ch}
 .hadith-next{font:inherit;color:var(--ink3);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--line);line-height:1.6}
 .hadith-next:hover,.hadith-next:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
