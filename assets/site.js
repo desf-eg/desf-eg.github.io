@@ -576,6 +576,43 @@ var B = window.SITE_BASE;
     clearTimeout(tt); tt = setTimeout(function () { el.hidden = true; }, 2200);
   }
 
+  /* ---------- hero background video: dark theme only, one file per screen ---------- */
+  function initHeroVideo() {
+    var v = $("#heroBgVid");
+    if (!v) return;
+    var mq = window.matchMedia ? matchMedia("(max-width: 760px)") : null;
+    var rmq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var cur = "";
+    function dark() { return root.getAttribute("data-theme") === "dark"; }
+    function still() { return reduce || !!(rmq && rmq.matches); }
+    function stop() {
+      if (!cur) return;
+      try { v.pause(); } catch (e) {}
+      v.removeAttribute("src");
+      try { v.load(); } catch (e) {}
+      cur = "";
+    }
+    function apply() {
+      var mobile = !!(mq && mq.matches);
+      v.setAttribute("poster", mobile ? v.getAttribute("data-poster-mob") : v.getAttribute("data-poster-desk"));
+      if (!dark() || still()) { v.classList.remove("is-on"); stop(); return; }
+      var want = mobile ? v.getAttribute("data-src-mob") : v.getAttribute("data-src-desk");
+      if (cur !== want) { cur = want; v.src = want; try { v.load(); } catch (e) {} }
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    v.addEventListener("playing", function () { if (dark() && !still()) v.classList.add("is-on"); });
+    v.addEventListener("error", function () { v.classList.remove("is-on"); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { try { v.pause(); } catch (e) {} return; }
+      if (cur && dark() && !still()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    if (mq) { if (mq.addEventListener) mq.addEventListener("change", apply); else if (mq.addListener) mq.addListener(apply); }
+    if (rmq) { if (rmq.addEventListener) rmq.addEventListener("change", apply); else if (rmq.addListener) rmq.addListener(apply); }
+    if (window.MutationObserver) new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    apply();
+  }
+
   window.DESF_REVEAL = reveal;
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -586,6 +623,7 @@ var B = window.SITE_BASE;
     initStudioVideo();
     initHadith();
     initVisits();
+    initHeroVideo();
     initFabs();
     splash();
     reveal();
