@@ -185,6 +185,8 @@ var B = window.SITE_BASE;
     var priceRow = plan ? "<dt>" + esc(t.priceLabel) + "</dt><dd>" + priceTxt + "</dd>" : "";
     var orderBtn = '<a class="btn btn--brand" href="' + B + 'order.html?design=' + encodeURIComponent(p.id) + (p.plan ? "&pack=" + encodeURIComponent(p.plan) : "") + '">' + esc(t.orderLike) + "</a>";
 
+    var land = false;
+    try { land = sessionStorage.getItem("wt") === "1"; if (land) sessionStorage.removeItem("wt"); } catch (err) {}
     main.innerHTML =
       '<section class="shell ph"><p class="crumb"><a href="' + B + 'index.html">' + esc(t.crumbHome) + '</a><span>/</span><a href="' + B + 'index.html#work">' + esc(t.crumbWork) + "</a><span>/</span><span>" + esc(x.t) + "</span></p>" +
       "<h1>" + esc(x.t) + '</h1><p class="lead">' + esc(x.lead) + "</p></section>" +
@@ -215,6 +217,7 @@ var B = window.SITE_BASE;
         '<a href="' + B + 'work.html?id=' + encodeURIComponent(prev.id) + '"><span class="k">' + esc(t.prevLabel) + "</span>" + esc(prev[lang].t) + "</a>" +
         '<a href="' + B + 'work.html?id=' + encodeURIComponent(next.id) + '"><span class="k">' + esc(t.nextLabel) + "</span>" + esc(next[lang].t) + "</a>" +
       "</div></section>";
+    if (land) { var ph = main.querySelector(".ph"); if (ph) ph.classList.add("wt-land"); }
     reveal();
   }
 
@@ -494,6 +497,56 @@ var B = window.SITE_BASE;
     io.observe(box.parentNode || box);
   }
 
+  /* a work card grows into the design page instead of a fresh page from the top */
+  function initWorkTransition() {
+    if (reduce) return;
+    var grid = $("#workGrid");
+    if (!grid) return;
+    var busy = false;
+    grid.addEventListener("click", function (e) {
+      if (busy || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || href.indexOf("http") === 0) return;
+      if (!a.querySelector("img")) return;
+      var r = a.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var clone;
+      try {
+        clone = a.cloneNode(true);
+        clone.className = "wt-clone";
+        clone.setAttribute("aria-hidden", "true");
+        clone.style.left = r.left + "px";
+        clone.style.top = r.top + "px";
+        clone.style.width = r.width + "px";
+        clone.style.height = r.height + "px";
+        clone.style.borderRadius = getComputedStyle(a).borderRadius;
+        document.body.appendChild(clone);
+      } catch (err) { return; }   /* any problem: let the link behave normally */
+      e.preventDefault();
+      busy = true;
+      document.documentElement.classList.add("wt-on");
+      try { sessionStorage.setItem("wt", "1"); } catch (err) {}
+      var done = false;
+      function go() {
+        if (done) return;
+        done = true;
+        location.href = href;
+      }
+      requestAnimationFrame(function () {
+        clone.style.transition = "left .34s cubic-bezier(.2,.8,.2,1),top .34s cubic-bezier(.2,.8,.2,1),width .34s cubic-bezier(.2,.8,.2,1),height .34s cubic-bezier(.2,.8,.2,1),border-radius .34s ease";
+        clone.style.left = "0px";
+        clone.style.top = "0px";
+        clone.style.width = "100vw";
+        clone.style.height = "100vh";
+        clone.style.borderRadius = "0px";
+      });
+      clone.addEventListener("transitionend", go, { once: true });
+      setTimeout(go, 460);   /* never leave the visitor on a dead animation */
+    });
+  }
+
   /* hero canvas: the selection frame drifts a few damped pixels with the pointer;
      on touch it draws itself in with scroll instead, and reduced motion is static */
   function initHeroCanvas() {
@@ -597,6 +650,7 @@ var B = window.SITE_BASE;
     initVisits();
     initFabs();
     initHeroCanvas();
+    initWorkTransition();
     splash();
     reveal();
   });

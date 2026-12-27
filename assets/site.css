@@ -103,6 +103,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero-lead{color:var(--ink2);font-size:clamp(1rem,2.6vw,1.1rem);margin-top:1rem;max-width:44ch}
 .hero-lead--short{display:none}
 .hero-act{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+/* ---------- paper grain over the dark background ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;background-repeat:repeat}
+[data-theme="light"] body::after{opacity:0}
+@media (prefers-reduced-motion:reduce){body::after{opacity:.03}}
+
+/* ---------- a design card opening into its page ---------- */
+.wt-clone{position:fixed;margin:0;pointer-events:none;z-index:80;overflow:hidden;will-change:left,top,width,height;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+html.wt-on,html.wt-on body{overflow:hidden}
+@keyframes wtLand{from{opacity:.001;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.wt-land{animation:wtLand .34s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.wt-clone,.wt-land{display:none!important;animation:none!important}}
+
 /* ---------- hero as a design canvas ---------- */
 .hero{position:relative;isolation:isolate}
 .hero-canvas{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}

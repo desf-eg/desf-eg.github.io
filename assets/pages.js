@@ -57,6 +57,7 @@
     var refField = $("#orderRefField"), subjectField = $("#orderSubject");
     var refOkVal = $("#orRefOk b"), refUnkVal = $("#orRefUnk b"), waHint = $("#orWaHint");
     var waOrderHref = "";   /* set on submit: the whole order, written into the chat */
+    var waShortHref = "";   /* set on submit: a short line naming the order, for the sent card */
     /* Web3Forms is the sender as soon as a key is in data.js; until then the old
        endpoint stays, so nothing changes for a visitor in the meantime. */
     var W3 = (typeof SITE.web3formsKey === "string" && SITE.web3formsKey) ? SITE.web3formsKey : "";
@@ -110,6 +111,13 @@
       return msg;
     }
     function waHref(msg) { return "https://wa.me/" + SITE.phone + "?text=" + encodeURIComponent(msg); }
+    /* after a sent order the chat line names that order, so he knows which one */
+    function waShort(ref, L) {
+      var parts = [L.waTitle + " \u2014 " + ref];
+      if (selText("pack")) parts.push(L.fPack + ": " + clip(selText("pack"), 46));
+      if (val("design")) parts.push(L.fDesign + ": " + clip(val("design"), 44));
+      return parts.join("\n");
+    }
     /* field labels carry hints for the form ("Budget (optional)", "المطلوب — اكتب
        اللي في دماغك"); in a chat message only the plain label belongs */
     function plainLabel(t, fallback) {
@@ -152,7 +160,7 @@
       if (slowEl) slowEl.hidden = true;
       /* a failed or uncertain send is exactly when the order must be one tap away */
       var carry = (state === "bad" || state === "unk") && waOrderHref;
-      if (okWa) okWa.href = carry ? waOrderHref : (SITE.whatsapp || "#");
+      if (okWa) okWa.href = carry ? waOrderHref : (state === "ok" && waShortHref ? waShortHref : (SITE.whatsapp || "#"));
       if (waHint) waHint.hidden = !carry;
       result.setAttribute("data-state", state);
       result.hidden = false;
@@ -161,6 +169,7 @@
     }
     function showForm() {
       waOrderHref = "";
+      waShortHref = "";
       if (result) { result.hidden = true; result.setAttribute("data-state", "sending"); }
       if (view) view.hidden = false;
       jump(view, "start");
@@ -209,6 +218,7 @@
       if (refOkVal) refOkVal.textContent = ref;
       if (refUnkVal) refUnkVal.textContent = ref;
       waOrderHref = waHref(waMessage(ref, pageStrings()));
+      waShortHref = waHref(waShort(ref, pageStrings()));
 
       if (btn) btn.disabled = true;
       /* the form view is replaced straight away, so nothing can sit on a stuck button */
