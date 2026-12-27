@@ -67,6 +67,11 @@ var B = window.SITE_BASE;
     var PS = window.PAGE_STRINGS && window.PAGE_STRINGS[lang];
     if (PS) $$("[data-p]").forEach(function (el) { var k = el.getAttribute("data-p"); if (PS[k] != null) el.textContent = PS[k]; });
     $$("[data-th]").forEach(function (el) { var k = el.getAttribute("data-th"); if (t[k] != null) el.innerHTML = t[k]; });
+    var hh = $(".hero h1");
+    if (hh && hh.innerHTML.indexOf("<") === -1 && !reduce) {
+      var ws = hh.textContent.split(/\s+/).filter(Boolean);
+      if (ws.length > 1) hh.innerHTML = ws.map(function (w, i) { return '<span class="w" style="--wi:' + i + '">' + w + "</span>"; }).join(" ");
+    }
     var lb = $("#langBtn"); if (lb) { lb.textContent = lang === "ar" ? "EN" : "ع"; lb.setAttribute("aria-label", t.lang); }
     var vs = $(".ft-visits"); if (vs) vs.setAttribute("aria-label", t.visitsLabel);
     if (window.DESF_HADITH) window.DESF_HADITH();
@@ -514,22 +519,36 @@ var B = window.SITE_BASE;
   }
 
   function initVisits() {
-    var note = $(".ft-note");
-    if (!note || $(".ft-visits")) return;
-    var line = document.createElement("p");
-    line.className = "ft-visits";
-    line.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-5.2 0-9.3 4.6-9.3 7s4.1 7 9.3 7 9.3-4.6 9.3-7-4.1-7-9.3-7Zm0 11.9a4.9 4.9 0 1 1 0-9.8 4.9 4.9 0 0 1 0 9.8Zm0-2.4a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>' +
-      '<b class="num" id="visits"></b><span class="ft-visits-l" data-t="visitsLabel"></span>';
-    line.querySelector(".num").textContent = num(VISIT_BASE);
-    note.parentNode.insertBefore(line, note);
+    var el = $("#visits");
+    if (!el) return;
+    var base = VISIT_BASE;
+    el.textContent = num(base);
+    var played = false;
+    function countUp(to) {
+      if (played) return;
+      played = true;
+      if (reduce) { el.textContent = num(to); return; }
+      var from = base, t0 = 0, dur = 950;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        el.textContent = num(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var total = base;
     fetch("https://abacus.jasoncameron.dev/hit/saifdesigns-so00ofa/portfolio-visits-v4", { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(function (j) {
-        var el = $("#visits");
-        if (!el || !j || (j.value == null)) return;
-        el.textContent = num(Number(j.value) + VISIT_BASE);
-      })
-      .catch(function () {});
+      .then(function (j) { if (j && j.value != null) total = Number(j.value) + base; })
+      .catch(function () {})
+      .then(function () {
+        if (!("IntersectionObserver" in window)) { countUp(total); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { countUp(total); io.disconnect(); } });
+        }, { threshold: 0.6 });
+        io.observe(el);
+      });
   }
 
   var tt;
