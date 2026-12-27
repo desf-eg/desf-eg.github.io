@@ -402,6 +402,28 @@ var B = window.SITE_BASE;
     });
   }
 
+  /* studio demo: load it only when the block is near, and never play it for reduced motion */
+  function initStudioVideo() {
+    var v = $(".se-video");
+    if (!v) return;
+    v.muted = true;
+    if (reduce) return;
+    var loaded = false;
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      $$("source[data-src]", v).forEach(function (s) { s.src = s.getAttribute("data-src"); });
+      v.load();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    if (!("IntersectionObserver" in window)) { load(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { load(); io.disconnect(); } });
+    }, { rootMargin: "300px 0px" });
+    io.observe(v);
+  }
+
   /* small, quiet visit counter in the footer: one number, nothing else */
   function initVisits() {
     var note = $(".ft-note");
@@ -437,6 +459,7 @@ var B = window.SITE_BASE;
     initMenu();
     initChrome();
     applyLang();
+    initStudioVideo();
     initVisits();
     splash();
     reveal();
