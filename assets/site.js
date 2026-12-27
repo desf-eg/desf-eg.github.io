@@ -183,7 +183,7 @@ var B = window.SITE_BASE;
     var plan = p.plan ? SITE.plans.filter(function (q) { return q.id === p.plan; })[0] : null;
     var priceTxt = plan ? (plan.from ? t.from + " " : "") + num(plan.price) + " " + t.egp : "";
     var priceRow = plan ? "<dt>" + esc(t.priceLabel) + "</dt><dd>" + priceTxt + "</dd>" : "";
-    var orderBtn = plan ? '<a class="btn btn--brand" href="' + B + 'order.html?pack=' + encodeURIComponent(p.plan) + '">' + esc(t.orderLike) + "</a>" : "";
+    var orderBtn = '<a class="btn btn--brand" href="' + B + 'order.html?design=' + encodeURIComponent(p.id) + (p.plan ? "&pack=" + encodeURIComponent(p.plan) : "") + '">' + esc(t.orderLike) + "</a>";
 
     main.innerHTML =
       '<section class="shell ph"><p class="crumb"><a href="' + B + 'index.html">' + esc(t.crumbHome) + '</a><span>/</span><a href="' + B + 'index.html#work">' + esc(t.crumbWork) + "</a><span>/</span><span>" + esc(x.t) + "</span></p>" +
@@ -494,6 +494,52 @@ var B = window.SITE_BASE;
     io.observe(box.parentNode || box);
   }
 
+  /* hero canvas: the selection frame drifts a few damped pixels with the pointer;
+     on touch it draws itself in with scroll instead, and reduced motion is static */
+  function initHeroCanvas() {
+    var hero = $("#hero"), frame = $("#hcf");
+    if (!hero || !frame) return;
+    if (reduce) { frame.style.setProperty("--hp", "1"); return; }
+    var fine = window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if (fine) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      frame.style.setProperty("--hp", "1");
+      function tick() {
+        cx += (tx - cx) * 0.16;
+        cy += (ty - cy) * 0.16;
+        frame.style.setProperty("--hx", cx.toFixed(2) + "px");
+        frame.style.setProperty("--hy", cy.toFixed(2) + "px");
+        if (Math.abs(tx - cx) > 0.04 || Math.abs(ty - cy) > 0.04) raf = requestAnimationFrame(tick);
+        else raf = 0;
+      }
+      hero.addEventListener("pointermove", function (e) {
+        var r = frame.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / 46;
+        var dy = (e.clientY - (r.top + r.height / 2)) / 46;
+        tx = Math.max(-6, Math.min(6, dx));
+        ty = Math.max(-5, Math.min(5, dy));
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () {
+        tx = 0; ty = 0;
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      return;
+    }
+    var pending = false;
+    function sync() {
+      pending = false;
+      var r = frame.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      var p = (vh * 0.92 - r.top) / (vh * 0.5);
+      frame.style.setProperty("--hp", Math.max(0, Math.min(1, p)).toFixed(3));
+    }
+    addEventListener("scroll", function () {
+      if (!pending) { pending = true; requestAnimationFrame(sync); }
+    }, { passive: true });
+    sync();
+  }
+
   /* floating cluster: chat jumps to the contact section, arrow returns to the top */
   function initFabs() {
     var wrap = $("#fab"), top = $("#fabTop"), chat = $("#fabChat");
@@ -550,6 +596,7 @@ var B = window.SITE_BASE;
     initHadith();
     initVisits();
     initFabs();
+    initHeroCanvas();
     splash();
     reveal();
   });

@@ -97,6 +97,7 @@
       if (val("city")) rows.push(L.fCity + ": " + clip(val("city"), 30));
       if (selText("pack")) rows.push(L.fPack + ": " + clip(selText("pack"), 46));
       if (selText("due")) rows.push(L.fDue + ": " + clip(selText("due"), 32));
+      if (val("design")) rows.push(L.fDesign + ": " + clip(val("design"), 44));
       if (val("budget")) rows.push(L.fBudget + ": " + clip(val("budget"), 24));
       var det = val("details");
       var caps = [220, 170, 120, 80, 40, 0], msg = "", i;
@@ -126,7 +127,8 @@
         fPack: PS.fPack || "\u0627\u0644\u0628\u0627\u0642\u0629",
         fDue: PS.fDue || "\u0645\u062d\u062a\u0627\u062c\u0647 \u0627\u0645\u062a\u0649",
         fBudget: PS.fBudget || "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629",
-        fDetails: PS.fDetails || "\u0627\u0644\u0645\u0637\u0644\u0648\u0628"
+        fDetails: PS.fDetails || "\u0627\u0644\u0645\u0637\u0644\u0648\u0628",
+        fDesign: PS.fDesign || "Design"
       };
       return {
         waTitle: L.waTitle,
@@ -136,7 +138,8 @@
         fPack: plainLabel(L.fPack, "Package"),
         fDue: plainLabel(L.fDue, "Needed by"),
         fBudget: plainLabel(L.fBudget, "Budget"),
-        fDetails: plainLabel(L.fDetails, "Details")
+        fDetails: plainLabel(L.fDetails, "Details"),
+        fDesign: plainLabel(L.fDesign, "Design")
       };
     }
 
@@ -166,7 +169,17 @@
     }
     if (again) again.addEventListener("click", showForm);
 
-    var pack = new URLSearchParams(location.search).get("pack");
+    var params = new URLSearchParams(location.search);
+    var designId = params.get("design");
+    var designRow = $("#designRow"), designField = $("#designField");
+    if (designId && designField) {
+      var proj = (SITE.projects || []).filter(function (q) { return q.id === designId; })[0];
+      var pname = proj ? ((proj[document.documentElement.lang] || proj.ar || {}).t || designId) : designId;
+      designField.value = pname + " \u00b7 " + designId;
+      if (designRow) designRow.hidden = false;
+    }
+
+    var pack = params.get("pack");
     var sel = $("#packSelect");
     if (pack && sel) { sel.value = pack; if (!sel.value) sel.value = ""; }
 

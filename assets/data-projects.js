@@ -15,7 +15,7 @@ const PROJECTS = [
 const PRICES = [
   { name: "بوست سوشيال ميديا", name_en: "Social media post", price: 250, unit: "للتصميم", unit_en: "per design",
     features: ["تصميم واحد", "مقاس مناسب للمنصة"], features_en: ["One design", "Sized for the platform"],
-    pack: { name: "باقة 12 بوست", name_en: "12-post pack", price: 1200, unit: "للباقة", unit_en: "per pack",
+    pack: { name: "باقة 12 بوست", name_en: "12-post pack", price: 1400, unit: "للباقة", unit_en: "per pack",
       per: "حوالي 100 جنيه للبوست", per_en: "About 100 EGP per post",
       tags: [], tags_en: [],
       features: ["12 بوست بستايل متناسق", "تسليم على دفعات"], features_en: ["12 posts in a consistent style", "Delivery in batches"] } },
