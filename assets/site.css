@@ -441,7 +441,8 @@ dialog .btn{margin-top:1rem}
 .se-copy p{color:var(--ink2);max-width:46ch}
 .se-copy .btn{justify-self:start;margin-top:.5rem}
 .se-media{display:block;border-radius:calc(var(--r) - 4px);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.se-media img{width:100%;height:auto;object-fit:cover;display:block;aspect-ratio:16/9}
+.se-media img,.se-media video{width:100%;height:auto;object-fit:cover;display:block;aspect-ratio:16/9}
+.se-video{aspect-ratio:1440/900;background:var(--mat)}
 @media (min-width:820px){
   .studio-entry{grid-template-columns:1fr 1.1fr;align-items:center;gap:2.2rem}
 }
