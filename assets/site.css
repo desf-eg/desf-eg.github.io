@@ -517,7 +517,7 @@ dialog .btn{margin-top:1rem}
 /* ---------- hadith: desktop composition ---------- */
 @media (min-width:900px){
   #about .sec-hd,#about .about{max-width:72ch;margin-inline:auto}
-  .hadith{max-width:31rem;margin:3.6rem auto 0}
+  .hadith{max-width:31rem;margin:3.6rem auto 0;padding-bottom:1.6rem}
   .hadith::before{width:56px;margin-bottom:2rem}
   .hadith-t{font-size:clamp(1.26rem,1.02rem + .5vw,1.5rem);line-height:2.1;margin-bottom:1.05rem}
   .hadith-s{font-size:.76rem}
