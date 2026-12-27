@@ -424,23 +424,23 @@ var B = window.SITE_BASE;
     io.observe(v);
   }
 
-  /* small, quiet visit counter in the footer: one number, nothing else */
+  /* the visit counter: the old site stopped at 753, so this one carries on from there */
+  var VISIT_BASE = 753;
   function initVisits() {
     var note = $(".ft-note");
     if (!note || $(".ft-visits")) return;
-    var wrap = document.createElement("span");
-    wrap.className = "ft-visits";
-    wrap.hidden = true;
-    wrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-5.2 0-9.3 4.6-9.3 7s4.1 7 9.3 7 9.3-4.6 9.3-7-4.1-7-9.3-7Zm0 11.9a4.9 4.9 0 1 1 0-9.8 4.9 4.9 0 0 1 0 9.8Zm0-2.4a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><b class="num" id="visits"></b>';
-    note.appendChild(wrap);
-    wrap.setAttribute("aria-label", T().visitsLabel);
+    var line = document.createElement("p");
+    line.className = "ft-visits";
+    line.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-5.2 0-9.3 4.6-9.3 7s4.1 7 9.3 7 9.3-4.6 9.3-7-4.1-7-9.3-7Zm0 11.9a4.9 4.9 0 1 1 0-9.8 4.9 4.9 0 0 1 0 9.8Zm0-2.4a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>' +
+      '<b class="num" id="visits"></b><span class="ft-visits-l" data-t="visitsLabel"></span>';
+    line.querySelector(".num").textContent = num(VISIT_BASE);
+    note.parentNode.insertBefore(line, note);
     fetch("https://abacus.jasoncameron.dev/hit/saifdesigns-so00ofa/portfolio-visits-v4", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var el = $("#visits");
         if (!el || !j || (j.value == null)) return;
-        el.textContent = num(j.value);
-        wrap.hidden = false;
+        el.textContent = num(Number(j.value) + VISIT_BASE);
       })
       .catch(function () {});
   }

@@ -105,10 +105,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero-lead{color:var(--ink2);font-size:clamp(1rem,2.6vw,1.1rem);margin-top:1rem;max-width:44ch}
 .hero-lead--short{display:none}
 .hero-act{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
-.hero-note{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:1.6rem;font-size:.85rem;color:var(--ink3)}
-.hero-note span{display:inline-flex;align-items:center;gap:.4rem}
-.hero-note span+span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--line);margin-inline-end:.5rem}
-.hero-note b{color:var(--ink);font-weight:700}
 .hero-media{position:relative;max-width:520px;width:100%;margin-inline:auto}
 .deck{position:relative;aspect-ratio:1/1;touch-action:pan-y;--dx:64%}
 [dir="rtl"] .deck{--dx:-64%}
@@ -143,12 +139,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .hero h1{order:1;margin-top:0}
   .hero .hero-lead--long{display:none}
   .hero .hero-lead--short{order:2;display:block;margin-top:.55rem;font-size:1rem;max-width:32ch}
-  .hero-act{order:3;margin-top:.9rem}
+  .hero-act{order:3;margin-top:.9rem;justify-content:center}
   .hero-act .btn--ghost{display:none}
   .hero-media{order:4;margin-top:.1rem}
   .hero .pill{order:5;justify-self:start;margin-top:.5rem}
-  .hero-note{order:6;margin-top:0;font-size:.95rem;color:var(--ink2);flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-  .hero-note span:first-child{display:none}
 }
 
 /* ---------- sections ---------- */
@@ -245,6 +239,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .form-msg.bad{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .form-msg a{color:var(--brand);text-decoration:underline}
 .contact-side{display:grid;gap:.6rem;align-content:start}
+/* the four ways to reach him: one quiet row, icons only */
+.channels{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.1rem .5rem}
+.chan{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);transition:color .22s var(--ease),border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}
+.chan svg{width:19px;height:19px;display:block}
+.chan:hover,.chan:focus-visible{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 38%,var(--line));transform:translateY(-2px);box-shadow:0 6px 14px -10px rgba(109,59,245,.6)}
+.chan:active{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.chan,.chan:hover,.chan:focus-visible,.chan:active{transition:color .2s,border-color .2s;transform:none;box-shadow:none}}
+.ft-contact .channels{margin-block:.2rem 0}
+.ft-contact .chan{width:38px;height:38px;border-radius:11px}
+.ft-contact .chan svg{width:17px;height:17px}
 .contact-side .row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.95rem}
 .contact-side .row .k{color:var(--ink3);font-size:.82rem}
 .contact-side a:hover{color:var(--brand)}
@@ -278,9 +282,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ft-legal{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:1rem;font-size:.84rem}
 .ft-legal button:hover,.ft-legal a:hover{color:var(--brand)}
 .ft-note{margin-top:1rem;font-size:.8rem;opacity:.8}
-.ft-visits{display:inline-flex;align-items:center;gap:.32rem;margin-inline-start:.6rem;color:var(--ink3);vertical-align:-2px}
-.ft-visits svg{width:13px;height:13px;fill:currentColor;opacity:.9;flex:none}
-.ft-visits b{font-weight:500;font-size:.82rem}
+.ft-visits{display:flex;align-items:center;gap:.45rem;margin-top:1.1rem;color:var(--ink2);font-size:.95rem}
+.ft-visits svg{width:16px;height:16px;fill:currentColor;opacity:.9;flex:none}
+.ft-visits b{font-weight:600;font-size:1rem;color:var(--ink)}
+.ft-visits .ft-visits-l{color:var(--ink3);font-size:.88rem}
 dialog{margin:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;width:min(560px,92vw);max-height:86vh;overflow:auto}
 dialog::backdrop{background:rgba(10,9,8,.55)}
 dialog h3{font-family:var(--display);font-size:1.2rem;margin-bottom:.6rem}
