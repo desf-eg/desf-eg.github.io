@@ -54,8 +54,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);transition:background .2s,color .2s,border-color .2s}
 .icon-btn:hover{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
 .lang-btn{width:auto;padding-inline:.7rem;font-size:.8rem;font-weight:600;letter-spacing:.04em}
-.hd .hd-cta{display:none}
-@media (min-width:900px){.hd .hd-cta{display:inline-flex}}
 .menu-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .bars{position:relative;width:18px;height:12px;display:block}
 .bars i{position:absolute;inset-inline-start:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease),top .35s var(--ease),width .25s,opacity .2s}
@@ -153,6 +151,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sec-more{color:var(--brand);font-size:.92rem;display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
 .sec-more:hover{text-decoration:underline}
 
+/* the CTA that closes the work section */
+.work-cta{display:flex;justify-content:center;margin:2.8rem 0 .2rem}
+.btn--xl{font-size:1.05rem;padding:1.05rem 2.6rem;min-height:3.5rem;border-radius:16px;letter-spacing:.01em}
+@media (max-width:560px){.work-cta{margin:2.1rem 0 0}.btn--xl{width:100%;max-width:23rem;padding:1rem 1.6rem}}
+
 /* work grid */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
 @media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
@@ -243,11 +246,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ft-contact .channels{margin-block:.2rem 0}
 .ft-contact .chan{width:38px;height:38px;border-radius:11px}
 .ft-contact .chan svg{width:17px;height:17px}
-.contact-side .row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.95rem}
-.contact-side .row .k{color:var(--ink3);font-size:.82rem}
-.contact-side a:hover{color:var(--brand)}
-.copy-btn{font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:.28rem .6rem;color:var(--ink2)}
-.copy-btn:hover{border-color:var(--brand);color:var(--brand)}
 .copy-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:.92rem}
 .copy-link svg{flex:none;opacity:.8}
 .copy-link.is-done{border-color:var(--brand);color:var(--brand)}
@@ -502,27 +500,50 @@ dialog .btn{margin-top:1rem}
 @media (min-width:720px){.order-result p{max-width:52ch}}
 @media (max-width:560px){.order-result{padding:1.1rem 1.05rem 1.25rem}.ok-links a{padding:.5rem .7rem;font-size:.86rem}}
 
-/* ---------- hadith in the about section ---------- */
-.hadith{margin:2.4rem auto 0;max-width:56ch;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ---------- floating cluster: chat + back to top ---------- */
+.fab{position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:45;display:grid;gap:.55rem;justify-items:center}
+.fab-btn{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);box-shadow:0 12px 26px -18px rgba(0,0,0,.75);transition:color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.fab-btn svg{width:20px;height:20px;display:block}
+.fab-btn:hover,.fab-btn:focus-visible{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 42%,var(--line));transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(109,59,245,.7)}
+.fab-btn:active{transform:translateY(0) scale(.93)}
+#fabTop{opacity:0;visibility:hidden;translate:0 10px;scale:.94;transition:opacity .28s var(--ease),visibility .28s var(--ease),translate .28s var(--ease),scale .28s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.fab.is-scrolled #fabTop{opacity:1;visibility:visible;translate:0 0;scale:1}
+@media (prefers-reduced-motion:reduce){
+  #fabTop{transition:opacity .2s,visibility .2s}
+  .fab-btn:hover,.fab-btn:focus-visible,.fab-btn:active{transform:none}
+}
+@media (max-width:420px){.fab{inset-inline-start:.75rem;bottom:.75rem}.fab-btn{width:44px;height:44px;border-radius:13px}}
+
+/* ---------- hadith rotator in the contact section ---------- */
+.hadith{margin:1.9rem auto 0;max-width:34rem;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .hadith::before{content:"";display:block;width:44px;height:1px;margin:0 auto 1.5rem;background:var(--brand);opacity:.6}
 .hadith[hidden]{display:none}
-.hadith-t{margin:0 0 .9rem;padding:0;border:0;color:var(--ink);font-size:clamp(1.04rem,.98rem + .45vw,1.2rem);line-height:2.15;transition:opacity .4s ease}
+.hadith-t{margin:0 0 .85rem;padding:0;border:0;color:var(--ink);font-size:clamp(1.04rem,.98rem + .45vw,1.2rem);line-height:2.1}
 .hadith-s{margin:0;color:var(--ink3);font-size:.72rem;letter-spacing:.04em}
-.hadith-h{margin:1.1rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.3rem .8rem;color:var(--ink3);font-size:.74rem;line-height:1.7}
-.hadith-h span{max-width:34ch}
-.hadith-next{font:inherit;color:var(--ink3);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--line);line-height:1.6}
-.hadith-next:hover,.hadith-next:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
-.hadith.is-fading .hadith-t{opacity:0}
+.hadith-nav{display:flex;justify-content:center;align-items:center;gap:.7rem;margin:1.15rem 0 0}
+.hadith-nav button{font:inherit;font-size:.82rem;line-height:1.5;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.32rem .95rem;cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.hadith-nav button:hover,.hadith-nav button:focus-visible{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 42%,var(--line));transform:translateY(-2px);box-shadow:0 8px 16px -12px rgba(109,59,245,.75)}
+.hadith-nav button:active{transform:translateY(0) scale(.97);box-shadow:none}
+.hadith-h{margin:.85rem 0 0;color:var(--ink3);font-size:.72rem;line-height:1.7}
+.hadith-h span{display:inline-block;max-width:34ch}
+/* the swap: the outgoing quote leaves, the incoming one arrives */
+.hadith-t,.hadith-s{transition:opacity .21s ease,transform .21s ease}
+.hadith.is-out .hadith-t,.hadith.is-out .hadith-s{opacity:0;transform:translateY(-.45rem)}
+.hadith.is-in .hadith-t,.hadith.is-in .hadith-s{animation:hadith-in .44s cubic-bezier(.22,.7,.3,1) both}
+@keyframes hadith-in{from{opacity:0;transform:translateY(.55rem)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .hadith-t,.hadith-s{transition:none}
+  .hadith.is-in .hadith-t,.hadith.is-in .hadith-s{animation:none}
+  .hadith-nav button{transition:color .2s,border-color .2s;transform:none;box-shadow:none}
+}
 
-/* ---------- hadith: desktop composition ---------- */
+/* ---------- about: desktop composition ---------- */
 @media (min-width:900px){
   #about .sec-hd,#about .about{max-width:72ch;margin-inline:auto}
-  .hadith{max-width:31rem;margin:3.6rem auto 0;padding-bottom:1.6rem}
-  .hadith::before{width:56px;margin-bottom:2rem}
-  .hadith-t{font-size:clamp(1.26rem,1.02rem + .5vw,1.5rem);line-height:2.1;margin-bottom:1.05rem}
-  .hadith-s{font-size:.76rem}
-  .hadith-h{margin-top:1.2rem;font-size:.76rem}
   .about .prose p:last-of-type{margin-bottom:0}
+  .hadith{max-width:30rem;margin-top:2.4rem}
+  .hadith-t{font-size:clamp(1.12rem,1rem + .35vw,1.3rem);line-height:2.1}
+  .hadith-s{font-size:.74rem}
 }
 
 /* ---------- brand line in the about section ---------- */

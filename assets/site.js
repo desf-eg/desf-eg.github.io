@@ -136,13 +136,11 @@ var B = window.SITE_BASE;
     }
 
     var mail = SITE.email;
-    if ($("#mailLink")) { $("#mailLink").textContent = mail; $("#mailLink").href = "mailto:" + mail; }
-    if ($("#phoneLink")) { $("#phoneLink").textContent = SITE.phoneText; $("#phoneLink").href = "tel:+" + SITE.phone; }
-    if ($("#igLink")) { $("#igLink").textContent = "@so00ofa"; $("#igLink").href = SITE.instagram; }
-    if ($("#ttLink")) { $("#ttLink").textContent = "@so00ofa"; $("#ttLink").href = SITE.tiktok; }
     if ($("#ftMail")) { $("#ftMail").textContent = mail; $("#ftMail").href = "mailto:" + mail; }
     if ($("#ftPhone")) { $("#ftPhone").textContent = SITE.phoneText; $("#ftPhone").href = "tel:+" + SITE.phone; }
     if ($("#ftLogo")) $("#ftLogo").setAttribute("aria-label", t.logoPlay);
+    if ($("#fabChat")) $("#fabChat").setAttribute("aria-label", t.fabChat);
+    if ($("#fabTop")) $("#fabTop").setAttribute("aria-label", t.fabTop);
 
     reveal();
   }
@@ -308,11 +306,6 @@ var B = window.SITE_BASE;
       setTimeout(function () { mk.classList.remove("apart"); }, 540);
     });
 
-    var copy = $("#copyMail");
-    if (copy) copy.addEventListener("click", function () {
-      copyText(SITE.email).then(function (ok) { toast(ok ? T().copied : SITE.email); });
-    });
-
     /* copy this design's address (work page). Delegated: the button is rendered after boot. */
     document.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("#copyLink") : null;
@@ -427,26 +420,41 @@ var B = window.SITE_BASE;
 
   /* the visit counter: the old site stopped at 753, so this one carries on from there */
   var VISIT_BASE = 753;
-  /* hadith in the about section: 5s rotation, long press holds it, list loads on approach */
+  /* hadith rotator in the contact section: 5s rotation, long press holds it, prev/next, animated swap */
   var HADITH_MS = 5000;
   function initHadith() {
     var box = $("#hadith");
     if (!box) return;
-    var tEl = $("#hadithT"), sEl = $("#hadithS"), nextBtn = $("#hadithNext");
-    var items = null, i = 0, timer = null, holdTimer = null, holding = false, loaded = false;
+    var tEl = $("#hadithT"), sEl = $("#hadithS"), nextBtn = $("#hadithNext"), prevBtn = $("#hadithPrev");
+    var items = null, i = 0, timer = null, holdTimer = null, holding = false, loaded = false, swapTimer = null;
     var BOOKS = { ar: { bukhari: "\u0631\u0648\u0627\u0647 \u0627\u0644\u0628\u062e\u0627\u0631\u064a", muslim: "\u0631\u0648\u0627\u0647 \u0645\u0633\u0644\u0645" }, en: { bukhari: "Sahih al-Bukhari", muslim: "Sahih Muslim" } };
-    function paint() {
-      if (!items) return;
+    function render() {
       var it = items[i];
       tEl.textContent = it.t;
       sEl.textContent = (BOOKS[lang] && BOOKS[lang][it.b]) || "";
     }
-    function next() { if (!items) return; i = (i + 1) % items.length; paint(); }
+    function paint(animate) {
+      if (!items) return;
+      clearTimeout(swapTimer);
+      if (!animate || reduce) { box.classList.remove("is-out"); render(); return; }
+      box.classList.add("is-out");
+      swapTimer = setTimeout(function () {
+        render();
+        box.classList.remove("is-out");
+        box.classList.add("is-in");
+        swapTimer = setTimeout(function () { box.classList.remove("is-in"); }, 460);
+      }, 210);
+    }
+    function go(step) {
+      if (!items) return;
+      i = (i + step + items.length) % items.length;
+      paint(true);
+    }
     function stop() { clearTimeout(timer); timer = null; }
     function schedule() {
       if (reduce || holding || !items) return;
       stop();
-      timer = setTimeout(function () { next(); schedule(); }, HADITH_MS);
+      timer = setTimeout(function () { go(1); schedule(); }, HADITH_MS);
     }
     function startHold() {
       clearTimeout(holdTimer);
@@ -461,8 +469,9 @@ var B = window.SITE_BASE;
     box.addEventListener("pointercancel", endHold);
     box.addEventListener("pointerleave", endHold);
     box.addEventListener("contextmenu", function (e) { if (holding) e.preventDefault(); });
-    nextBtn.addEventListener("click", function () { next(); schedule(); });
-    window.DESF_HADITH = paint;
+    if (nextBtn) nextBtn.addEventListener("click", function (e) { e.preventDefault(); go(1); schedule(); });
+    if (prevBtn) prevBtn.addEventListener("click", function (e) { e.preventDefault(); go(-1); schedule(); });
+    window.DESF_HADITH = function () { paint(false); };
     function load() {
       if (loaded) return;
       loaded = true;
@@ -472,7 +481,7 @@ var B = window.SITE_BASE;
           if (!data || !data.items || !data.items.length) return;
           items = data.items;
           i = Math.floor(Math.random() * items.length);
-          paint();
+          paint(false);
           box.hidden = false;
           schedule();
         })
@@ -483,6 +492,25 @@ var B = window.SITE_BASE;
       entries.forEach(function (e) { if (e.isIntersecting) { load(); io.disconnect(); } });
     }, { rootMargin: "400px 0px" });
     io.observe(box.parentNode || box);
+  }
+
+  /* floating cluster: chat jumps to the contact section, arrow returns to the top */
+  function initFabs() {
+    var wrap = $("#fab"), top = $("#fabTop"), chat = $("#fabChat");
+    if (!wrap) return;
+    function sync() { wrap.classList.toggle("is-scrolled", (window.scrollY || document.documentElement.scrollTop || 0) > 420); }
+    addEventListener("scroll", sync, { passive: true });
+    sync();
+    if (top) top.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    if (chat) chat.addEventListener("click", function (e) {
+      var target = $("#contact");
+      if (!target) return;
+      e.preventDefault();
+      var y = target.getBoundingClientRect().top + (window.scrollY || 0) - 8;
+      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    });
   }
 
   function initVisits() {
@@ -521,6 +549,7 @@ var B = window.SITE_BASE;
     initStudioVideo();
     initHadith();
     initVisits();
+    initFabs();
     splash();
     reveal();
   });
