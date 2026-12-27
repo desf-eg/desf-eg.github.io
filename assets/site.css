@@ -514,6 +514,17 @@ dialog .btn{margin-top:1rem}
 .hadith-next:hover,.hadith-next:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
 .hadith.is-fading .hadith-t{opacity:0}
 
+/* ---------- hadith: desktop composition ---------- */
+@media (min-width:900px){
+  #about .sec-hd,#about .about{max-width:72ch;margin-inline:auto}
+  .hadith{max-width:31rem;margin:3.6rem auto 0}
+  .hadith::before{width:56px;margin-bottom:2rem}
+  .hadith-t{font-size:clamp(1.26rem,1.02rem + .5vw,1.5rem);line-height:2.1;margin-bottom:1.05rem}
+  .hadith-s{font-size:.76rem}
+  .hadith-h{margin-top:1.2rem;font-size:.76rem}
+  .about .prose p:last-of-type{margin-bottom:0}
+}
+
 /* ---------- brand line in the about section ---------- */
 .about-name{text-align:start;margin-top:1.1rem;font-size:.86rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3)}
 .about-name b{color:var(--brand);font-weight:600;letter-spacing:.16em}
