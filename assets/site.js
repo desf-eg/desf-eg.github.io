@@ -439,8 +439,7 @@ var B = window.SITE_BASE;
       if (!items) return;
       var it = items[i];
       tEl.textContent = it.t;
-      var b = (BOOKS[lang] && BOOKS[lang][it.b]) || "";
-      sEl.textContent = lang === "ar" ? b + " " + it.n : b + ", no. " + it.n;
+      sEl.textContent = (BOOKS[lang] && BOOKS[lang][it.b]) || "";
     }
     function next() { if (!items) return; i = (i + 1) % items.length; paint(); }
     function stop() { clearTimeout(timer); timer = null; }
