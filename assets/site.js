@@ -69,6 +69,7 @@ var B = window.SITE_BASE;
     $$("[data-th]").forEach(function (el) { var k = el.getAttribute("data-th"); if (t[k] != null) el.innerHTML = t[k]; });
     var lb = $("#langBtn"); if (lb) { lb.textContent = lang === "ar" ? "EN" : "ع"; lb.setAttribute("aria-label", t.lang); }
     var vs = $(".ft-visits"); if (vs) vs.setAttribute("aria-label", t.visitsLabel);
+    if (window.DESF_HADITH) window.DESF_HADITH();
     var mb = $("#menuBtn"); if (mb) mb.setAttribute("aria-label", t.menu);
     var tb = $("#themeBtn"); if (tb) tb.setAttribute("aria-label", t.theme);
     if (page === "home") {
@@ -426,6 +427,65 @@ var B = window.SITE_BASE;
 
   /* the visit counter: the old site stopped at 753, so this one carries on from there */
   var VISIT_BASE = 753;
+  /* hadith in the about section: 5s rotation, long press holds it, list loads on approach */
+  var HADITH_MS = 5000;
+  function initHadith() {
+    var box = $("#hadith");
+    if (!box) return;
+    var tEl = $("#hadithT"), sEl = $("#hadithS"), nextBtn = $("#hadithNext");
+    var items = null, i = 0, timer = null, holdTimer = null, holding = false, loaded = false;
+    var BOOKS = { ar: { bukhari: "\u0631\u0648\u0627\u0647 \u0627\u0644\u0628\u062e\u0627\u0631\u064a", muslim: "\u0631\u0648\u0627\u0647 \u0645\u0633\u0644\u0645" }, en: { bukhari: "Sahih al-Bukhari", muslim: "Sahih Muslim" } };
+    function paint() {
+      if (!items) return;
+      var it = items[i];
+      tEl.textContent = it.t;
+      var b = (BOOKS[lang] && BOOKS[lang][it.b]) || "";
+      sEl.textContent = lang === "ar" ? b + " " + it.n : b + ", no. " + it.n;
+    }
+    function next() { if (!items) return; i = (i + 1) % items.length; paint(); }
+    function stop() { clearTimeout(timer); timer = null; }
+    function schedule() {
+      if (reduce || holding || !items) return;
+      stop();
+      timer = setTimeout(function () { next(); schedule(); }, HADITH_MS);
+    }
+    function startHold() {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () { holding = true; stop(); }, 320);
+    }
+    function endHold() {
+      clearTimeout(holdTimer);
+      if (holding) { holding = false; schedule(); }
+    }
+    box.addEventListener("pointerdown", startHold);
+    box.addEventListener("pointerup", endHold);
+    box.addEventListener("pointercancel", endHold);
+    box.addEventListener("pointerleave", endHold);
+    box.addEventListener("contextmenu", function (e) { if (holding) e.preventDefault(); });
+    nextBtn.addEventListener("click", function () { next(); schedule(); });
+    window.DESF_HADITH = paint;
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      fetch("assets/hadith.json", { cache: "force-cache" })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || !data.items || !data.items.length) return;
+          items = data.items;
+          i = Math.floor(Math.random() * items.length);
+          paint();
+          box.hidden = false;
+          schedule();
+        })
+        .catch(function () {});
+    }
+    if (!("IntersectionObserver" in window)) { load(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { load(); io.disconnect(); } });
+    }, { rootMargin: "400px 0px" });
+    io.observe(box.parentNode || box);
+  }
+
   function initVisits() {
     var note = $(".ft-note");
     if (!note || $(".ft-visits")) return;
@@ -460,6 +520,7 @@ var B = window.SITE_BASE;
     initChrome();
     applyLang();
     initStudioVideo();
+    initHadith();
     initVisits();
     splash();
     reveal();

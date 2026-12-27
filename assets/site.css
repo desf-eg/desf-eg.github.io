@@ -508,6 +508,17 @@ dialog .btn{margin-top:1rem}
 @media (min-width:720px){.order-result p{max-width:52ch}}
 @media (max-width:560px){.order-result{padding:1.1rem 1.05rem 1.25rem}.ok-links a{padding:.5rem .7rem;font-size:.86rem}}
 
+/* ---------- hadith in the about section ---------- */
+.hadith{margin:1.6rem 0 0;max-width:60ch;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hadith[hidden]{display:none}
+.hadith-t{margin:0 0 .55rem;padding:0;border:0;color:var(--ink2);font-size:1rem;line-height:2.05;transition:opacity .4s ease}
+.hadith-s{margin:0;color:var(--ink3);font-size:.76rem;letter-spacing:.03em}
+.hadith-h{margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;color:var(--ink3);font-size:.74rem;line-height:1.7}
+.hadith-h span{max-width:34ch}
+.hadith-next{font:inherit;color:var(--ink3);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--line);line-height:1.6}
+.hadith-next:hover,.hadith-next:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
+.hadith.is-fading .hadith-t{opacity:0}
+
 /* ---------- brand line in the about section ---------- */
 .about-name{text-align:start;margin-top:1.1rem;font-size:.86rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3)}
 .about-name b{color:var(--brand);font-weight:600;letter-spacing:.16em}
