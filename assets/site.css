@@ -591,9 +591,14 @@ dialog .btn{margin-top:1rem}
 @media (min-width:900px){
   #about .sec-hd,#about .about{max-width:72ch;margin-inline:auto}
   .about .prose p:last-of-type{margin-bottom:0}
+  .contact .hadith{grid-column:1/-1;max-width:34rem;margin:3rem auto 0;padding-top:2.6rem}
   .hadith{max-width:30rem;margin-top:2.4rem}
   .hadith-t{font-size:clamp(1.12rem,1rem + .35vw,1.3rem);line-height:2.1}
+  .contact .hadith-t{font-size:clamp(1.2rem,1.02rem + .5vw,1.42rem);line-height:2.1;margin-bottom:1.05rem}
   .hadith-s{font-size:.74rem}
+  .contact .hadith-s{font-size:.76rem}
+  .contact .hadith-nav{margin-top:1.25rem}
+  .contact .hadith-h{margin-top:.9rem;font-size:.75rem}
 }
 
 /* ---------- brand line in the about section ---------- */
