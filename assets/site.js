@@ -163,9 +163,12 @@ var B = window.SITE_BASE;
     $("#calcCountOut").textContent = num(d.k);
     $("#calcUnit").textContent = d.tier === 1 ? t.calcPost : t.calcPack + " " + num(d.tier) + " " + t.calcPosts;
     $("#calcTotal").textContent = num(d.total);
-    $("#calcMath").textContent = d.tier === 1
-      ? num(single) + " " + t.egp
-      : num(single) + " × " + num(d.k) + " = " + num(d.singles) + " " + t.egp;
+    var mth = $("#calcMath");
+    if (d.tier === 1) { mth.hidden = true; mth.textContent = ""; }
+    else {
+      mth.hidden = false;
+      mth.textContent = lang === "ar" ? "أقرب باقة لطلبك" : "The nearest pack to your request";
+    }
     var pk = $("#calcPack");
     if (d.tier === 1) { pk.hidden = true; pk.innerHTML = ""; }
     else {
