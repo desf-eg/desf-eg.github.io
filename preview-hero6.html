@@ -41,14 +41,14 @@
 .deck .dcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
 .dcard:hover img{transform:scale(1.02)}
 .dcard .glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(115% 72% at 50% 112%,var(--tint) 0%,transparent 62%);opacity:.62;mix-blend-mode:screen}
-.dcard .veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(5,5,8,.92) 0%,rgba(5,5,8,.72) 13%,rgba(5,5,8,.3) 30%,rgba(5,5,8,.06) 46%,transparent 56%)}
-.dcard .cap{position:absolute;z-index:2;inset-inline:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:1.1rem 1.15rem}
+.dcard .veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(5,5,8,.86) 0%,rgba(5,5,8,.6) 11%,rgba(5,5,8,.18) 22%,rgba(5,5,8,.04) 30%,transparent 38%)}
+.dcard .cap{position:absolute;z-index:2;inset-inline:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;padding:.9rem 1rem}
 .dcard .cap-t{min-width:0;display:block}
 [dir="rtl"] .deck .cap-k{direction:ltr;unicode-bidi:isolate;text-align:right}
 .dcard .cap-k{display:block;font-size:.66rem;letter-spacing:.16em;color:rgba(255,255,255,.66);margin-bottom:.34rem;font-variant-numeric:tabular-nums}
-.dcard .cap-h{display:block;font-size:1.03rem;font-weight:700;color:#fff;line-height:1.4;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.dcard .cap-h{display:block;font-size:.97rem;font-weight:700;color:#fff;line-height:1.4;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .dcard .cap-s{display:block;font-size:.8rem;color:rgba(255,255,255,.74);margin-top:.3rem;line-height:1.5}
-.dcard .plus{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#0d0d10;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .25s ease,background .25s ease}
+.dcard .plus{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#0d0d10;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .25s ease,background .25s ease}
 .dcard:hover .plus{transform:scale(1.07);background:#fff}
 .dcard .plus svg{width:19px;height:19px}
 .deck-bar{gap:.9rem}
@@ -118,7 +118,7 @@
   background:color-mix(in srgb,var(--brand) 12%,transparent);
   border:0;border-radius:999px;padding:.3rem .7rem;
 }
-#prices .pcard ul{flex:1;margin-block:.55rem .9rem;display:grid;gap:.5rem}
+#prices .pcard ul{flex:0 0 auto;margin-block:.5rem .8rem;display:grid;gap:.48rem}
 #prices .pcard li{
   border-top:0;padding:0;padding-inline-start:1.45rem;font-size:.88rem;
   color:var(--ink2);line-height:1.5;
@@ -130,7 +130,7 @@
   font-size:9px;font-weight:700;line-height:1;
   position:absolute;inset-inline-start:0;top:.35em;
 }
-#prices .pcard .btn{width:100%;border-radius:999px;padding:.9rem 1rem;font-size:.9rem;
+#prices .pcard .btn{width:100%;margin-top:auto;border-radius:999px;padding:.9rem 1rem;font-size:.9rem;
   background:var(--ink);color:var(--surface);border-color:var(--ink);box-shadow:none;font-weight:700}
 #prices .pcard.is-hot .btn,#prices .pcard.is-feat .btn{
   background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
