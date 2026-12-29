@@ -67,11 +67,11 @@
     function newRef() {
       var out = "DESF-", i, a;
       if (window.crypto && crypto.getRandomValues) {
-        a = new Uint8Array(4);
+        a = new Uint8Array(8);
         crypto.getRandomValues(a);
-        for (i = 0; i < 4; i++) out += REF_CHARS.charAt(a[i] % REF_CHARS.length);
+        for (i = 0; i < 8; i++) out += REF_CHARS.charAt(a[i] % REF_CHARS.length);
       } else {
-        for (i = 0; i < 4; i++) out += REF_CHARS.charAt(Math.floor(Math.random() * REF_CHARS.length));
+        for (i = 0; i < 8; i++) out += REF_CHARS.charAt(Math.floor(Math.random() * REF_CHARS.length));
       }
       return out;
     }
@@ -167,6 +167,24 @@
       if (view) view.hidden = true;
       jump(result, "center");
     }
+    var payBox = $("#payBox"), payDue = $("#payDue"), payStatusLink = $("#payStatusLink");
+    /* the card shows what is due up front: half the price of the pack he picked.
+       A custom request has no price yet, so it says the figure comes in the reply. */
+    function fillPay(ref) {
+      if (!payBox) return;
+      var id = val("pack"), price = 0, i, plans = (typeof SITE !== "undefined" && SITE.plans) || [];
+      for (i = 0; i < plans.length; i++) {
+        if (plans[i].id === id) price = typeof window.DESF_PLAN_PRICE === "function" ? window.DESF_PLAN_PRICE(plans[i]) : plans[i].price;
+      }
+      var en = document.documentElement.lang === "en";
+      var PSX = (window.PAGE_STRINGS && window.PAGE_STRINGS[document.documentElement.lang]) || {};
+      if (payDue) {
+        if (price > 0) payDue.textContent = Math.round(price / 2).toLocaleString("en-US") + (en ? " EGP" : " \u062c.\u0645");
+        else payDue.textContent = PSX.payQuote || "";
+      }
+      if (payStatusLink) payStatusLink.href = (window.SITE_BASE || "") + "status/?code=" + encodeURIComponent(ref);
+      payBox.hidden = false;
+    }
     function showForm() {
       waOrderHref = "";
       waShortHref = "";
@@ -217,6 +235,7 @@
       if (subjectField) subjectField.value = subject;
       if (refOkVal) refOkVal.textContent = ref;
       if (refUnkVal) refUnkVal.textContent = ref;
+      fillPay(ref);
       waOrderHref = waHref(waMessage(ref, pageStrings()));
       waShortHref = waHref(waShort(ref, pageStrings()));
 

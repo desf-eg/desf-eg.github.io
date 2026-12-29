@@ -118,6 +118,7 @@ var B = window.SITE_BASE;
   var OFFER_PRICE = 1300;
   function offerLive() { return Date.now() <= OFFER_END; }
   function planPrice(p) { return (p.id === "pack12" && offerLive()) ? OFFER_PRICE : p.price; }
+  window.DESF_PLAN_PRICE = planPrice;   /* pages.js uses it for the 50% on the order card */
 
   /* ---------- price calculator ---------- */
   var calcCount = 1;
