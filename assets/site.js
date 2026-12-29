@@ -113,6 +113,58 @@ var B = window.SITE_BASE;
       '<span class="wcard-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H7M17 7v10M17 7 7 17"/></svg></span></span></a>';
   }
 
+  /* ---------- price calculator ---------- */
+  var calcCount = 1;
+  var CALC_LADDER = [{ n: 1, p: 300 }, { n: 4, p: 900 }, { n: 8, p: 1200 }, { n: 12, p: 1400 }];
+  function calcTotals(k) {
+    var single = CALC_LADDER[0].p, tier = CALC_LADDER[CALC_LADDER.length - 1], i;
+    for (i = 0; i < CALC_LADDER.length; i++) { if (k <= CALC_LADDER[i].n) { tier = CALC_LADDER[i]; break; } }
+    var singles = single * k;
+    return { k: k, tier: tier.n, total: tier.p, singles: singles, save: Math.max(0, singles - tier.p) };
+  }
+  function renderCalc() {
+    var box = $("#calcBox"); if (!box) return;
+    var t = T();
+    box.innerHTML =
+      '<div class="calc-hd"><h3>' + esc(t.calcTitle) + "</h3><p>" + esc(t.calcSub) + "</p></div>" +
+      '<div class="calc-row">' +
+        '<div class="calc-ctl">' +
+          '<div class="calc-count"><b class="num" id="calcCountOut"></b><span id="calcUnit"></span></div>' +
+          '<input class="calc-range" id="calcRange" type="range" min="1" max="12" step="1" value="' + calcCount + '">' +
+          '<div class="calc-scale"><span>1</span><span>4</span><span>8</span><span>12</span></div>' +
+        "</div>" +
+        '<div class="calc-sum">' +
+          '<div class="calc-total"><b class="num" id="calcTotal"></b><span>' + esc(t.egp) + "</span></div>" +
+          '<p class="calc-math" id="calcMath"></p>' +
+          '<p class="calc-pack" id="calcPack"></p>' +
+          '<a class="btn btn--brand" id="calcCta" href="' + B + 'order.html?pack=post">' + esc(t.calcCta) + "</a>" +
+        "</div>" +
+      "</div>";
+    var r = $("#calcRange");
+    r.setAttribute("aria-label", t.calcTitle);
+    r.addEventListener("input", function () { calcCount = parseInt(r.value, 10) || 1; paintCalc(); });
+    paintCalc();
+  }
+  function paintCalc() {
+    var t = T();
+    if (!$("#calcBox")) return;
+    var d = calcTotals(calcCount), single = CALC_LADDER[0].p;
+    $("#calcCountOut").textContent = num(d.k);
+    $("#calcUnit").textContent = d.tier === 1 ? t.calcPost : t.calcPack + " " + num(d.tier) + " " + t.calcPosts;
+    $("#calcTotal").textContent = num(d.total);
+    $("#calcMath").textContent = d.tier === 1
+      ? num(single) + " " + t.egp
+      : num(single) + " × " + num(d.k) + " = " + num(d.singles) + " " + t.egp;
+    var pk = $("#calcPack");
+    if (d.tier === 1) { pk.hidden = true; pk.innerHTML = ""; }
+    else {
+      pk.hidden = false;
+      pk.innerHTML = t.calcPack + " " + num(d.tier) + " " + t.calcPosts + " — " + num(d.total) + " " + t.egp +
+        " · <b>" + num(Math.round(d.total / d.tier)) + " " + esc(t.egp) + " " + esc(t.perPost) + "</b>";
+    }
+    $("#calcCta").href = B + "order.html?pack=" + (d.tier === 1 ? "post" : "pack" + d.tier);
+  }
+
   /* ---------- home ---------- */
   function renderHome() {
     if (page !== "home") return;
@@ -129,12 +181,15 @@ var B = window.SITE_BASE;
           (p.tag ? '<span class="pcard-tag">' + esc(p.tag[lang]) + "</span>" : "") +
           "<h3>" + esc(name) + "</h3>" +
           '<p class="pcard-price">' + (p.from ? "<span>" + esc(t.from) + "</span> " : "") + '<b class="num">' + num(p.price) + "</b><span>" + esc(t.egp) + (unit ? " " + esc(unit) : "") + "</span></p>" +
+          (p.per ? '<span class="pcard-per">' + num(p.per) + " " + esc(t.egp) + " " + esc(t.perPost) + "</span>" : "") +
           (p.offer ? '<span class="pcard-offer">' + esc(p.offer[lang]) + "</span>" : "") +
           "<ul>" + p.list[lang].map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") + "</ul>" +
           '<a class="btn btn--brand btn--block" href="' + B + 'order.html?pack=' + encodeURIComponent(p.id) + '">' + esc(t.order) + "</a>" +
           '<span class="pcard-note">' + esc(p.note[lang]) + "</span></article>";
       }).join("");
     }
+
+    renderCalc();
 
     var steps = $("#stepsGrid");
     if (steps) {
