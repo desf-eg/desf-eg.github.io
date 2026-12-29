@@ -37,7 +37,7 @@
   .hero-copy{order:1}
 }
 @media (max-width:899px){
-  .hero-media{order:4;max-width:min(100%,calc((100svh - 430px) * .84))}
+  .hero-media{order:4;max-width:min(100%,calc((100svh - 468px) * .84))}
   .deck-bar{margin-top:.7rem}
 }
 
