@@ -33,13 +33,13 @@
 
 <style id="heroWorks">
 /* ---------- hero carousel IS the works: WHOOP-style cards ---------- */
-.deck-track{direction:ltr;align-items:stretch}
+.deck-track{direction:ltr;align-items:center}
 .deck-track,[dir="rtl"] .deck-track{transform:translate3d(var(--x,calc(var(--i) * -100%)),0,0)}
 .dcard{position:relative;display:block;overflow:hidden;border-radius:calc(var(--r) + 6px);background:var(--mat);isolation:isolate;box-shadow:0 24px 60px -28px color-mix(in srgb,var(--tint) 55%,transparent),0 0 0 1px rgba(255,255,255,.07)}
 .dcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
 .dcard:hover img{transform:scale(1.02)}
 .dcard .glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(115% 72% at 50% 112%,var(--tint) 0%,transparent 62%);opacity:.62;mix-blend-mode:screen}
-.dcard .veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(5,5,8,.9) 0%,rgba(5,5,8,.58) 22%,rgba(5,5,8,.12) 46%,transparent 64%)}
+.dcard .veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(5,5,8,.97) 0%,rgba(5,5,8,.9) 16%,rgba(5,5,8,.45) 36%,rgba(5,5,8,.08) 52%,transparent 62%)}
 .dcard .cap{position:absolute;z-index:2;inset-inline:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:1.1rem 1.15rem}
 .dcard .cap-t{min-width:0;display:block}
 .dcard .cap-k{display:block;font-size:.66rem;letter-spacing:.16em;color:rgba(255,255,255,.66);margin-bottom:.34rem;font-variant-numeric:tabular-nums}
@@ -254,8 +254,7 @@
     var kick = document.createElement("span"); kick.className = "cap-k";
     kick.textContent = pad(k + 1) + " / " + pad(n);
     var h = document.createElement("span"); h.className = "cap-h";
-    var sub = document.createElement("span"); sub.className = "cap-s";
-    tt.appendChild(kick); tt.appendChild(h); tt.appendChild(sub); cap.appendChild(tt);
+    tt.appendChild(kick); tt.appendChild(h); cap.appendChild(tt);
     var plus = document.createElement("span"); plus.className = "plus"; plus.setAttribute("aria-hidden", "true");
     plus.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
     cap.appendChild(plus); a.appendChild(cap);
@@ -274,9 +273,8 @@
     cards.forEach(function (c, k) {
       var p = P[k], d = p[lang()] || {};
       c.setAttribute("aria-label", d.t || p.id);
-      var h = c.querySelector(".cap-h"), s = c.querySelector(".cap-s");
+      var h = c.querySelector(".cap-h");
       if (h) h.textContent = d.t || p.id;
-      if (s) s.textContent = d.line || "";
     });
     deck.setAttribute("aria-label", L.workTitle || "DESF");
   }
