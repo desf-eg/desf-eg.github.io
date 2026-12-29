@@ -35,6 +35,8 @@
     if (k < 2) { img.fetchPriority = "high"; img.decoding = "async"; }
     else { img.loading = "lazy"; img.decoding = "async"; }
     a.appendChild(img);
+    function setAr(){ if(img.naturalWidth&&img.naturalHeight){ a.style.setProperty("--ar",(img.naturalWidth/img.naturalHeight).toFixed(4)); } }
+    if(img.complete&&img.naturalWidth) setAr(); else img.addEventListener("load", setAr);
     track.appendChild(a);
     cards.push(a);
 
@@ -125,3 +127,4 @@
   if (window.DESF_DECK_LABELS) window.DESF_DECK_LABELS.push(labels);
   else window.DESF_DECK_LABELS = [labels];
 })();
+
