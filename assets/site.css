@@ -777,3 +777,30 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opac
   .hero-media{animation:none}
 }
 
+/* ---------- price calculator ---------- */
+.calc{margin-top:1.4rem;padding:1.25rem 1.15rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);transition:border-color .3s var(--ease)}
+.calc-hd h3{margin:0;font-size:1.02rem;font-family:var(--display)}
+.calc-hd p{margin:.28rem 0 0;color:var(--ink3);font-size:.84rem;line-height:1.6}
+.calc-row{display:grid;gap:1.1rem;margin-top:1.05rem}
+.calc-count{display:flex;align-items:baseline;gap:.4rem}
+.calc-count b{font-family:var(--display);font-size:1.7rem;line-height:1}
+.calc-count span{color:var(--ink3);font-size:.86rem}
+.calc-range{display:block;width:100%;margin:.75rem 0 .4rem;accent-color:var(--brand);cursor:pointer}
+.calc-scale{display:flex;justify-content:space-between;color:var(--ink3);font-size:.74rem}
+.calc-sum{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.calc-total{display:flex;align-items:baseline;gap:.35rem}
+.calc-total b{font-family:var(--display);font-size:2rem;line-height:1}
+.calc-total span{color:var(--ink3);font-size:.84rem}
+.calc-math{margin:0;color:var(--ink3);font-size:.84rem;line-height:1.6}
+.calc-math s{opacity:.6}
+.calc-pack{margin:0;font-size:.84rem;line-height:1.6;color:var(--ink2)}
+.calc-pack b{color:var(--brand);font-weight:600}
+.calc-pack[hidden]{display:none}
+.pcard-per{font-size:.78rem;color:var(--ink3);margin-top:-.35rem}
+.calc .btn{width:100%;justify-content:center}
+.calc.is-pack{border-color:var(--brand)}
+.calc.is-pack .calc-total b{color:var(--brand)}
+@media (min-width:760px){
+  .calc{padding:1.4rem 1.35rem}
+  .calc-row{grid-template-columns:1.1fr .9fr;align-items:center;gap:1.8rem}
+}
