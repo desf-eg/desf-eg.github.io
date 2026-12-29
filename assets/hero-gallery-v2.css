@@ -10,6 +10,18 @@
 /* each card's frame takes the design's own aspect, so nothing is ever cropped */
 .dcard{flex:0 0 100%;display:block;aspect-ratio:var(--ar,.93);overflow:hidden;background:var(--mat);text-decoration:none;border-radius:calc(var(--r) + 4px);box-shadow:none}
 .dcard img{width:100%;height:100%;object-fit:cover;display:block}
+/* baseline frame per design, so the shape is right before its image loads */
+.dcard:nth-child(1){--ar:0.9343}
+.dcard:nth-child(2){--ar:0.937}
+.dcard:nth-child(3){--ar:0.9235}
+.dcard:nth-child(4){--ar:1}
+.dcard:nth-child(5){--ar:0.8333}
+.dcard:nth-child(6){--ar:0.9316}
+.dcard:nth-child(7){--ar:1}
+.dcard:nth-child(8){--ar:1}
+.dcard:nth-child(9){--ar:0.8976}
+.dcard:nth-child(10){--ar:1}
+
 .dcard[data-on="0"] img{opacity:.72;transition:opacity .4s ease}
 .dcard[data-on="1"] img{opacity:1;transition:opacity .4s ease}
 [data-theme="dark"] .dcard{box-shadow:0 0 0 1px rgba(255,255,255,.09),var(--shadow-hi)}
