@@ -576,7 +576,7 @@ var B = window.SITE_BASE;
     clearTimeout(tt); tt = setTimeout(function () { el.hidden = true; }, 2200);
   }
 
-  /* ---------- hero background video: dark theme only, one file per screen ---------- */
+  /* ---------- hero background video: one file per theme and per screen ---------- */
   function initHeroVideo() {
     var v = $("#heroBgVid");
     if (!v) return;
@@ -594,18 +594,19 @@ var B = window.SITE_BASE;
     }
     function apply() {
       var mobile = !!(mq && mq.matches);
-      v.setAttribute("poster", mobile ? v.getAttribute("data-poster-mob") : v.getAttribute("data-poster-desk"));
-      if (!dark() || still()) { v.classList.remove("is-on"); stop(); return; }
-      var want = mobile ? v.getAttribute("data-src-mob") : v.getAttribute("data-src-desk");
+      var d = dark();
+      v.setAttribute("poster", v.getAttribute(mobile ? (d ? "data-poster-mob" : "data-poster-light-mob") : (d ? "data-poster-desk" : "data-poster-light-desk")));
+      if (still()) { v.classList.remove("is-on"); stop(); return; }
+      var want = v.getAttribute(mobile ? (d ? "data-src-mob" : "data-src-light-mob") : (d ? "data-src-desk" : "data-src-light-desk"));
       if (cur !== want) { cur = want; v.src = want; try { v.load(); } catch (e) {} }
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     }
-    v.addEventListener("playing", function () { if (dark() && !still()) v.classList.add("is-on"); });
+    v.addEventListener("playing", function () { if (!still()) v.classList.add("is-on"); });
     v.addEventListener("error", function () { v.classList.remove("is-on"); });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) { try { v.pause(); } catch (e) {} return; }
-      if (cur && dark() && !still()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (cur && !still()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     });
     if (mq) { if (mq.addEventListener) mq.addEventListener("change", apply); else if (mq.addListener) mq.addListener(apply); }
     if (rmq) { if (rmq.addEventListener) rmq.addEventListener("change", apply); else if (rmq.addListener) rmq.addListener(apply); }
@@ -629,3 +630,4 @@ var B = window.SITE_BASE;
     reveal();
   });
 })();
+
