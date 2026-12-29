@@ -224,7 +224,7 @@
    Swipe right -> the next design comes in from the right. */
 (function () {
   "use strict";
-  var S = window.SITE || {}; var deck = document.getElementById("heroDeck");
+  var S = (typeof SITE !== "undefined") ? SITE : (window.SITE || {}); var deck = document.getElementById("heroDeck");
   if (!deck || !S.projects) return;
   var P = S.projects.slice(0, 10), n = P.length;
   var dots = document.getElementById("deckDots");
