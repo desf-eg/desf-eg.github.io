@@ -233,6 +233,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .form-msg.bad{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .form-msg a{color:var(--brand);text-decoration:underline}
 .contact-side{display:grid;gap:.6rem;align-content:start}
+.cphoto{position:relative;margin:0;display:grid;gap:1rem;justify-items:center}
+.cphoto picture{position:relative;display:block;width:100%;max-width:330px;isolation:isolate}
+.cphoto picture::before{content:"";position:absolute;inset:8% -6% -2%;z-index:-1;border-radius:50%;background:radial-gradient(58% 52% at 50% 56%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 72%);filter:blur(22px)}
+[data-theme="light"] .cphoto picture::before{background:radial-gradient(58% 52% at 50% 56%,color-mix(in srgb,var(--ink) 9%,transparent),transparent 72%)}
+.cphoto img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 84%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom,#000 84%,rgba(0,0,0,0) 100%)}
+@media (min-width:860px){.cphoto{grid-template-columns:1fr auto;align-items:center;justify-items:start;gap:1.2rem}.cphoto .channels{flex-direction:column;flex-wrap:nowrap;margin-block:0}}
+@media (max-width:520px){.cphoto picture{max-width:290px}}
 /* the four ways to reach him: one quiet row, icons only */
 .channels{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.1rem .5rem}
 .chan{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);transition:color .22s var(--ease),border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}
