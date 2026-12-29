@@ -113,12 +113,23 @@ var B = window.SITE_BASE;
       '<span class="wcard-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H7M17 7v10M17 7 7 17"/></svg></span></span></a>';
   }
 
+  /* ---------- pricing (year-end offer on the 12-post pack) ---------- */
+  var OFFER_END = Date.parse("2026-12-31T23:59:59+02:00");
+  var OFFER_PRICE = 1300;
+  function offerLive() { return Date.now() <= OFFER_END; }
+  function planPrice(p) { return (p.id === "pack12" && offerLive()) ? OFFER_PRICE : p.price; }
+
   /* ---------- price calculator ---------- */
   var calcCount = 1;
-  var CALC_LADDER = [{ n: 1, p: 300 }, { n: 4, p: 900 }, { n: 8, p: 1200 }, { n: 12, p: 1400 }];
+  function calcLadder() {
+    var p12 = null, i;
+    for (i = 0; i < SITE.plans.length; i++) { if (SITE.plans[i].id === "pack12") p12 = SITE.plans[i]; }
+    return [{ n: 1, p: 300 }, { n: 4, p: 900 }, { n: 8, p: 1200 }, { n: 12, p: p12 ? planPrice(p12) : 1400 }];
+  }
   function calcTotals(k) {
-    var single = CALC_LADDER[0].p, tier = CALC_LADDER[CALC_LADDER.length - 1], i;
-    for (i = 0; i < CALC_LADDER.length; i++) { if (k <= CALC_LADDER[i].n) { tier = CALC_LADDER[i]; break; } }
+    var L = calcLadder();
+    var single = L[0].p, tier = L[L.length - 1], i;
+    for (i = 0; i < L.length; i++) { if (k <= L[i].n) { tier = L[i]; break; } }
     var singles = single * k;
     return { k: k, tier: tier.n, total: tier.p, singles: singles, save: Math.max(0, singles - tier.p) };
   }
@@ -148,7 +159,7 @@ var B = window.SITE_BASE;
   function paintCalc() {
     var t = T();
     if (!$("#calcBox")) return;
-    var d = calcTotals(calcCount), single = CALC_LADDER[0].p;
+    var d = calcTotals(calcCount), single = calcLadder()[0].p;
     $("#calcCountOut").textContent = num(d.k);
     $("#calcUnit").textContent = d.tier === 1 ? t.calcPost : t.calcPack + " " + num(d.tier) + " " + t.calcPosts;
     $("#calcTotal").textContent = num(d.total);
@@ -163,6 +174,17 @@ var B = window.SITE_BASE;
         " · <b>" + num(Math.round(d.total / d.tier)) + " " + esc(t.egp) + " " + esc(t.perPost) + "</b>";
     }
     $("#calcCta").href = B + "order.html?pack=" + (d.tier === 1 ? "post" : "pack" + d.tier);
+  }
+
+  function syncPackOptions(t) {
+    var sel = $("#packSelect"); if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">' + esc(t.pick || "") + "</option>" +
+      SITE.plans.map(function (p) {
+        return '<option value="' + esc(p.id) + '">' + esc(p.name[lang]) + " — " + num(planPrice(p)) + " " + esc(t.egp) + "</option>";
+      }).join("") +
+      '<option value="not-sure">' + esc(t.notSure || "") + "</option>";
+    if (cur) sel.value = cur;
   }
 
   /* ---------- home ---------- */
@@ -180,9 +202,9 @@ var B = window.SITE_BASE;
         return '<article class="card pcard rv' + (p.feat ? " is-feat" : "") + (p.hot ? " is-hot" : "") + '" style="--i:' + (i % 3) + '">' +
           (p.tag ? '<span class="pcard-tag">' + esc(p.tag[lang]) + "</span>" : "") +
           "<h3>" + esc(name) + "</h3>" +
-          '<p class="pcard-price">' + (p.from ? "<span>" + esc(t.from) + "</span> " : "") + '<b class="num">' + num(p.price) + "</b><span>" + esc(t.egp) + (unit ? " " + esc(unit) : "") + "</span></p>" +
-          (p.per ? '<span class="pcard-per">' + num(p.per) + " " + esc(t.egp) + " " + esc(t.perPost) + "</span>" : "") +
-          (p.offer ? '<span class="pcard-offer">' + esc(p.offer[lang]) + "</span>" : "") +
+          '<p class="pcard-price">' + (p.from ? "<span>" + esc(t.from) + "</span> " : "") + '<b class="num">' + num(planPrice(p)) + "</b><span>" + esc(t.egp) + (unit ? " " + esc(unit) : "") + "</span></p>" +
+          (p.size ? '<span class="pcard-per">' + num(Math.round(planPrice(p) / p.size)) + " " + esc(t.egp) + " " + esc(t.perPost) + "</span>" : "") +
+          (p.offer && offerLive() ? '<span class="pcard-offer">' + esc(p.offer[lang]) + "</span>" : "") +
           "<ul>" + p.list[lang].map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") + "</ul>" +
           '<a class="btn btn--brand btn--block" href="' + B + 'order.html?pack=' + encodeURIComponent(p.id) + '">' + esc(t.order) + "</a>" +
           '<span class="pcard-note">' + esc(p.note[lang]) + "</span></article>";
@@ -190,6 +212,12 @@ var B = window.SITE_BASE;
     }
 
     renderCalc();
+
+    if (!offerLive()) {
+      var pl = $("#prices .price-line");
+      if (pl) pl.textContent = t.offerEnded;
+    }
+    syncPackOptions(t);
 
     var steps = $("#stepsGrid");
     if (steps) {
