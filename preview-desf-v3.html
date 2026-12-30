@@ -316,8 +316,9 @@ h1 span{overflow:hidden}
 /* gallery: whole cards inside the page gutters, three across, one on the phone */
 #work .room{--pv:3;--g:clamp(16px,3vw,40px)}
 #work .hall{--gut:max(16px,6vw);padding-inline:var(--gut);scroll-padding-inline:var(--gut);clip-path:inset(0 var(--gut))}
-#work #grid{width:max-content;min-width:100%;padding-inline:0;gap:var(--g)}
-#work #grid li{width:var(--cardw,calc((100% - (var(--pv) - 1) * var(--g)) / var(--pv)));flex:0 0 auto;scroll-snap-align:start}
+#work #grid{width:max-content;min-width:100%;padding-inline:0;gap:var(--g);justify-content:center}
+#work #grid li{width:var(--cardw,calc((100% - (var(--pv) - 1) * var(--g)) / var(--pv)));flex:0 0 auto;scroll-snap-align:start;transition:opacity .22s ease}
+#work #grid li.off{opacity:0;pointer-events:none}
 @media(max-width:700px){#work .room{--pv:1}}
 #work #grid li.sp{visibility:hidden;pointer-events:none}
 #work #grid::after{content:'';flex:0 0 auto;width:var(--tail,0px);height:0;visibility:hidden}
@@ -839,21 +840,17 @@ function spacers(){
     const cardW=Math.max(140,(contentW-(pv-1)*gap)/pv);
     track.style.setProperty('--cardw',cardW+'px');
     if(!li)return;
-    const step=(cardW+gap)*pv;
+    const step=cardW*pv+gap*(pv-1);
     const pages=Math.max(1,Math.ceil(n/pv));
     const content=n*cardW+(n-1)*gap;
-    let tail=Math.max(0,pages*step-content-gap);
-    track.style.setProperty('--tail',tail+'px');
-    const rtl=getComputedStyle(hall).direction==='rtl';
-    const keep=hall.scrollLeft;
-    hall.scrollTo({left:rtl?-1e6:1e6});
-    const maxScroll=Math.abs(hall.scrollLeft);
-    hall.scrollTo({left:keep});
-    const want=(pages-1)*step;
-    if(Math.abs(maxScroll-want)>1){
-      tail=Math.max(0,tail+(want-maxScroll));
-      track.style.setProperty('--tail',tail+'px');
+    const k=n-(pages-1)*pv;
+    let tail=0;
+    if(pages>1&&k>0&&k<pv){
+      const groupW=k*cardW+(k-1)*gap;
+      const groupL=(pages-1)*pv*step;
+      tail=Math.max(0,groupL-(contentW-groupW)/2-(content-contentW));
     }
+    track.style.setProperty('--tail',tail+'px');
   }catch(e){window.__SPERR=String(e)}
 }
 function measure(){pieces.forEach(p=>{p.style.setProperty('--d',0);p.style.setProperty('--s',0)})}
@@ -862,27 +859,42 @@ function pageCount(){return Math.max(1,Math.ceil(pieces.length/perView()))}
 function pageStep(){
   const p=perView(),li=pieces[0];if(!li)return 1;
   const gap=parseFloat(getComputedStyle(track).gap)||0;
-  return (li.getBoundingClientRect().width+gap)*p;
+  const cw=parseFloat(getComputedStyle(track).getPropertyValue('--cardw'))||li.getBoundingClientRect().width;
+  return cw*p+gap*(p-1);
+}
+function pagePositions(){
+  const np=pageCount(),st=pageStep();
+  const mx=Math.max(0,row.scrollWidth-row.clientWidth),out=[];
+  for(let i=0;i<np;i++){const v=Math.min(i*st,mx);if(!out.length||Math.abs(out[out.length-1]-v)>1)out.push(v)}
+  return out.length?out:[0];
+}
+function goPage(i){
+  const pos=pagePositions();i=Math.max(0,Math.min(pos.length-1,i));
+  const rtl=getComputedStyle(row).direction==='rtl';
+  row.scrollTo({left:rtl?-pos[i]:pos[i],behavior:calmMotion?'auto':'smooth'});
 }
 let page=0;
 function updateWalk(){
   const n=pieces.length,p=perView(),np=pageCount();
   const nf=v=>new Intl.NumberFormat(T('ar-EG','en'),{useGrouping:false}).format(v);
   if(!n){const w=$('#where');if(w)w.textContent='٠ / ٠';return}
-  const step=pageStep();
-  page=Math.max(0,Math.min(np-1,Math.round(Math.abs(row.scrollLeft)/step)));
-  at=page*p;
-  const label=nf(page+1)+' / '+nf(np);
+  const pos=pagePositions(),cur=Math.abs(row.scrollLeft);
+  let best=0,bd=Infinity;
+  for(let k=0;k<pos.length;k++){const d=Math.abs(pos[k]-cur);if(d<bd){bd=d;best=k}}
+  page=best;at=page*p;
+  const k0=pieces.length-(pos.length-1)*p,lean=pos.length>1&&page===pos.length-1&&k0<p;
+  pieces.forEach((el,i)=>el.classList.toggle('off',lean&&i<(pos.length-1)*p));
+  const label=nf(page+1)+' / '+nf(pos.length);
   if($('#where').textContent!==label)$('#where').textContent=label;
-  $('#prev').disabled=page===0;$('#next').disabled=page===np-1;
+  $('#prev').disabled=page===0;$('#next').disabled=page===pos.length-1;
 }
 function go(k){
   const i=Math.max(0,Math.min(pieces.length-1,k)),li=pieces[i];if(!li)return;
   li.scrollIntoView({block:'nearest',inline:'start',behavior:calmMotion?'auto':'smooth'});
 }
 function walk(){updateWalk()}
-$('#prev').onclick=()=>go((page-1)*perView());
-$('#next').onclick=()=>go((page+1)*perView());
+$('#prev').onclick=()=>goPage(page-1);
+$('#next').onclick=()=>goPage(page+1);
 row.addEventListener('scroll',()=>{requestAnimationFrame(updateWalk)},{passive:true});
 let mdrag=null;
 const scrollDir=()=>getComputedStyle(row).direction==='rtl'?-1:1;
