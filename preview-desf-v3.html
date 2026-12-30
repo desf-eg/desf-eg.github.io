@@ -86,6 +86,7 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 .board.logos .bag{padding-bottom:12%}
 .board.logos [data-mark],.board.logos [data-name],.board.logos [data-tag]{display:none}
 .board.logos .lg{display:block;width:auto;height:auto;max-width:78%;max-height:74%;object-fit:contain;opacity:1;transition:opacity .42s var(--ease)}
+.board.logos .lg.fill{max-width:100%;max-height:100%}
 .board.logos .bag i{display:none}
 .board.logos .bag .lg{max-height:64%}
 .board.logos .card .lg{max-width:62%;max-height:80%}
@@ -546,14 +547,16 @@ $$('.lab [data-mood]').forEach(b=>b.onclick=()=>{manual=true;suggested=false;set
 $('#pause').onclick=stopDemo; if(!auto)$('#pause').hidden=true;
 setInterval(()=>{if(auto&&!document.hidden&&scrollY<innerHeight){di=(di+1)%demo.ar.length;lab(true)}},3200);
 /* the identity board: every mark he has sent, turning on its own, one tile at a time */
-const LOGOS=['images/logos/plus.webp','images/logos/zahra.webp','images/logos/bakery.webp','images/logos/coffee.webp','images/cases/kaffina-1.webp','images/cases/ragya-1.webp','images/cases/ayola-2.webp','images/cases/qasr-1.webp'];
+const LOGOS=['images/logos/plus.webp','images/logos/zahra.webp','images/logos/bakery.webp','images/logos/coffee.webp','images/logos/kaffina-tile.webp','images/logos/ragya-tile.webp','images/logos/ayola-tile.webp','images/logos/qasr-tile.webp'];
+const GROUND={'images/logos/kaffina-tile.webp':'#f1ede9','images/logos/ragya-tile.webp':'#bb87ad','images/logos/ayola-tile.webp':'#34201b','images/logos/qasr-tile.webp':'#c6a590'};
 (function boardTurn(){
   const tiles=$$('.board .mk .lg');if(!tiles.length||calmMotion)return;
   const at=tiles.map(im=>{const k=LOGOS.indexOf((im.getAttribute('src')||'').replace(/^\.?\//,''));return k<0?0:k});
   LOGOS.forEach(s=>{const p=new Image();p.src=s});
   let n=0,on=true;
   function show(im,k){const nx=LOGOS[k],p=new Image();
-    p.onload=()=>{im.src=nx;im.style.opacity='1'};
+    p.onload=()=>{im.src=nx;im.classList.toggle('fill',!!GROUND[nx]);
+      const mk=im.closest('.mk');if(mk)mk.style.background=GROUND[nx]||'#fff';im.style.opacity='1'};
     p.onerror=()=>{im.style.opacity='1'};
     p.src=nx;setTimeout(()=>{im.style.opacity='1'},700)}
   function tick(){
