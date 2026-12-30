@@ -87,6 +87,10 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 .board.logos [data-mark],.board.logos [data-name],.board.logos [data-tag]{display:none}
 .board.logos .lg{display:block;width:auto;height:auto;max-width:78%;max-height:74%;object-fit:contain;opacity:1;transition:opacity .28s var(--ease)}
 .board.logos .lg.fill{max-width:100%;max-height:100%;transform:scale(1.2)}
+@keyframes mkIn{0%{opacity:0;translate:0 9%;scale:.965;clip-path:inset(0 0 26% 0)}62%{opacity:1}100%{opacity:1;translate:0 0;scale:1;clip-path:inset(0 0 0 0)}}
+@keyframes mkOut{0%{opacity:1;translate:0 0;scale:1;clip-path:inset(0 0 0 0)}100%{opacity:0;translate:0 -7%;scale:.985;clip-path:inset(16% 0 0 0)}}
+.board.logos .mk{transition:background-color .45s var(--ease)}
+
 .board.logos .bag i{display:none}
 .board.logos .bag .lg{max-height:64%}
 .board.logos .card .lg{max-width:62%;max-height:80%}
@@ -587,11 +591,15 @@ const GROUND={'images/logos/kaffina-tile.webp':'#f1ede9','images/logos/ragya-til
   const at=tiles.map(im=>{const k=LOGOS.indexOf((im.getAttribute('src')||'').replace(/^\.?\//,''));return k<0?0:k});
   LOGOS.forEach(s=>{const p=new Image();p.src=s});
   let n=0,on=true;
-  function show(im,k){const nx=LOGOS[k],p=new Image();
-    p.onload=()=>{im.src=nx;im.classList.toggle('fill',!!GROUND[nx]);
-      const mk=im.closest('.mk');if(mk)mk.style.background=GROUND[nx]||'#fff';im.style.opacity='1'};
-    p.onerror=()=>{im.style.opacity='1'};
-    p.src=nx;setTimeout(()=>{im.style.opacity='1'},700)}
+  const IN='mkIn .62s cubic-bezier(.16,.86,.24,1) both',OUT='mkOut .22s cubic-bezier(.45,0,.55,1) both';
+  function apply(im,nx){im.src=nx;im.classList.toggle('fill',!!GROUND[nx]);
+    const mk=im.closest('.mk');if(mk)mk.style.background=GROUND[nx]||'#fff';
+    im.style.opacity='';im.style.animation=IN;clearTimeout(im._t);im._t=setTimeout(()=>{im.style.animation=''},680)}
+  function show(im,k){const nx=LOGOS[k],p=new Image(),tok=im._k=(im._k||0)+1;
+    p.onload=()=>{if(im._k===tok)apply(im,nx)};
+    p.onerror=()=>{if(im._k===tok)apply(im,nx)};
+    p.src=nx;
+    setTimeout(()=>{if(im._k===tok&&(im.getAttribute('src')||'').replace(/^\.?\//,'')!==nx)apply(im,nx)},620)}
   function tick(){
     if(document.hidden||!on)return;
     const bd=$('.board');if(!bd||!bd.classList.contains('logos'))return;
@@ -599,12 +607,13 @@ const GROUND={'images/logos/kaffina-tile.webp':'#f1ede9','images/logos/ragya-til
     const used=new Set(at.filter((v,k)=>k!==i));let k=at[i];
     for(let s=0;s<LOGOS.length;s++){k=(k+1)%LOGOS.length;if(!used.has(k))break}
     at[i]=k;
-    tiles[i].style.opacity='0';
-    setTimeout(()=>show(tiles[i],at[i]),120);
+    tiles[i].style.animation=OUT;
+    setTimeout(()=>show(tiles[i],at[i]),200);
   }
   const st=$('.stage');
   if(st&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{on=e.isIntersecting},{threshold:.05}).observe(st)}
-  setInterval(tick,1600);
+  window.__bdPause=()=>{on=false};window.__bdPlay=()=>{on=true};
+  setInterval(tick,1900);
 })();
 
 const stage=$('.stage');
