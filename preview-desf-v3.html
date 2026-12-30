@@ -353,7 +353,7 @@ h1 span{overflow:hidden}
     <h1><span><b data-i="h1a">اسم مشروعك</b></span><span><b data-i="h1b">يستاهل شكل</b></span></h1>
     <p data-i="lead">اكتبه هنا وشوفه حالاً على هوية كاملة. ولما يعجبك الاتجاه، نصممه بجد.</p>
     <label for="name" data-i="nameL">اسم المشروع</label>
-    <input id="name" name="brand" type="text" maxlength="22" autocomplete="organization" dir="auto" placeholder="مثلاً: قهوة نور…">
+    <input id="name" name="brand" type="text" maxlength="22" autocomplete="organization" dir="auto" placeholder="مثلاً: زهرة…">
     <div class="row">
       <div class="seg" role="group" aria-label="طابع الهوية">
         <button type="button" data-mood="calm" aria-pressed="true" data-i="calm">هادي</button>
@@ -771,7 +771,7 @@ function paths(seed,mood){
 const svg=(seed,mood)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${paths(seed,mood)}</svg>`;
 
 /* ---------- live identity lab ---------- */
-const demo={ar:['قهوة نور','سِدرة','مخبز الحارة','مدار'],en:['Noor Coffee','Sidra','Daily Loaf','Orbit']};
+const demo={ar:['زهرة','سِدرة','مخبز الحارة','مدار'],en:['Zahra','Sidra','Daily Loaf','Orbit']};
 const TAGS={calm:['بهدوء وثقة','Quiet confidence'],bold:['صوتك عالي','Say it loud'],luxe:['تفاصيل تفرق','Details matter']};
 const nameIn=$('#name'),brief=$('#brief');
 const HINTS={luxe:/عطر|عطور|مجوهرات|دهب|ذهب|بوتيك|perfume|jewel|boutique/i,bold:/جيم|رياضة|سبورت|برجر|ألعاب|gym|sport|burger|game/i,calm:/قهوة|كافيه|مخبز|عيادة|صيدلية|ورود|coffee|cafe|bakery|clinic|flower/i};
@@ -1017,7 +1017,7 @@ function render(){
   root.lang=lang;root.dir=T('rtl','ltr');root.style.setProperty('--from',T('right','left'));
   $$('[data-i]').forEach(e=>e.textContent=(lang==='ar'?AR:EN)[e.dataset.i]);
   $('#lang').textContent=T('EN','ع');$('#lang').setAttribute('aria-label',T('Switch to English','التبديل للعربية'));
-  nameIn.placeholder=T('مثلاً: قهوة نور…','e.g. Noor Coffee…');
+  nameIn.placeholder=T('مثلاً: زهرة…','e.g. Zahra…');
   $('#prev').textContent=T('→','←');$('#next').textContent=T('←','→');
   words();why();lab(false);works();options();offerBand();summary();showVisits();onScroll();
 }
