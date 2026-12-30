@@ -840,7 +840,9 @@ function works(){
   measure();
   if(row.scrollTo)row.scrollTo({left:0});
   updateWalk();
-  requestAnimationFrame(()=>{measure();updateWalk()});
+  requestAnimationFrame(()=>{measure();spacers();updateWalk()});
+  setTimeout(()=>{spacers();updateWalk()},400);
+  addEventListener('load',()=>{spacers();updateWalk()},{once:true});
 }
 function spacers(){
   try{
@@ -877,8 +879,8 @@ function pageStep(){
 function pagePositions(){
   const np=pageCount(),st=pageStep();
   const mx=Math.max(0,row.scrollWidth-row.clientWidth),out=[];
-  for(let i=0;i<np;i++){const v=Math.min(i*st,mx);if(!out.length||Math.abs(out[out.length-1]-v)>1)out.push(v)}
-  return out.length?out:[0];
+  for(let i=0;i<np;i++)out.push(Math.min(i*st,mx));
+  return out;
 }
 function goPage(i){
   const pos=pagePositions();i=Math.max(0,Math.min(pos.length-1,i));
