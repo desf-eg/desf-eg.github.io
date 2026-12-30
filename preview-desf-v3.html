@@ -856,13 +856,13 @@ if(S.beholdFeedUrl)(async()=>{try{const j=await(await fetch(S.beholdFeedUrl)).js
   const grow=async d=>{
     try{
       let h=f.clientHeight||640;
-      for(let k=0;k<4;k++){
-        const ch=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);
-        if(ch<=h+2) break;
-        h=Math.min(1400,Math.ceil(ch)+2);
+      let ch=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);
+      if(ch>h+2){
+        h=Math.min(1200,Math.ceil(ch)+4);
         f.style.height=h+'px';
-        await wait(320);
-        if(h>=1400) break;
+        await wait(360);
+        const ch2=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);
+        if(ch2>h+2){h=Math.min(1200,Math.ceil(ch2)+4);f.style.height=h+'px';}
       }
     }catch(e){}
   };
