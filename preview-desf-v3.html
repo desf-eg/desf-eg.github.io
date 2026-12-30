@@ -94,6 +94,9 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 
 
 /* contact block: the copy on one side, the marks and the links composed beside it */
+#about .ab{max-width:62ch;margin-inline:auto;text-align:start}
+#about .ab-lead{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.95}
+#about .ab-more p{margin-top:.9em;color:var(--mute);line-height:1.95}
 #contact .cgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,4vw,52px);text-align:start}
 #contact .ccopy{min-width:0}
 #contact .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,.8vw,9px);width:clamp(150px,24vw,224px);flex:none}
@@ -202,6 +205,9 @@ output{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums}
 #contact .ghost{background:transparent;color:var(--on)}
 #contact :focus-visible{outline-color:var(--on)}
 footer{padding:48px max(16px,4vw) 90px}
+footer .hadith{margin:0 auto clamp(26px,4vw,44px);max-width:56ch;opacity:.62}
+footer .hadith-t{font-size:clamp(14px,1.5vw,17px);line-height:1.95}
+@media(max-width:760px){footer .hadith{margin-bottom:24px;max-width:34ch}footer .hadith-nav{margin-top:12px}footer .hadith-h{display:none}}
 .giant{display:flex;justify-content:center;direction:ltr;font-weight:800;font-size:25vw;line-height:1.15;overflow:hidden}
 .giant span{display:inline-block}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:.9rem}
@@ -462,7 +468,13 @@ h1 span{overflow:hidden}
 </section>
 
 <section id="about">
-  <p data-i="about">أنا سيف بدوي، مصمم جرافيك. بحب التصميم الهادي الواضح، اللي كل عنصر فيه له سبب.</p>
+  <div class="ab">
+    <p class="ab-lead" data-i="about">أنا سيف بدوي، مصمم جرافيك. بحب التصميم الهادي الواضح، اللي كل عنصر فيه له سبب.</p>
+    <div class="ab-more" id="abMore">
+      <p>بشتغل من الإسماعيلية باسم DESF. بعمل تصاميم سوشيال ميديا وإعلانات منتجات، وهوية بصرية بالباكدجنج.</p>
+      <p>بتكلم مع اللي بيعمل الطلب مباشرة، والتسليم في يومين، ودفع نص المبلغ مقدم على فودافون كاش أو إنستاباي.</p>
+    </div>
+  </div>
 </section>
 
 <section id="insta" hidden><h2 data-i="instaT">من إنستجرام</h2><div id="feed"></div></section>
@@ -475,6 +487,10 @@ h1 span{overflow:hidden}
     </div>
     <div class="marks" id="cmarks" aria-hidden="true"></div>
   </div>
+</section>
+</main>
+
+<footer>
   <figure class="hadith" id="hadith" hidden>
     <blockquote class="hadith-t" id="hadithT" dir="rtl" lang="ar"></blockquote>
     <figcaption class="hadith-s" id="hadithS"></figcaption>
@@ -484,11 +500,6 @@ h1 span{overflow:hidden}
     </div>
     <p class="hadith-h" id="hadithHint"></p>
   </figure>
-</section>
-</main>
-
-<footer>
-  <div class="giant" translate="no" aria-hidden="true"><span>D</span><span>E</span><span>S</span><span>F</span></div>
   <div class="foot"><span translate="no">© 2026 Saif Designs</span><span id="visits" hidden><span data-i="visits">الزيارات</span>: <b></b></span></div>
 </footer>
 
@@ -799,7 +810,7 @@ function onScroll(){
   if(!calmMotion)w.forEach((s,i)=>s.classList.toggle('on',i<k*w.length));
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-if(!calmMotion){const g=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;g.disconnect();$$('.giant span').forEach((s,i)=>s.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:1100,delay:i*90,easing:EASE,fill:'backwards'}))},{threshold:.4});g.observe($('.giant'))}
+
 
 /* ---------- language, theme, links, counter, feed ---------- */
 let visits=null;
