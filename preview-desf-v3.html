@@ -245,6 +245,7 @@ dialog::backdrop{background:#000c}dialog img{display:block;max-width:100%;max-he
 #work #where{direction:ltr}
 #studio iframe{height:640px}
 @media(max-width:700px){#work .room{--h:clamp(200px,52vw,300px)}#studio iframe{height:560px}}
+#work #grid li{scroll-snap-align:start}
 
 </style>
 </head>
@@ -710,17 +711,18 @@ function works(){
 function measure(){pieces.forEach(p=>{p.style.setProperty('--d',0);p.style.setProperty('--s',0)})}
 function updateWalk(){
   const n=pieces.length;if(!n){const w=$('#where');if(w)w.textContent='٠ / ٠';return}
-  const mid=track.scrollLeft+track.clientWidth/2;
+  const maxL=track.scrollWidth-track.clientWidth;
   let best=0,bd=Infinity;
-  pieces.forEach((li,i)=>{const c=li.offsetLeft+li.offsetWidth/2,d=Math.abs(c-mid);if(d<bd){bd=d;best=i}});
-  at=best;
+  pieces.forEach((li,i)=>{const d=Math.abs(li.offsetLeft-track.scrollLeft),dd=Math.abs(li.offsetLeft-4-track.scrollLeft);if(Math.min(d,dd)<bd){bd=Math.min(d,dd);best=i}});
+  at=(maxL>0&&track.scrollLeft>=maxL-3)?pieces.length-1:best;
   const nf=v=>new Intl.NumberFormat(T('ar-EG','en'),{useGrouping:false}).format(v),label=`${nf(at+1)} / ${nf(n)}`;
   if($('#where').textContent!==label)$('#where').textContent=label;
   $('#prev').disabled=at===0;$('#next').disabled=at===n-1;
 }
 function go(k){
   const i=Math.max(0,Math.min(pieces.length-1,k)),li=pieces[i];if(!li)return;
-  track.scrollTo({left:li.offsetLeft-(track.clientWidth-li.offsetWidth)/2,behavior:calmMotion?'auto':'smooth'});
+  const pad=parseFloat(getComputedStyle(track).paddingInlineStart)||0;
+  track.scrollTo({left:Math.max(0,li.offsetLeft-pad),behavior:calmMotion?'auto':'smooth'});
 }
 function walk(){updateWalk()}
 $('#prev').onclick=()=>go(at-1);$('#next').onclick=()=>go(at+1);
