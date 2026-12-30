@@ -315,7 +315,7 @@ h1 span{overflow:hidden}
 
 /* gallery: whole cards inside the page gutters, three across, one on the phone */
 #work .room{--pv:3;--g:clamp(16px,3vw,40px)}
-#work .hall{padding-inline:max(16px,6vw);scroll-padding-inline:max(16px,6vw)}
+#work .hall{--gut:max(16px,6vw);padding-inline:var(--gut);scroll-padding-inline:var(--gut);clip-path:inset(0 var(--gut))}
 #work #grid{width:100%;padding-inline:0;gap:var(--g)}
 #work #grid li{width:calc((100% - (var(--pv) - 1) * var(--g)) / var(--pv));flex:0 0 auto;scroll-snap-align:start}
 @media(max-width:700px){#work .room{--pv:1}}
