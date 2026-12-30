@@ -80,6 +80,13 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 .bag [data-mark]{width:62%}.bag strong{font-size:12cqi}
 .card{grid-area:5/1/7/5;background:var(--card);color:var(--c1);flex-direction:row;gap:6%;animation-delay:.3s}
 :root[data-theme=dark] .card{background:#f4f6f4}
+/* his own logos in the identity board: shown whole on a white surface until the visitor types a name */
+.mk .lg{display:none}
+.board.logos .mk{background:#fff;align-items:center;justify-content:center;padding:9%;color:#111}
+.board.logos .bag{padding-bottom:12%}
+.board.logos [data-mark],.board.logos [data-name],.board.logos [data-tag]{display:none}
+.board.logos .lg{display:block;width:auto;height:auto;max-width:74%;max-height:62%;object-fit:contain}
+.board.logos .card .lg{max-width:56%;max-height:52%}
 .card [data-mark]{width:24%;flex:none}.card strong{font-size:8cqi;min-width:0}
 figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:14px;font-size:.85rem;color:var(--mute);max-width:640px;margin-inline:auto}
 
@@ -358,11 +365,11 @@ h1 span{overflow:hidden}
   </div>
 
   <figure class="stage">
-    <div class="board" aria-hidden="true">
-      <div class="mk post"><div data-mark></div><strong data-name></strong><small data-tag></small></div>
-      <div class="mk icon"><div data-mark></div></div>
-      <div class="mk bag"><i></i><div data-mark></div><strong data-name></strong></div>
-      <div class="mk card"><div data-mark></div><strong data-name></strong></div>
+    <div class="board logos" aria-hidden="true">
+      <div class="mk post"><div data-mark></div><img class="lg" src="images/logos/zahra.webp" alt="" width="431" height="480"><strong data-name></strong><small data-tag></small></div>
+      <div class="mk icon"><div data-mark></div><img class="lg" src="images/logos/coffee.webp" alt="" width="426" height="480"></div>
+      <div class="mk bag"><i></i><div data-mark></div><img class="lg" src="images/logos/bakery.webp" alt="" width="428" height="480"><strong data-name></strong></div>
+      <div class="mk card"><div data-mark></div><img class="lg" src="images/logos/plus.webp" alt="" width="480" height="221"><strong data-name></strong></div>
     </div>
     <figcaption><span data-i="note">معاينة سريعة للاتجاه، مش التصميم النهائي.</span><button type="button" id="pause" data-i="pause">إيقاف العرض</button></figcaption>
   </figure>
@@ -847,7 +854,7 @@ function spacers(){
     let tail=0;
     if(pages>1&&k>0&&k<pv){
       const groupW=k*cardW+(k-1)*gap;
-      const groupL=(pages-1)*pv*step;
+      const groupL=(n-k)*(cardW+gap);
       tail=Math.max(0,groupL-(contentW-groupW)/2-(content-contentW));
     }
     track.style.setProperty('--tail',tail+'px');
@@ -860,7 +867,7 @@ function pageStep(){
   const p=perView(),li=pieces[0];if(!li)return 1;
   const gap=parseFloat(getComputedStyle(track).gap)||0;
   const cw=parseFloat(getComputedStyle(track).getPropertyValue('--cardw'))||li.getBoundingClientRect().width;
-  return cw*p+gap*(p-1);
+  return (cw+gap)*p;
 }
 function pagePositions(){
   const np=pageCount(),st=pageStep();
