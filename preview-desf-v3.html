@@ -87,8 +87,8 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 .board.logos [data-mark],.board.logos [data-name],.board.logos [data-tag]{display:none}
 .board.logos .lg{display:block;width:auto;height:auto;max-width:78%;max-height:74%;object-fit:contain;opacity:1;transition:opacity .28s var(--ease)}
 .board.logos .lg.fill{max-width:100%;max-height:100%;transform:scale(1.2)}
-@keyframes mkIn{0%{opacity:0;translate:0 9%;scale:.965;clip-path:inset(0 0 26% 0)}62%{opacity:1}100%{opacity:1;translate:0 0;scale:1;clip-path:inset(0 0 0 0)}}
-@keyframes mkOut{0%{opacity:1;translate:0 0;scale:1;clip-path:inset(0 0 0 0)}100%{opacity:0;translate:0 -7%;scale:.985;clip-path:inset(16% 0 0 0)}}
+@keyframes mkIn{0%{translate:0 11%;clip-path:inset(100% 0 0 0)}100%{translate:0 0;clip-path:inset(0 0 0 0)}}
+@keyframes mkOut{0%{translate:0 0;clip-path:inset(0 0 0 0);opacity:1}100%{translate:0 -6%;clip-path:inset(0 0 100% 0);opacity:0}}
 .board.logos .mk{transition:background-color .45s var(--ease)}
 
 .board.logos .bag i{display:none}
@@ -591,7 +591,7 @@ const GROUND={'images/logos/kaffina-tile.webp':'#f1ede9','images/logos/ragya-til
   const at=tiles.map(im=>{const k=LOGOS.indexOf((im.getAttribute('src')||'').replace(/^\.?\//,''));return k<0?0:k});
   LOGOS.forEach(s=>{const p=new Image();p.src=s});
   let n=0,on=true;
-  const IN='mkIn .62s cubic-bezier(.16,.86,.24,1) both',OUT='mkOut .22s cubic-bezier(.45,0,.55,1) both';
+  const IN='mkIn .6s cubic-bezier(.33,.7,.22,1) both',OUT='mkOut .24s cubic-bezier(.5,0,.6,1) both';
   function apply(im,nx){im.src=nx;im.classList.toggle('fill',!!GROUND[nx]);
     const mk=im.closest('.mk');if(mk)mk.style.background=GROUND[nx]||'#fff';
     im.style.opacity='';im.style.animation=IN;clearTimeout(im._t);im._t=setTimeout(()=>{im.style.animation=''},680)}
