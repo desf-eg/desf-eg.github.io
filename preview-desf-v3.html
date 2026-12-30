@@ -92,15 +92,29 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 .board.logos .card .lg{max-width:62%;max-height:80%}
 .card [data-mark]{width:24%;flex:none}.card strong{font-size:8cqi;min-width:0}
 
+
+/* contact block: the copy on one side, the marks and the links composed beside it */
+#contact .cgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,4vw,52px);text-align:start}
+#contact .ccopy{min-width:0}
+#contact .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,.8vw,9px);width:clamp(150px,24vw,224px);flex:none}
+#contact .marks span{aspect-ratio:1;border-radius:clamp(6px,1vw,11px);overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px #00000010}
+#contact .marks img{width:100%;height:100%;object-fit:contain;display:block}
+#contact .marks span.fill img{object-fit:contain}
+@media(max-width:760px){
+  #contact .cgrid{grid-template-columns:1fr;justify-items:center;gap:20px;text-align:center}
+  #contact .marks{grid-template-columns:repeat(9,1fr);width:100%;max-width:340px}
+  #contact .row{justify-content:center}
+}
+
 /* hadith strip, back from the old site: the same text, the same attribution, the same behaviour */
 .hadith{max-width:64ch;margin:clamp(30px,5vw,58px) auto 0;text-align:center;transition:opacity .21s var(--ease),transform .21s var(--ease)}
 .hadith.is-out{opacity:0;transform:translateY(6px)}
-.hadith-t{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(16px,2vw,22px);line-height:2;color:var(--ink)}
-.hadith-s{margin-top:12px;font-size:.82rem;color:var(--mute)}
+.hadith-t{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(15px,1.8vw,20px);line-height:2;color:currentColor;opacity:.82}
+.hadith-s{margin-top:12px;font-size:.78rem;color:currentColor;opacity:.55}
 .hadith-nav{display:flex;gap:8px;justify-content:center;margin-top:16px}
-.hadith-nav button{font:inherit;font-size:.8rem;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;transition:color .2s,border-color .2s}
-.hadith-nav button:hover{color:var(--ink);border-color:var(--ink)}
-.hadith-h{margin:12px 0 0;font-size:.74rem;color:var(--mute);opacity:.85}
+.hadith-nav button{font:inherit;font-size:.76rem;color:currentColor;opacity:.6;background:none;border:1px solid currentColor;border-radius:999px;padding:6px 14px;cursor:pointer;transition:opacity .2s}
+.hadith-nav button:hover{opacity:1}
+.hadith-h{margin:12px 0 0;font-size:.72rem;color:currentColor;opacity:.45}
 figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:14px;font-size:.85rem;color:var(--mute);max-width:640px;margin-inline:auto}
 
 #work{padding:0;background:#0b0e0d}
@@ -281,6 +295,9 @@ dialog::backdrop{background:#000c}dialog img{display:block;max-width:100%;max-he
 /* opening sequence: his logo assembling, once per visit */
 .splash{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:var(--bg);transition:opacity .45s var(--ease),visibility .45s}
 .splash.out{opacity:0;visibility:hidden;pointer-events:none}
+
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+.splash{animation:splashOut .45s var(--ease) 4.2s forwards}
 .splash-in{display:flex;flex-direction:column;align-items:center;gap:14px}
 .splash .mk svg{width:clamp(64px,10vw,112px);height:auto;display:block;color:var(--ink)}
 .splash .pc{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0;animation:pcIn .8s var(--ease) forwards;animation-delay:calc(var(--d)*1ms)}
@@ -451,8 +468,13 @@ h1 span{overflow:hidden}
 <section id="insta" hidden><h2 data-i="instaT">من إنستجرام</h2><div id="feed"></div></section>
 
 <section id="contact">
-  <h2 data-i="contactT">نبدأ مشروعك؟</h2>
-  <div class="row"><a class="btn" id="dm" target="_blank" rel="noopener" data-i="dm">ابعت رسالة</a><a class="btn ghost" id="ig" target="_blank" rel="noopener" translate="no">Instagram</a><a class="btn ghost" id="tt" target="_blank" rel="noopener" translate="no" hidden>TikTok</a></div>
+  <div class="cgrid">
+    <div class="ccopy">
+      <h2 data-i="contactT">نبدأ مشروعك؟</h2>
+      <div class="row"><a class="btn" id="dm" target="_blank" rel="noopener" data-i="dm">ابعت رسالة</a><a class="btn ghost" id="ig" target="_blank" rel="noopener" translate="no">Instagram</a><a class="btn ghost" id="tt" target="_blank" rel="noopener" translate="no" hidden>TikTok</a></div>
+    </div>
+    <div class="marks" id="cmarks" aria-hidden="true"></div>
+  </div>
   <figure class="hadith" id="hadith" hidden>
     <blockquote class="hadith-t" id="hadithT" dir="rtl" lang="ar"></blockquote>
     <figcaption class="hadith-s" id="hadithS"></figcaption>
@@ -895,14 +917,26 @@ if(S.beholdFeedUrl)(async()=>{try{const j=await(await fetch(S.beholdFeedUrl)).js
 (function opening(){
   const sp=$('#splash');if(!sp)return;
   let seen=false;try{seen=sessionStorage.getItem('desf-splash')==='1'}catch(e){}
-  if(seen||calmMotion){sp.remove();return}
+  if(calmMotion){sp.remove();return}
   try{sessionStorage.setItem('desf-splash','1')}catch(e){}
   const short=matchMedia('(max-width:700px)').matches;
-  const t1=setTimeout(()=>sp.classList.add('out'),short?620:3000);
-  const t2=setTimeout(()=>{if(sp.parentNode)sp.remove()},short?1000:3450);
+  const hold=seen?900:(short?1600:3000);
+  const t1=setTimeout(()=>sp.classList.add('out'),hold);
+  const t2=setTimeout(()=>{if(sp.parentNode)sp.remove()},hold+450);
   const skip=()=>{clearTimeout(t1);clearTimeout(t2);sp.classList.add('out');setTimeout(()=>{if(sp.parentNode)sp.remove()},420)};
   ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,skip,{passive:true,once:true}));
 })();
+
+/* contact block: the marks he has sent, composed beside the contact copy */
+(function contactMarks(){
+  const box=document.getElementById('cmarks');if(!box)return;
+  const imgs=['images/logos/plus.webp','images/logos/zahra.webp','images/logos/bakery.webp','images/logos/coffee.webp','images/logos/kaffina-tile.webp','images/logos/ragya-tile.webp','images/logos/ayola-tile.webp','images/logos/qasr-tile.webp','images/logos/calories-tile.webp'];
+  box.replaceChildren(...imgs.map(src=>{const s=document.createElement('span');
+    if(/tile\.webp$/.test(src))s.className='fill';
+    const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.decoding='async';
+    s.appendChild(im);return s}));
+})();
+
 render();
 })();
 
