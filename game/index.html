@@ -20,16 +20,38 @@
 <link rel="preload" href="../assets/fonts/plex-ar-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/tajawal-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style id="desf-bridge">
+/* the studio wears the site's own colours and type: no purple anywhere */
+:root{
+  --paper:#f2f3f1;--surface:#fff;--mat:#fff;--line:#d8dcd9;--ink:#111514;--ink2:#565e5b;--ink3:#6b7370;
+  --brand:#0f4c43;--brand-soft:rgba(15,76,67,.12);--on-brand:#fff;--accent:#0f4c43;--on:#fff;
+  --bg:#f2f3f1;--card:#fff;--mute:#565e5b;
+  --display:'Noto Kufi Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --purple:#0f4c43;color-scheme:light}
+[data-theme="dark"]{
+  --paper:#0c0f0e;--surface:#141917;--mat:#141917;--line:#27302c;--ink:#eef1ef;--ink2:#9ba4a0;--ink3:#9ba4a0;
+  --brand:#7fd1b9;--brand-soft:rgba(127,209,185,.16);--on-brand:#07110e;--accent:#7fd1b9;--on:#07110e;
+  --bg:#0c0f0e;--card:#141917;--mute:#9ba4a0;--purple:#7fd1b9;color-scheme:dark}
+body{font-family:var(--body)}
+h1,h2,h3,.brand{font-family:var(--display)}
+.hd{border-bottom:1px solid var(--line)}
+.btn--brand,.mcta{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.st-help{border-color:var(--line);color:var(--ink)}
+/* anything the old sheet painted in the old accent follows the site now */
+[style*="#6D3BF5"],[style*="#6d3bf5"]{--x:0}
+</style>
+
 <script>try{var t=localStorage.getItem("theme")||"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body data-page="game">
 <a class="skip" href="../index.html#main" data-t="skip"></a>
 <header class="hd" id="hd"><div class="shell hd-in">
   <a class="brand" href="../index.html" aria-label="DESF"><span class="mk" id="brandMark"></span><span>DESF</span></a>
-  <nav class="nav" id="nav">
-    <a href="../index.html#work" data-t="navWork"></a><a href="../index.html#prices" data-t="navPrices"></a><a href="../course.html" data-t="navCourse"></a><a href="../index.html#about" data-t="navAbout"></a><a href="../index.html#contact" data-t="navContact"></a>
-    <a class="mcta" href="../order.html" data-t="cta"></a>
-  </nav>
+  <nav class="nav" id="nav"><a href="../index.html#work">الأعمال</a><a href="../index.html#studio">الاستوديو</a><a href="../index.html#prices">الأسعار</a></nav>
   <div class="hd-act">
     <button class="icon-btn lang-btn" id="langBtn" type="button"></button>
     <button class="icon-btn" id="themeBtn" type="button">
@@ -111,7 +133,7 @@
 <dialog class="st-dlg" id="stDemo" aria-label="DESF Studio">
   <div class="st-dlg-in">
     <div class="st-dlg-hd"><h2 data-p="demoTitle"></h2><button class="st-dlg-x" id="stDemoClose" type="button" aria-label="إغلاق">×</button></div>
-    <video id="stDemoVid" controls playsinline preload="none" poster="../images/studio-demo.jpg">
+    <video id="stDemoVid" controls playsinline preload="none" poster="images/studio-demo.jpg">
       <source src="../videos/studio-demo.webm" type="video/webm">
       <source src="../videos/studio-demo.mp4" type="video/mp4">
     </video>
