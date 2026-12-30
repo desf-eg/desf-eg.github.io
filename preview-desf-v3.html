@@ -90,6 +90,16 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 .board.logos .bag .lg{max-height:64%}
 .board.logos .card .lg{max-width:62%;max-height:58%}
 .card [data-mark]{width:24%;flex:none}.card strong{font-size:8cqi;min-width:0}
+
+/* hadith strip, back from the old site: the same text, the same attribution, the same behaviour */
+.hadith{max-width:64ch;margin:clamp(30px,5vw,58px) auto 0;text-align:center;transition:opacity .21s var(--ease),transform .21s var(--ease)}
+.hadith.is-out{opacity:0;transform:translateY(6px)}
+.hadith-t{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(16px,2vw,22px);line-height:2;color:var(--ink)}
+.hadith-s{margin-top:12px;font-size:.82rem;color:var(--mute)}
+.hadith-nav{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.hadith-nav button{font:inherit;font-size:.8rem;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;transition:color .2s,border-color .2s}
+.hadith-nav button:hover{color:var(--ink);border-color:var(--ink)}
+.hadith-h{margin:12px 0 0;font-size:.74rem;color:var(--mute);opacity:.85}
 figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:14px;font-size:.85rem;color:var(--mute);max-width:640px;margin-inline:auto}
 
 #work{padding:0;background:#0b0e0d}
@@ -442,6 +452,15 @@ h1 span{overflow:hidden}
 <section id="contact">
   <h2 data-i="contactT">نبدأ مشروعك؟</h2>
   <div class="row"><a class="btn" id="dm" target="_blank" rel="noopener" data-i="dm">ابعت رسالة</a><a class="btn ghost" id="ig" target="_blank" rel="noopener" translate="no">Instagram</a><a class="btn ghost" id="tt" target="_blank" rel="noopener" translate="no" hidden>TikTok</a></div>
+  <figure class="hadith" id="hadith" hidden>
+    <blockquote class="hadith-t" id="hadithT" dir="rtl" lang="ar"></blockquote>
+    <figcaption class="hadith-s" id="hadithS"></figcaption>
+    <div class="hadith-nav">
+      <button class="hadith-prev" id="hadithPrev" type="button"></button>
+      <button class="hadith-next" id="hadithNext" type="button"></button>
+    </div>
+    <p class="hadith-h" id="hadithHint"></p>
+  </figure>
 </section>
 </main>
 
@@ -1013,13 +1032,58 @@ if(!calmMotion){const g=new IntersectionObserver(([e])=>{if(!e.isIntersecting)re
 /* ---------- language, theme, links, counter, feed ---------- */
 let visits=null;
 function showVisits(){if(visits===null)return;$('#visits').hidden=false;$('#visits b').textContent=visits.toLocaleString(T('ar-EG','en'))}
+/* hadith strip: the exact text and attribution the old site carried, 5s rotation, hold to pin */
+function hadithLabels(){
+  const a=lang==='ar',p=$('#hadithPrev'),n=$('#hadithNext'),h=$('#hadithHint');
+  if(p)p.textContent=a?'السابق':'Previous';
+  if(n)n.textContent=a?'التالي':'Next';
+  if(h)h.textContent=a?'اضغط مطوّلاً لتثبيت الحديث':'Press and hold to keep it in place';
+}
+(function hadith(){
+  const box=$('#hadith');if(!box)return;
+  const tEl=$('#hadithT'),sEl=$('#hadithS'),nextBtn=$('#hadithNext'),prevBtn=$('#hadithPrev');
+  const BOOKS={ar:{bukhari:'رواه البخاري',muslim:'رواه مسلم'},en:{bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim'}};
+  const MS=5000;
+  let items=null,i=0,timer=null,holdTimer=null,holding=false,loaded=false,swapTimer=null;
+  function renderIt(){const it=items[i];tEl.textContent=it.t;sEl.textContent=(BOOKS[lang]&&BOOKS[lang][it.b])||''}
+  function paint(animate){
+    if(!items)return;
+    clearTimeout(swapTimer);
+    if(!animate||calmMotion){box.classList.remove('is-out');renderIt();return}
+    box.classList.add('is-out');
+    swapTimer=setTimeout(()=>{renderIt();box.classList.remove('is-out')},210);
+  }
+  function go(step){if(!items)return;i=(i+step+items.length)%items.length;paint(true)}
+  function stop(){clearTimeout(timer);timer=null}
+  function schedule(){if(calmMotion||holding||!items)return;stop();timer=setTimeout(()=>{go(1);schedule()},MS)}
+  function startHold(){clearTimeout(holdTimer);holdTimer=setTimeout(()=>{holding=true;stop()},320)}
+  function endHold(){clearTimeout(holdTimer);if(holding){holding=false;schedule()}}
+  box.addEventListener('pointerdown',startHold);
+  box.addEventListener('pointerup',endHold);
+  box.addEventListener('pointercancel',endHold);
+  box.addEventListener('pointerleave',endHold);
+  box.addEventListener('contextmenu',e=>{if(holding)e.preventDefault()});
+  if(nextBtn)nextBtn.addEventListener('click',e=>{e.preventDefault();go(1);schedule()});
+  if(prevBtn)prevBtn.addEventListener('click',e=>{e.preventDefault();go(-1);schedule()});
+  function load(){
+    if(loaded)return;loaded=true;
+    fetch('assets/hadith.json',{cache:'force-cache'}).then(r=>r.json()).then(data=>{
+      if(!data||!data.items||!data.items.length)return;
+      items=data.items;i=Math.floor(Math.random()*items.length);
+      paint(false);box.hidden=false;schedule();
+    }).catch(()=>{});
+  }
+  if(!('IntersectionObserver' in window)){load();return}
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){load();io.disconnect()}})},{rootMargin:'400px 0px'});
+  io.observe(box.parentNode||box);
+})();
 function render(){
   root.lang=lang;root.dir=T('rtl','ltr');root.style.setProperty('--from',T('right','left'));
   $$('[data-i]').forEach(e=>e.textContent=(lang==='ar'?AR:EN)[e.dataset.i]);
   $('#lang').textContent=T('EN','ع');$('#lang').setAttribute('aria-label',T('Switch to English','التبديل للعربية'));
   nameIn.placeholder=T('مثلاً: زهرة…','e.g. Zahra…');
   $('#prev').textContent=T('→','←');$('#next').textContent=T('←','→');
-  words();why();lab(false);works();options();offerBand();summary();showVisits();onScroll();
+  hadithLabels();words();why();lab(false);works();options();offerBand();summary();showVisits();onScroll();
 }
 $('#lang').onclick=()=>{lang=T('en','ar');set('localStorage','lang',lang);note=null;render()};
 $('#theme').onclick=e=>{
