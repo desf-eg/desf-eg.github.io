@@ -85,8 +85,10 @@ h1 span+span b{animation-delay:.12s;color:var(--accent)}
 .board.logos .mk{background:#fff;align-items:center;justify-content:center;padding:9%;color:#111}
 .board.logos .bag{padding-bottom:12%}
 .board.logos [data-mark],.board.logos [data-name],.board.logos [data-tag]{display:none}
-.board.logos .lg{display:block;width:auto;height:auto;max-width:74%;max-height:62%;object-fit:contain}
-.board.logos .card .lg{max-width:56%;max-height:52%}
+.board.logos .lg{display:block;width:auto;height:auto;max-width:78%;max-height:74%;object-fit:contain}
+.board.logos .bag{justify-content:flex-end;padding-bottom:14%}
+.board.logos .bag .lg{max-height:50%}
+.board.logos .card .lg{max-width:62%;max-height:58%}
 .card [data-mark]{width:24%;flex:none}.card strong{font-size:8cqi;min-width:0}
 figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:14px;font-size:.85rem;color:var(--mute);max-width:640px;margin-inline:auto}
 
@@ -328,7 +330,7 @@ h1 span{overflow:hidden}
 #work #grid li.off{opacity:0;pointer-events:none}
 @media(max-width:700px){#work .room{--pv:1}}
 #work #grid li.sp{visibility:hidden;pointer-events:none}
-#work #grid::after{content:'';flex:0 0 auto;width:var(--tail,0px);height:0;visibility:hidden}
+#work #grid::after{content:'';flex:0 0 auto;width:var(--tail,0px);height:0;visibility:hidden;margin-inline-start:calc(-1 * var(--g))}
 
 </style>
 </head>
@@ -776,14 +778,17 @@ const HINTS={luxe:/عطر|عطور|مجوهرات|دهب|ذهب|بوتيك|perfu
 let manual=false,suggested=false,timer;
 function why(){$('#why').textContent=suggested?T(`اقترحت طابع «${AR[mood]}» من اسم المشروع، وتقدر تغيّره.`,`Suggested the ${EN[mood]} style from your name. Change it any time.`):''}
 function setMood(m){mood=m;root.dataset.mood=m;$$('.lab [data-mood]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mood===m))}
-let mood='calm',variant=0,di=0,typed='',auto=!calmMotion;
+let mood='calm',variant=0,di=0,typed='',auto=false;
 root.dataset.mood=mood;
 const current=()=>typed.trim()||demo[lang][di];
 function lab(animate){
-  const n=current(),seed=n+variant;
+  const n=current(),seed=n+variant,plain=!typed.trim();
+  const bd=$('.board');if(bd)bd.classList.toggle('logos',plain);
   $$('[data-name]').forEach(e=>e.textContent=n);
   $$('[data-tag]').forEach(e=>e.textContent=TAGS[mood][lang==='ar'?0:1]);
-  $$('.stage [data-mark]').forEach(e=>e.innerHTML=svg(seed,mood));
+  if(!plain)$$('.stage [data-mark]').forEach(e=>e.innerHTML=svg(seed,mood));
+  const nt=document.querySelector('.stage figcaption span');if(nt)nt.style.display=plain?'none':'';
+  const pz=$('#pause');if(pz)pz.style.display='none';
   const bm=$('#buildMark');if(bm)bm.innerHTML=paths(seed,mood);
   if(animate&&!calmMotion){
     $$('.stage [data-mark] svg').forEach((s,i)=>s.animate([{transform:'rotate(-90deg) scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:800,delay:i*70,easing:EASE,fill:'backwards'}));
