@@ -248,6 +248,11 @@ dialog::backdrop{background:#000c}dialog img{display:block;max-width:100%;max-he
 #work #grid li{scroll-snap-align:start}
 #studio iframe{min-height:560px}
 
+/* studio: section starts close to its heading */
+#studio{padding-top:clamp(36px,5vw,76px)}
+#studio .head{margin-bottom:clamp(16px,2.2vw,26px);gap:10px 20px}
+@media(max-width:700px){#studio{padding-top:clamp(28px,6vw,48px)}}
+
 </style>
 </head>
 <body>
@@ -618,7 +623,7 @@ window.SITE = {
 
 </script>
 <script>
-window.__V3BUILD='b4';
+window.__V3BUILD='b5';
 (()=>{
 const S=window.SITE,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const get=(s,k)=>{try{return window[s].getItem(k)}catch{return null}},set=(s,k,v)=>{try{window[s].setItem(k,v)}catch{}};
@@ -848,7 +853,7 @@ if(S.beholdFeedUrl)(async()=>{try{const j=await(await fetch(S.beholdFeedUrl)).js
   const f=document.getElementById('studioFrame');if(!f)return;
   const fit=()=>{try{const d=f.contentDocument;if(!d||!d.head)return;
     if(!d.getElementById('embedCss')){const s=d.createElement('style');s.id='embedCss';
-      s.textContent='header,footer,.skip,#progress{display:none!important}body{padding-top:0!important}main{padding-top:0!important}'+':root{--brand:#7fd1b9;--brand-soft:rgba(127,209,185,.16);--on-brand:#07110e;--paper:#0c0f0e;--surface:#141917;--mat:#141917;--line:#27302c;--ink:#eef1ef;--ink2:#9ba4a0;--ink3:#9ba4a0}'+':root[data-theme="light"]{--brand:#0f4c43;--brand-soft:rgba(15,76,67,.12);--on-brand:#fff;--paper:#f2f3f1;--surface:#fff;--mat:#fff;--line:#d8dcd9;--ink:#111514;--ink2:#565e5b;--ink3:#6b7370}';
+      s.textContent='header,footer,.skip,#progress{display:none!important}body{padding-top:0!important}main{padding-top:0!important}main h1{display:none!important}main .crumbs,main nav.crumbs{display:none!important}'+':root{--brand:#7fd1b9;--brand-soft:rgba(127,209,185,.16);--on-brand:#07110e;--paper:#0c0f0e;--surface:#141917;--mat:#141917;--line:#27302c;--ink:#eef1ef;--ink2:#9ba4a0;--ink3:#9ba4a0}'+':root[data-theme="light"]{--brand:#0f4c43;--brand-soft:rgba(15,76,67,.12);--on-brand:#fff;--paper:#f2f3f1;--surface:#fff;--mat:#fff;--line:#d8dcd9;--ink:#111514;--ink2:#565e5b;--ink3:#6b7370}';
       d.head.append(s)}
     const th=document.documentElement.dataset.theme||'dark';try{d.documentElement.dataset.theme=th}catch(e){}
     grow(d);
