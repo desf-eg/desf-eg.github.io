@@ -618,6 +618,7 @@ window.SITE = {
 
 </script>
 <script>
+window.__V3BUILD='b4';
 (()=>{
 const S=window.SITE,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const get=(s,k)=>{try{return window[s].getItem(k)}catch{return null}},set=(s,k,v)=>{try{window[s].setItem(k,v)}catch{}};
@@ -858,11 +859,11 @@ if(S.beholdFeedUrl)(async()=>{try{const j=await(await fetch(S.beholdFeedUrl)).js
       let h=f.clientHeight||640;
       let ch=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);
       if(ch>h+2){
-        h=Math.min(1200,Math.ceil(ch)+4);
+        h=Math.min(2400,Math.ceil(ch)+4);
         f.style.height=h+'px';
-        await wait(360);
+        await wait(400);
         const ch2=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);
-        if(ch2>h+2){h=Math.min(1200,Math.ceil(ch2)+4);f.style.height=h+'px';}
+        if(ch2>h+2){h=Math.min(2400,Math.ceil(ch2)+4);f.style.height=h+'px';}
       }
     }catch(e){}
   };
