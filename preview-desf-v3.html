@@ -1084,8 +1084,8 @@ if(S.beholdFeedUrl)(async()=>{try{const j=await(await fetch(S.beholdFeedUrl)).js
   if(seen||calmMotion){sp.remove();return}
   try{sessionStorage.setItem('desf-splash','1')}catch(e){}
   const short=matchMedia('(max-width:700px)').matches;
-  const t1=setTimeout(()=>sp.classList.add('out'),short?620:1500);
-  const t2=setTimeout(()=>{if(sp.parentNode)sp.remove()},short?1000:2050);
+  const t1=setTimeout(()=>sp.classList.add('out'),short?620:3000);
+  const t2=setTimeout(()=>{if(sp.parentNode)sp.remove()},short?1000:3450);
   const skip=()=>{clearTimeout(t1);clearTimeout(t2);sp.classList.add('out');setTimeout(()=>{if(sp.parentNode)sp.remove()},420)};
   ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,skip,{passive:true,once:true}));
 })();
